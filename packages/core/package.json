@@ -1,6 +1,6 @@
 {
   "name": "@freshcery/core",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "Freshcery core \u2014 zero-dependency cart store, catalog, and accessible Web Components.",
   "type": "module",
   "license": "MIT",

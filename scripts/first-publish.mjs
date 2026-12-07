@@ -20,6 +20,16 @@ import { mkdtempSync, readFileSync, readdirSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
+const npmVersion = execFileSync("npm", ["--version"], { encoding: "utf8" }).trim();
+const [npmMajor, npmMinor] = npmVersion.split(".").map(Number);
+if (npmMajor < 11 || (npmMajor === 11 && npmMinor < 15)) {
+  console.error(
+    `npm ${npmVersion} does not support staged-publishing trust permissions.\n` +
+      "Upgrade with `npm install -g npm@11.19.1` and retry.",
+  );
+  process.exit(1);
+}
+
 const root = process.cwd();
 const packages = ["tokens", "core", "react", "vue", "astro"];
 const repo = process.env.NPM_TRUST_REPO ?? "teguhrianto/Groceries-Organic-Store";

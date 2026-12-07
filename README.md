@@ -99,12 +99,11 @@ different hosting models:
 | [`examples/vue`](examples/vue) | Vue 3.5, Vite 8 | `useCart`, `v-model` stepper, SPA flow |
 | [`examples/vanilla`](examples/vanilla) | HTML + TypeScript, Vite 8 | No framework at all; native `<dialog>` checkout |
 
-> **Publishing note:** `@freshcery/*@2.0.0` is published to npm. The release
-> workflow uses **OIDC trusted publishing** (no `NPM_TOKEN`). One step remains:
-> run `pnpm trust:github` in an interactive terminal and approve the 2FA prompt
-> to attach the workflow. Then bump to `2.0.1` for the first tokenless release.
-> Do not tag `v2.0.0`; that version already exists. See
-> [docs/publishing.md](docs/publishing.md).
+> **Publishing note:** `@freshcery/*@2.0.0` is live on npm. `2.0.1` is bumped and
+> ready for the first **staged** OIDC release. The trusted publisher must use the
+> **`npm stage publish`** permission; CI stages the release and a maintainer
+> approves it with 2FA. There is no `NPM_TOKEN`. Do not tag `v2.0.0`; that
+> version already exists. See [docs/publishing.md](docs/publishing.md).
 
 ![Account, tracking, journal and legal pages](docs/images/complete-pages.jpg)
 
@@ -424,7 +423,7 @@ component has a shared SSR fallback (`productCardFallback`,
 ├── scripts/sync-assets.mjs  # copy shared images into example public dirs
 ├── .github/workflows/
 │   ├── ci.yml
-│   └── release.yml          # tag-driven npm publish
+│   └── release.yml          # tag-driven npm staging (OIDC)
 ├── pnpm-workspace.yaml
 └── package.json
 ```
@@ -459,37 +458,44 @@ Previews: `preview:next` (:3000), `preview:astro` (:4321), `preview:vue`
 ## Publishing
 
 The packages are configured for public npm publication and the examples are
-marked `private`. The release workflow
-(`.github/workflows/release.yml`) uses **npm trusted publishing over GitHub OIDC**
-— no `NPM_TOKEN` and no 2FA-bypass token in the publish path.
+marked `private`. `@freshcery/*@2.0.0` is live; the repo is bumped to `2.0.1`
+for the first **staged** release.
+
+The release workflow (`.github/workflows/release.yml`) uses **npm trusted
+publishing over GitHub OIDC** — no `NPM_TOKEN` and no 2FA-bypass token. It runs
+`npm stage publish`, not `npm publish`; the trusted publisher should have only
+the **`npm stage publish`** permission. A maintainer then approves the staged
+version with 2FA.
 
 This matters after npm's July 2026 restriction on bypass-2FA granular tokens and
 the January 2027 removal of their direct-publish ability. See the
 [GitHub changelog](https://blog.github.com/changelog/2026-07-31-restricting-npm-bypass-2fa-granular-access-tokens/)
 and [docs/publishing.md](docs/publishing.md).
 
-`@freshcery/*@2.0.0` is now live, so the remaining sequence is:
-
-1. **Attach the trusted publisher** in an interactive terminal (2FA required):
-   ```bash
-   pnpm trust:github
-   ```
-   This configures `release.yml` as the trusted publisher for all five packages.
-2. **First OIDC release is a new version.** `2.0.0` already exists from the
-   manual publish, so bump the packages (for example `2.0.1`), then tag and push:
+1. Make sure **all five packages** have a trusted publisher:
+   repository `teguhrianto/Groceries-Organic-Store`, workflow `release.yml`,
+   permission **`npm stage publish`**.
+2. Tag the bumped version:
    ```bash
    git tag v2.0.1
    git push origin v2.0.1
    ```
-   Do not tag `v2.0.0`; npm will reject the existing version.
+   The workflow stages all five packages. **Do not tag `v2.0.0`**; that version
+   already exists.
+3. Approve the staged packages with 2FA at **npmjs.com → Account → Staged
+   Packages**, or:
+   ```bash
+   npx --yes npm@11.19.1 stage list
+   npx --yes npm@11.19.1 stage approve <stage-id>
+   ```
+4. Verify:
+   ```bash
+   npm view @freshcery/core version   # 2.0.1
+   npm trust list @freshcery/core
+   ```
 
 For a fresh fork or a new scope, [docs/publishing.md](docs/publishing.md) covers
 creating the org and the one-time `pnpm publish:first` flow.
-
-Step 2 and step 3 are the remaining external actions. The repo is prepared;
-publishing cannot succeed until the scope exists and the first OTP publish is
-run. Full commands, staged publishing, provenance checks and troubleshooting:
-[docs/publishing.md](docs/publishing.md).
 
 ---
 
@@ -508,11 +514,11 @@ mapping, removed dependencies, asset mapping, and the porting checklist.
 - **Complete Next.js surface** — account dashboard, transactions, order detail
   with live delivery tracking, settings, login/register, journal, legal, contact
   and a working checkout through the generic REST adapter.
-- **Publishing** — `@freshcery/*@2.0.0` published to npm; OIDC trusted publishing
-  workflow and runbook ready. One interactive `pnpm trust:github` step remains.
-- Next: publish the packages (needs npm scope credentials), add a Shopify
-  Storefront API or Medusa adapter, a `create-freshcery` starter, and a Svelte
-  adapter.
+- **Publishing** — `@freshcery/*@2.0.0` live on npm; `2.0.1` prepared for the
+  first staged OIDC release. Trusted publisher uses `npm stage publish`, with
+  maintainer 2FA approval before packages go live.
+- Next: approve the `2.0.1` stage, add a Shopify Storefront API or Medusa
+  adapter, a `create-freshcery` starter, and a Svelte adapter.
 - Not real by design: authentication, payments, email and order fulfilment. The
   demo auth and `/api` order stub exist to make the pages complete; replace them
   with your provider before launch.

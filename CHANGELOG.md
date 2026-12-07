@@ -2,6 +2,16 @@
 
 All notable changes to this project are documented here.
 
+## [2.0.1] — 2026-12-08
+
+### Changed
+
+- First staged OIDC release after `2.0.0`. The trusted publisher uses the
+  `npm stage publish` permission; CI stages all five packages and a maintainer
+  approves them with 2FA before they go live.
+- Release workflow installs npm 11.19.1 for `npm stage publish` support.
+- Version bump only: no runtime or API changes from `2.0.0`.
+
 ## [2.0.0] — 2026-12-08
 
 The framework-agnostic rewrite.

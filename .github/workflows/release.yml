@@ -5,14 +5,15 @@ on:
     tags:
       - "v*"
 
-# Tokenless npm publishing via OIDC trusted publishing.
-# No NPM_TOKEN secret is used or required.
+# Tokenless npm staging via OIDC trusted publishing.
+# The trusted publisher has "npm stage publish" permission: CI stages a
+# release, then a maintainer approves it with 2FA. No NPM_TOKEN is used.
 permissions:
   contents: read
   id-token: write
 
 jobs:
-  publish:
+  stage:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -26,6 +27,10 @@ jobs:
           node-version: 24
           cache: pnpm
           registry-url: https://registry.npmjs.org
+
+      # Node 24 ships npm 11.11, which predates the stable `npm stage` command.
+      - name: Install npm with staged publishing
+        run: npm install -g npm@11.19.1
 
       - name: Install
         run: pnpm install --frozen-lockfile
@@ -49,13 +54,14 @@ jobs:
             pnpm --filter "@freshcery/$pkg" pack --pack-destination "$PACK_DIR"
           done
 
-      - name: Publish via npm OIDC trusted publishing
+      - name: Stage via npm OIDC trusted publishing
         run: |
           set -euo pipefail
           PACK_DIR="${RUNNER_TEMP}/freshcery-packs"
           # Dependency order matters: tokens, core, then dependants.
           for pkg in tokens core react vue astro; do
             tarball=$(find "$PACK_DIR" -maxdepth 1 -name "freshcery-${pkg}-*.tgz" -print -quit)
-            echo "Publishing $tarball"
-            npm publish "$tarball" --access public --provenance
+            echo "Staging $tarball"
+            npm stage publish "$tarball" --access public --provenance
           done
+          echo "Approval required: npmjs.com → Account → Staged Packages"

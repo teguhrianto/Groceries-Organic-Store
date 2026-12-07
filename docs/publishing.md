@@ -9,10 +9,11 @@ scheduled to lose direct publish in **January 2027**. See the
 [GitHub changelog](https://blog.github.com/changelog/2026-07-31-restricting-npm-bypass-2fa-granular-access-tokens/)
 and npm's [trusted publishing docs](https://docs.npmjs.com/trusted-publishers/).
 
-**Current status (8 December 2026):** `@freshcery/*@2.0.0` is published. The
-trusted-publisher configuration is not attached yet; run `pnpm trust:github` in
-an interactive terminal and complete the 2FA challenge. Do not tag `v2.0.0` — it
-already exists. Use a new version such as `2.0.1` for the first OIDC release.
+**Current status (8 December 2026):** `@freshcery/*@2.0.0` is live. The trusted
+publisher is attached with the **`npm stage publish`** permission and is pending
+validation. The repo is bumped to `2.0.1`; tag it to stage the first OIDC release,
+then approve the staged packages with 2FA. Do not tag `v2.0.0` — it already
+exists.
 
 The setup has three one-time steps:
 
@@ -20,8 +21,9 @@ The setup has three one-time steps:
 2. Publish version `2.0.0` once manually with interactive 2FA.
 3. Attach GitHub Actions as a trusted publisher for each package.
 
-After that, tagging `v*` publishes tokenlessly through
-[`.github/workflows/release.yml`](../.github/workflows/release.yml).
+After that, tagging `v*` **stages** the release tokenlessly through
+[`.github/workflows/release.yml`](../.github/workflows/release.yml); a maintainer
+approves it with 2FA before it goes live.
 
 Steps 2 and 3 can be run as one command in your terminal:
 
@@ -46,7 +48,8 @@ npm trusted publishing attaches a trust relationship to an **existing package**.
 You cannot configure OIDC for a package that has never been published. The first
 version needs an interactive publish (2FA/OTP), or npm's
 [staged publishing](https://docs.npmjs.com/staged-publishing/) flow with a
-maintainer approval. Every later release can be tokenless OIDC.
+maintainer approval. Every later release can be tokenlessly staged via OIDC and
+then approved with 2FA.
 
 ## Step 1 — Create the `@freshcery` scope
 
@@ -143,14 +146,25 @@ because the package does not exist yet. Do not republish; it is already queued.
 ## Step 3 — Attach GitHub Actions as a trusted publisher
 
 This is a sensitive package-management action, so npm requires an interactive
-2FA challenge. The CLI equivalent is `npm trust` (npm ≥ 11.5.1):
+2FA challenge. The CLI equivalent is `npm trust` (npm ≥ 11.15 for the stage permission flag):
 
 ```bash
 npm trust github @freshcery/tokens --file release.yml \
-  --repo teguhrianto/Groceries-Organic-Store -y
+  --repo teguhrianto/Groceries-Organic-Store \
+  --allow-stage-publish -y
 ```
 
-Or simply run `pnpm publish:first`, which does steps 2 and 3 together.
+Use **`--allow-stage-publish`**, not `--allow-publish`: direct `npm publish`
+should not be available to the CI trust relationship. `npm trust` with these
+permission flags requires npm 11.15 or newer:
+
+```bash
+npm install -g npm@11.19.1
+```
+
+The web UI equivalent is **Package → Settings → Trusted Publisher → GitHub
+Actions**, with permission **`npm stage publish`**. The trust config shows
+`Pending validation` until the first OIDC release is staged and approved.
 
 Repeat for `core`, `react`, `vue` and `astro`, or use the helper:
 
@@ -159,7 +173,7 @@ pnpm trust:github
 ```
 
 The helper loops all five packages, inherits your terminal for the 2FA prompt,
-and supports:
+and supports (requires npm 11.15+ for the stage permission flag):
 
 ```bash
 NPM_TRUST_REPO=owner/repo NPM_TRUST_WORKFLOW=release.yml pnpm trust:github
@@ -187,39 +201,63 @@ Actions**, with:
 - Repository: `teguhrianto/Groceries-Organic-Store`
 - Workflow filename: `release.yml`
 - Environment: leave blank (the workflow does not use a GitHub environment)
+- Permissions: **`npm stage publish`** only
 
 Do this for every package. npm currently supports one trusted publisher
-configuration per package.
+configuration per package. A trust config is pending until the first OIDC
+release through it is staged; npm expires unvalidated configs after roughly
+48 hours.
 
-## Step 4 — First OIDC release (new version)
+## Step 4 — First staged OIDC release (new version)
 
 Version `2.0.0` was published manually in step 2 and already exists on npm.
-Do **not** tag `v2.0.0` — the workflow would try to publish an existing version
+Do **not** tag `v2.0.0` — the workflow would try to stage an existing version
 and fail.
 
-For the first tokenless release, bump all five packages to the next version
-(for example `2.0.1`), commit, then tag **that** version:
-
-The workflow is already configured:
+The repo is bumped to `2.0.1`; the workflow is configured for staged publishing:
 
 - `permissions.id-token: write`
-- `actions/setup-node` with `registry-url: https://registry.npmjs.org`
+- installs npm 11.19.1 (Node 24's bundled npm 11.11 predates `npm stage`)
 - `pnpm build:packages`, `pnpm typecheck`, `pnpm test`
 - `pnpm pack` for each package (rewrites workspace ranges)
-- `npm publish <tarball> --access public --provenance` with **no auth token**
+- `npm stage publish <tarball> --access public --provenance` with **no auth token**
+
+Tag and push:
 
 ```bash
 git tag v2.0.1
 git push origin v2.0.1
 ```
 
-GitHub Actions exchanges its OIDC identity for a short-lived npm publish
-credential. No `NPM_TOKEN` secret is required. If you previously created one,
-delete it from the repository secrets.
+GitHub Actions exchanges its OIDC identity for a short-lived **stage-only**
+credential. The packages are not live yet; they are in npm's staging queue. No
+`NPM_TOKEN` secret is required. If you previously created one, delete it.
 
-Why `npm publish` and not `pnpm publish`? pnpm 12.4.2 predates OIDC support in
-`pnpm publish`; npm CLI has supported trusted publishing since 11.5.1. We still
-use pnpm to pack, which is what safely rewrites `workspace:^` ranges.
+### Approve the staged packages
+
+This is the proof-of-presence step and requires your 2FA:
+
+```bash
+# List staged versions; this does not require 2FA
+npx --yes npm@11.19.1 stage list
+
+# Inspect one
+npx --yes npm@11.19.1 stage view <stage-id>
+
+# Approve: prompts for 2FA
+npx --yes npm@11.19.1 stage approve <stage-id>
+```
+
+Or sign in to npmjs.com → **Account → Staged Packages**, review each package and
+approve it. Approve **tokens** and **core** before the dependants.
+
+The first successful OIDC stage validates the pending trusted-publisher config.
+If the config expires before it is validated, edit and re-save it on each
+package.
+
+Why `npm stage publish` and not `npm publish`? The trusted publisher has only the
+`npm stage publish` permission. That is deliberate: CI can submit a release, but
+a human must approve it. Direct `npm publish` is not granted to CI.
 
 ## Verify the release
 
@@ -241,8 +279,8 @@ and download an attestation from the package version page on npm.
   the file breaks publishing until the trust config is updated.
 - Protect `v*` tags with a GitHub ruleset so only maintainers can trigger a
   release.
-- Bump all five package versions together, publish `tokens` and `core` before
-  dependants, and tag the exact commit that was published.
+- Bump all five package versions together, stage `tokens` and `core` before
+  dependants, and tag the exact commit that was staged.
 - The manual first release has its own version; the first OIDC release is the
   next version (for example `2.0.1`), never the already-published `2.0.0`.
 - Use `npm deprecate` rather than unpublishing a version consumers may depend on.
@@ -262,7 +300,10 @@ and download an attestation from the package version page on npm.
 | `trust list` asks for 2FA | Expected: trust configuration is a sensitive read/write. Complete the browser challenge in a real terminal; an empty list is not an error. |
 | `npm token list` is empty | Granular access tokens are not listed there; it does not mean you are logged out. Check `npm whoami`. |
 | 2FA prompt during `npm trust` | Expected; this is a sensitive action under the new policy |
-| OIDC publish fails | Check repo, `release.yml` filename and package trust list |
+| OIDC stage fails | Check repo, `release.yml` filename, the **`npm stage publish`** permission and that all five packages have trust configs |
+| `npm stage` is an unknown command | Node's bundled npm is older than 11.15; the workflow installs npm 11.19.1 |
+| Staged version needs approval | `npx --yes npm@11.19.1 stage list`, then `stage approve <stage-id>` with 2FA, or npmjs.com → Account → Staged Packages |
+| Trust status stays `Pending validation` | Stage a release through the OIDC workflow before the expiry shown on npm; then approve it |
 | `EPERM` on `~/.npm` | Set `NPM_CONFIG_CACHE="$PWD/.npm-cache"` or fix cache ownership |
 | Provenance error | The repo must be public; workflow needs `id-token: write` |
 

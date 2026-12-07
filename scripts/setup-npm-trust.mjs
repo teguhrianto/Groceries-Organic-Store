@@ -8,6 +8,7 @@
  * iTerm or another real terminal — not an IDE "Run" pane, CI, or an agent shell.
  *
  * Usage:
+ *   npm install -g npm@11.19.1   # stage-publish permission support
  *   pnpm trust:github
  *   pnpm trust:github --dry-run
  *
@@ -16,6 +17,16 @@
  *   NPM_TRUST_WORKFLOW   default: release.yml
  */
 import { execFileSync } from "node:child_process";
+
+const npmVersion = execFileSync("npm", ["--version"], { encoding: "utf8" }).trim();
+const [npmMajor, npmMinor] = npmVersion.split(".").map(Number);
+if (npmMajor < 11 || (npmMajor === 11 && npmMinor < 15)) {
+  console.error(
+    `npm ${npmVersion} does not support staged-publishing trust permissions.\n` +
+      "Upgrade with `npm install -g npm@11.19.1` and retry.",
+  );
+  process.exit(1);
+}
 
 const packages = ["tokens", "core", "react", "vue", "astro"].map(
   (name) => `@freshcery/${name}`,
@@ -44,6 +55,7 @@ for (const pkg of packages) {
     workflow,
     "--repo",
     repo,
+    "--allow-stage-publish",
     "-y",
   ];
   if (dryRun) args.push("--dry-run");
