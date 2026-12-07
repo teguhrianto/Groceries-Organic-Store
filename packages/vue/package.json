@@ -1,0 +1,42 @@
+{
+  "name": "@freshcery/vue",
+  "version": "2.0.0",
+  "description": "Vue 3 bindings for the Freshcery commerce UI kit.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Teguh Rianto",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@freshcery/core": "workspace:^"
+  },
+  "peerDependencies": {
+    "vue": ">=3.4.0"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vue": "3.5.47"
+  },
+  "homepage": "https://github.com/teguhrianto/Groceries-Organic-Store",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/teguhrianto/Groceries-Organic-Store.git",
+    "directory": "packages/vue"
+  },
+  "bugs": {
+    "url": "https://github.com/teguhrianto/Groceries-Organic-Store/issues"
+  }
+}

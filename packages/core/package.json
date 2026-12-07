@@ -1,0 +1,42 @@
+{
+  "name": "@freshcery/core",
+  "version": "2.0.0",
+  "description": "Freshcery core \u2014 zero-dependency cart store, catalog, and accessible Web Components.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Teguh Rianto",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./styles.css": "./dist/styles.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && cp src/styles.css dist/styles.css",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "happy-dom": "^21.0.0",
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "homepage": "https://github.com/teguhrianto/Groceries-Organic-Store",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/teguhrianto/Groceries-Organic-Store.git",
+    "directory": "packages/core"
+  },
+  "bugs": {
+    "url": "https://github.com/teguhrianto/Groceries-Organic-Store/issues"
+  }
+}

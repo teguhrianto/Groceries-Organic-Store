@@ -1,0 +1,20 @@
+---
+import { cartBadgeFallback } from "@freshcery/core";
+
+export interface Props {
+  label?: string;
+  count?: number;
+  class?: string;
+}
+
+const { label = "Basket", count = 0, class: className } = Astro.props;
+---
+
+<fc-cart-badge label={label} class={className}>
+  <Fragment set:html={cartBadgeFallback(count, label)} />
+</fc-cart-badge>
+
+<script>
+  import { defineFreshcery } from "@freshcery/core";
+  defineFreshcery();
+</script>

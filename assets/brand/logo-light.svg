@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 48" role="img" aria-label="Freshcery">
+  <rect width="48" height="48" rx="14" fill="#F5B027"/>
+  <path d="M14.5 32.5c0-10 7.5-17.5 20-18.5-1 12-8.5 19.5-18 19.5" fill="#102E21"/>
+  <path d="M15 34c3.5-8.5 8.5-13 16-16" fill="none" stroke="#F5B027" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="34" cy="14" r="3.2" fill="#FBF8F1"/>
+  <text x="60" y="33" font-family="Georgia, 'Times New Roman', serif" font-size="27" font-weight="700" letter-spacing="-0.8" fill="#FBF8F1">freshcery</text>
+</svg>

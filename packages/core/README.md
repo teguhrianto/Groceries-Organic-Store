@@ -1,0 +1,80 @@
+# @freshcery/core
+
+Zero-runtime-dependency commerce primitives for organic and farm-direct
+storefronts.
+
+- `Product` / `Category` schema and an 18-item demo catalog.
+- `createCart()` — typed, local-first cart with persistence, stock clamping,
+  free-delivery progress and cross-tab sync.
+- `formatMoney()` / `formatRating()` / `discountPercent()`.
+- Five accessible, light-DOM Web Components:
+  `<fc-product-card>`, `<fc-quantity-stepper>`, `<fc-cart-badge>`,
+  `<fc-cart-drawer>`, `<fc-theme-toggle>`.
+- SSR fallback markup for React/Vue/Astro adapters.
+- Inline SVG icon set, theme helpers and component CSS.
+
+## Install
+
+```bash
+pnpm add @freshcery/core @freshcery/tokens
+```
+
+```js
+import "@freshcery/tokens/tokens.css";
+import "@freshcery/core/styles.css";
+import { defineFreshcery, products } from "@freshcery/core";
+
+defineFreshcery();
+document.querySelector("fc-product-card").product = products[0];
+```
+
+```html
+<fc-product-card></fc-product-card>
+<fc-cart-badge label="Basket"></fc-cart-badge>
+<fc-cart-drawer checkout-url="/checkout" shop-url="/shop"></fc-cart-drawer>
+```
+
+## Cart
+
+```ts
+import { createCart } from "@freshcery/core";
+
+const cart = createCart({
+  currency: "USD",
+  storageKey: "my-store.cart.v1",
+  freeShippingThresholdCents: 6000,
+});
+
+cart.add(product, 2);
+cart.setQuantity(product.id, 1);
+cart.subscribe((state) => console.log(state.count, state.subtotalCents));
+```
+
+Pass `storage: null` for SSR/tests, or use `createMemoryStorage()`.
+
+## SSR
+
+`defineFreshcery()` is a no-op on the server. Use the shared renderers to output
+markup before hydration:
+
+```ts
+import { productCardFallback, quantityStepperFallback, cartBadgeFallback } from "@freshcery/core";
+```
+
+## Styling
+
+All components use light DOM, `.fc-*` classes and `--fc-*` variables. Import
+`@freshcery/tokens/tokens.css` for the palette and dark mode, then
+`@freshcery/core/styles.css` for the components. Override any variable or class
+without Shadow DOM barriers.
+
+## Tests
+
+```bash
+pnpm test
+```
+
+36 tests cover cart maths, persistence, corruption handling, catalog integrity,
+markup escaping, element hydration, drawer behaviour and theme toggling.
+
+MIT licensed.

@@ -1,0 +1,26 @@
+packages:
+  - "packages/*"
+  - "examples/*"
+
+minimumReleaseAgeExclude:
+  - '@next/env@16.5.1'
+  - '@next/swc-darwin-arm64@16.5.1'
+  - '@next/swc-darwin-x64@16.5.1'
+  - '@next/swc-linux-arm64-gnu@16.5.1'
+  - '@next/swc-linux-arm64-musl@16.5.1'
+  - '@next/swc-linux-x64-gnu@16.5.1'
+  - '@next/swc-linux-x64-musl@16.5.1'
+  - '@next/swc-win32-arm64-msvc@16.5.1'
+  - '@next/swc-win32-x64-msvc@16.5.1'
+  - next@16.5.1
+  - '@volar/language-core@2.4.33'
+  - '@volar/language-service@2.4.33'
+  - '@volar/source-map@2.4.33'
+  - '@volar/typescript@2.4.33'
+  - '@vue/language-core@3.4.1'
+  - vue-tsc@3.4.1
+
+onlyBuiltDependencies:
+  - esbuild
+  - sharp
+  - unrs-resolver

@@ -1,0 +1,20 @@
+{
+  "name": "@freshcery/vanilla-example",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview --port 4174",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@freshcery/core": "workspace:^",
+    "@freshcery/tokens": "workspace:^"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "8.4.1"
+  }
+}

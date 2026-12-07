@@ -1,0 +1,27 @@
+---
+export interface Props {
+  checkoutUrl?: string;
+  shopUrl?: string;
+  baseUrl?: string;
+  locale?: string;
+}
+
+const {
+  checkoutUrl = "/checkout",
+  shopUrl = "/shop",
+  baseUrl = "/products",
+  locale,
+} = Astro.props;
+---
+
+<fc-cart-drawer
+  checkout-url={checkoutUrl}
+  shop-url={shopUrl}
+  base-url={baseUrl}
+  locale={locale}
+></fc-cart-drawer>
+
+<script>
+  import { defineFreshcery } from "@freshcery/core";
+  defineFreshcery();
+</script>

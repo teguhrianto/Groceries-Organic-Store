@@ -1,0 +1,167 @@
+---
+import Base from "../../layouts/Base.astro";
+import ProductCard from "@freshcery/astro/ProductCard.astro";
+import QuantityStepper from "@freshcery/astro/QuantityStepper.astro";
+import {
+  categoryName,
+  discountPercent,
+  formatMoney,
+  formatRating,
+  getProduct,
+  getRelatedProducts,
+  icon,
+  products,
+} from "@freshcery/core";
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug } }));
+}
+
+const { slug } = Astro.params;
+const product = getProduct(slug ?? "");
+if (!product) return Astro.redirect("/404");
+const discount = discountPercent(product.priceCents, product.compareAtCents);
+const related = getRelatedProducts(product, 4);
+---
+
+<Base title={`${product.name} · Freshcery`} description={product.description}>
+  <div class="mx-auto max-w-[1240px] px-6 pb-20 pt-6">
+    <nav class="mb-7 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted" aria-label="Breadcrumb">
+      <a class="hover:text-ink" href="/">Home</a>
+      <span>/</span>
+      <a class="hover:text-ink" href="/shop">Shop</a>
+      <span>/</span>
+      <a class="hover:text-ink" href={`/shop?category=${product.category}`}>{categoryName(product.category)}</a>
+      <span>/</span>
+      <span class="normal-case tracking-normal text-ink-soft">{product.name}</span>
+    </nav>
+
+    <div class="grid items-start gap-12 lg:grid-cols-2 lg:gap-16">
+      <div class="lg:sticky lg:top-[118px]">
+        <div class="relative aspect-[1/1.08] overflow-hidden rounded-[28px] bg-bg-subtle">
+          <img class="h-full w-full object-cover" src={product.image} alt={product.imageAlt} width="900" height="900" fetchpriority="high" />
+          {discount ? <span class="absolute left-4 top-4 rounded-full bg-clay-500 px-3 py-1.5 text-[11px] font-bold text-white">−{discount}%</span> : null}
+        </div>
+        <div class="mt-3.5 flex items-start gap-2.5 rounded-xl border border-line bg-panel px-4 py-3 text-xs leading-relaxed text-muted">
+          <span class="mt-0.5 text-brand" set:html={icon("leaf", 18)} />
+          <p>Grown by <strong class="font-semibold text-ink">{product.farmer}</strong>. Harvested the morning it ships, never cold-stored for weeks.</p>
+        </div>
+      </div>
+
+      <div class="pt-1">
+        <div class="flex flex-wrap items-center gap-2">
+          <a class="fc-chip" href={`/shop?category=${product.category}`}>{categoryName(product.category)}</a>
+          {product.badges.slice(0, 2).map((badge) => (
+            <span class="fc-badge">{badge === "baked-daily" ? "Baked today" : badge === "low-stock" ? "Low stock" : badge}</span>
+          ))}
+        </div>
+
+        <h1 class="mt-4 font-display text-[clamp(2.4rem,4.4vw,3.5rem)] font-semibold leading-none tracking-[-0.045em]">{product.name}</h1>
+
+        <div class="mt-3 flex flex-wrap items-center gap-2 text-xs text-muted">
+          <span class="fc-rating"><span set:html={icon("star", 15)} /><strong>{formatRating(product.rating)}</strong><span>({product.reviewCount} reviews)</span></span>
+          <span>·</span>
+          <span>{product.farmer}</span>
+        </div>
+
+        <div class="mt-5 flex flex-wrap items-baseline gap-2.5">
+          <span class="text-[1.9rem] font-semibold tracking-[-0.03em]">{formatMoney(product.priceCents, product.currency)}</span>
+          <span class="text-xs text-muted">{product.unit}</span>
+          {product.compareAtCents ? <s class="text-sm text-muted">{formatMoney(product.compareAtCents, product.currency)}</s> : null}
+        </div>
+
+        <p class="mt-4 max-w-[58ch] text-[14.5px] leading-[1.72] text-ink-soft">{product.description}</p>
+
+        {product.notes?.length ? (
+          <ul class="mt-4 flex flex-wrap gap-2">
+            {product.notes.map((note) => (
+              <li class="inline-flex items-center gap-1.5 rounded-full bg-bg-subtle px-2.5 py-1.5 text-[11px] text-ink-soft">
+                <span class="text-brand" set:html={icon("check", 14)} />
+                {note}
+              </li>
+            ))}
+          </ul>
+        ) : null}
+
+        <div class="mt-7 border-t border-line pt-5">
+          <div class="flex flex-col gap-2.5 sm:flex-row">
+            <QuantityStepper value={1} min={1} max={Math.min(product.stock, 24)} label={`Quantity of ${product.name}`} />
+            <button id="add-to-cart" class="fc-btn fc-btn--lg flex-1 justify-between px-5" type="button" disabled={product.stock < 1}>
+              <span>Add to basket</span>
+              <span class="pl-3 text-sm font-semibold opacity-90">{formatMoney(product.priceCents, product.currency)}</span>
+              <span set:html={icon("basket", 17)} />
+            </button>
+          </div>
+          <p id="add-status" class="mt-2 min-h-[18px] text-[11.5px] font-medium text-success" role="status" aria-live="polite"></p>
+          <p class="text-[11px] text-muted">{product.stock < 15 ? `Only ${product.stock} left from this week's harvest` : "In stock · picked to order"}</p>
+        </div>
+
+        <dl class="mt-6 border-t border-line">
+          <div class="border-b border-line py-3.5">
+            <dt class="flex items-center gap-2 text-[12.5px] font-semibold"><span class="text-brand" set:html={icon("truck", 18)} /> Next-day delivery</dt>
+            <dd class="mt-0.5 pl-6 text-[11.5px] text-muted">Order before 8pm for delivery tomorrow.</dd>
+          </div>
+          <div class="border-b border-line py-3.5">
+            <dt class="flex items-center gap-2 text-[12.5px] font-semibold"><span class="text-brand" set:html={icon("leaf", 18)} /> Organic & seasonal</dt>
+            <dd class="mt-0.5 pl-6 text-[11.5px] text-muted">Certified organic. Only sold when it is at its best.</dd>
+          </div>
+          <div class="border-b border-line py-3.5">
+            <dt class="flex items-center gap-2 text-[12.5px] font-semibold"><span class="text-brand" set:html={icon("basket", 18)} /> Returnable crates</dt>
+            <dd class="mt-0.5 pl-6 text-[11.5px] text-muted">Leave your crate out and we will collect it next time.</dd>
+          </div>
+        </dl>
+
+        <div class="mt-5">
+          <details class="border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-3.5 text-[12.5px] font-semibold">How to store it <span class="text-base font-normal text-muted">+</span></summary>
+            <p class="max-w-[58ch] pb-4 text-[12.5px] leading-relaxed text-muted">Keep somewhere cool and dry, away from direct sun. For leafy things, wrap in a damp cloth and use within three days.</p>
+          </details>
+          <details class="border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-3.5 text-[12.5px] font-semibold">Where it comes from <span class="text-base font-normal text-muted">+</span></summary>
+            <p class="max-w-[58ch] pb-4 text-[12.5px] leading-relaxed text-muted">{product.farmer} · grown using organic methods, no synthetic pesticides or fertilisers. Packed at the farm and driven straight to our depot.</p>
+          </details>
+          <details class="border-b border-line">
+            <summary class="flex cursor-pointer list-none items-center justify-between py-3.5 text-[12.5px] font-semibold">Delivery & returns <span class="text-base font-normal text-muted">+</span></summary>
+            <p class="max-w-[58ch] pb-4 text-[12.5px] leading-relaxed text-muted">Free delivery over $60, otherwise $5.90. If anything arrives less than perfect, tell us within 24 hours and we will refund or replace it — no photos required.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+
+    <section class="mt-20 border-t border-line pt-14">
+      <div class="mb-8 flex flex-wrap items-end justify-between gap-4">
+        <div>
+          <p class="fc-eyebrow">Still hungry</p>
+          <h2 class="fc-title mt-2">Goes well with</h2>
+        </div>
+        <a class="inline-flex items-center gap-2 text-[13px] font-semibold text-brand" href="/shop">Shop everything <span set:html={icon("arrow-right", 16)} /></a>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+        {related.map((item) => <ProductCard product={item} />)}
+      </div>
+    </section>
+  </div>
+
+  <div id="product-data" data-product={JSON.stringify(product)} hidden></div>
+  <script>
+    import { defineFreshcery, getDefaultCart } from "@freshcery/core";
+
+    defineFreshcery();
+    const button = document.getElementById("add-to-cart") as HTMLButtonElement | null;
+    const status = document.getElementById("add-status");
+    const stepper = document.querySelector("fc-quantity-stepper") as (HTMLElement & { value?: number }) | null;
+
+    button?.addEventListener("click", () => {
+      const raw = document.getElementById("product-data")?.getAttribute("data-product") ?? "{}";
+      const product = JSON.parse(raw);
+      const quantity = Math.max(1, stepper?.value ?? 1);
+      getDefaultCart().add(product, quantity);
+      if (status) status.textContent = `${quantity} × ${product.name} added to your basket.`;
+      const label = button.querySelector("span");
+      if (label) label.textContent = "Added to basket";
+      window.setTimeout(() => {
+        if (label) label.textContent = "Add to basket";
+      }, 1800);
+    });
+  </script>
+</Base>

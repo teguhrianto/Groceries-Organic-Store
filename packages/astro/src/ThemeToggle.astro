@@ -1,0 +1,18 @@
+---
+import { themeToggleFallback } from "@freshcery/core";
+
+export interface Props {
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+<fc-theme-toggle class={className}>
+  <Fragment set:html={themeToggleFallback()} />
+</fc-theme-toggle>
+
+<script>
+  import { defineFreshcery } from "@freshcery/core";
+  defineFreshcery();
+</script>

@@ -1,0 +1,112 @@
+---
+import Base from "../layouts/Base.astro";
+import ProductCard from "@freshcery/astro/ProductCard.astro";
+import { categories, icon, products } from "@freshcery/core";
+---
+
+<Base title="Shop the harvest · Freshcery" description="Browse organic vegetables, fruit, greens, bread, dairy and pantry staples from 38 local growers.">
+  <section class="border-b border-line bg-bg-subtle">
+    <div class="mx-auto max-w-[1240px] px-6 py-10 lg:py-14">
+      <nav class="mb-5 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-ink" href="/">Home</a>
+        <span>/</span>
+        <span class="normal-case tracking-normal text-ink-soft">Shop</span>
+      </nav>
+      <p class="fc-eyebrow">This week's harvest</p>
+      <h1 class="mt-2 font-display text-[clamp(2.6rem,5vw,4.2rem)] font-semibold leading-[0.98] tracking-[-0.045em]">
+        Every good thing
+      </h1>
+      <p class="fc-lede mt-3">
+        Eighteen things we would happily eat for dinner. Picked to order, never warehoused.
+      </p>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1240px] px-6 pb-20 pt-9">
+    <div class="flex flex-wrap items-end justify-between gap-5">
+      <div id="filters" class="flex flex-wrap gap-2" role="group" aria-label="Filter by category">
+        <button class="fc-chip is-active" data-filter="all" type="button">All</button>
+        {categories.map((category) => (
+          <button class="fc-chip" data-filter={category.id} type="button">{category.name}</button>
+        ))}
+      </div>
+
+      <label class="flex w-full items-center gap-2 sm:w-auto">
+        <span class="sr-only">Search the harvest</span>
+        <input
+          id="product-search"
+          class="fc-input w-full sm:w-[280px]"
+          type="search"
+          placeholder="Search tomatoes, bread, a farm…"
+          autocomplete="off"
+        />
+      </label>
+    </div>
+
+    <div class="mt-7 flex flex-wrap items-center justify-between gap-3 border-b border-line pb-4 text-xs text-muted">
+      <p><strong id="result-count" class="text-ink">{products.length}</strong> things</p>
+      <p class="hidden sm:block">Picked to order · delivered within 24h</p>
+    </div>
+
+    <div id="product-grid" class="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {products.map((product) => (
+        <div data-product data-category={product.category} data-name={`${product.name} ${product.farmer}`.toLowerCase()}>
+          <ProductCard product={product} />
+        </div>
+      ))}
+    </div>
+
+    <div id="empty" class="mx-auto mt-16 hidden max-w-[560px] rounded-[28px] border border-dashed border-line bg-panel p-12 text-center">
+      <span class="mx-auto mb-3 grid h-16 w-16 place-items-center rounded-full bg-forest-50 text-brand" set:html={icon("search", 26)} />
+      <h2 class="font-display text-2xl font-semibold">Nothing in this patch yet.</h2>
+      <p class="mt-1 text-sm text-muted">Try a different search, or browse the whole harvest.</p>
+      <button id="reset-filters" class="fc-btn mt-5" type="button">View everything</button>
+    </div>
+  </section>
+
+  <script>
+    const cards = Array.from(document.querySelectorAll<HTMLElement>("[data-product]"));
+    const chips = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-filter]"));
+    const search = document.getElementById("product-search") as HTMLInputElement | null;
+    const count = document.getElementById("result-count");
+    const empty = document.getElementById("empty");
+    let active = new URLSearchParams(location.search).get("category") ?? "all";
+
+    function applyFilters() {
+      const query = (search?.value ?? "").trim().toLowerCase();
+      let visible = 0;
+      for (const card of cards) {
+        const matchesCategory = active === "all" || card.dataset.category === active;
+        const matchesQuery = !query || (card.dataset.name ?? "").includes(query);
+        const show = matchesCategory && matchesQuery;
+        card.hidden = !show;
+        if (show) visible += 1;
+      }
+      chips.forEach((chip) => chip.classList.toggle("is-active", chip.dataset.filter === active));
+      if (count) count.textContent = String(visible);
+      if (empty) empty.hidden = visible > 0;
+    }
+
+    chips.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        active = chip.dataset.filter ?? "all";
+        const url = new URL(location.href);
+        if (active === "all") url.searchParams.delete("category");
+        else url.searchParams.set("category", active);
+        history.replaceState({}, "", url);
+        applyFilters();
+      });
+    });
+
+    search?.addEventListener("input", applyFilters);
+
+    document.getElementById("reset-filters")?.addEventListener("click", () => {
+      active = "all";
+      if (search) search.value = "";
+      history.replaceState({}, "", "/shop");
+      applyFilters();
+    });
+
+    applyFilters();
+  </script>
+</Base>

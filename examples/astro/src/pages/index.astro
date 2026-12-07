@@ -1,0 +1,262 @@
+---
+import Base from "../layouts/Base.astro";
+import ProductCard from "@freshcery/astro/ProductCard.astro";
+import { categories, getFeaturedProducts, icon } from "@freshcery/core";
+
+const featured = getFeaturedProducts().slice(0, 4);
+const values = [
+  { icon: "leaf", title: "Straight from the farm", body: "No warehouses, no cold storage limbo. Most of what you order is still in the ground when you click buy." },
+  { icon: "sprout", title: "Know your grower", body: "Every crate carries the name of the farm and the person who grew it. You are one message away from both." },
+  { icon: "truck", title: "Fairer for everyone", body: "Growers keep 72c of every dollar — roughly three times what a supermarket supply chain leaves them." },
+] as const;
+const steps = [
+  { number: "01", title: "Fill your basket", body: "Shop the week's harvest by category, or let the seasonal box choose for you." },
+  { number: "02", title: "We harvest to order", body: "Your list reaches the growers the evening before. Nothing is picked before it is sold." },
+  { number: "03", title: "At your door", body: "Packed in returnable crates and delivered within 24 hours of leaving the field." },
+];
+const marquee = ["Farm direct", "Picked this morning", "No middlemen", "Plastic-free", "Seasonal only"];
+---
+
+<Base
+  title="Freshcery — Groceries that remember the soil"
+  description="Organic produce, pasture-raised eggs and slow bread from 38 local growers. Harvested within 24 hours and delivered to your door."
+>
+  <section class="relative overflow-hidden">
+    <div class="pointer-events-none absolute -right-[15%] -top-[35%] h-[70vw] max-h-[880px] w-[70vw] max-w-[880px] rounded-full bg-[radial-gradient(circle,rgb(245_176_39_/_0.24),transparent_62%)]"></div>
+
+    <div class="relative mx-auto grid max-w-[1240px] items-center gap-14 px-6 py-14 lg:grid-cols-[1.06fr_.94fr] lg:py-20">
+      <div class="max-w-[640px]">
+        <p class="inline-flex items-center gap-2 rounded-full border border-brand/20 bg-brand/5 px-3.5 py-1.5 text-[10.5px] font-semibold uppercase tracking-[0.13em] text-brand">
+          <span class="h-1.5 w-1.5 rounded-full bg-clay-500"></span>
+          Farm-direct · organic · zero middlemen
+        </p>
+
+        <h1 class="mt-5 text-balance font-display text-[clamp(3rem,6.2vw,5.5rem)] font-semibold leading-[0.97] tracking-[-0.048em] text-ink">
+          Groceries that <em class="text-clay-500">remember</em> the soil.
+        </h1>
+
+        <p class="mt-6 max-w-[50ch] text-[clamp(1rem,1.15vw,1.125rem)] leading-[1.7] text-ink-soft">
+          Heirloom tomatoes still warm from the glasshouse. Eggs from hens that actually go
+          outside. Bread that took a day to make. From 38 growers around the region, delivered
+          within 24 hours of harvest.
+        </p>
+
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="fc-btn fc-btn--lg" href="/shop">
+            Shop the harvest <span set:html={icon("arrow-right", 17)} />
+          </a>
+          <a class="fc-btn fc-btn--lg fc-btn--outline" href="/about">Meet the growers</a>
+        </div>
+
+        <dl class="mt-10 flex flex-wrap gap-10 border-t border-line pt-5">
+          <div>
+            <dt class="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Farm to door</dt>
+            <dd class="mt-0.5 font-display text-[1.65rem] font-semibold leading-none tracking-[-0.03em]">24h</dd>
+          </div>
+          <div>
+            <dt class="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Local growers</dt>
+            <dd class="mt-0.5 font-display text-[1.65rem] font-semibold leading-none tracking-[-0.03em]">38</dd>
+          </div>
+          <div>
+            <dt class="text-[10px] font-semibold uppercase tracking-[0.1em] text-muted">Certified organic</dt>
+            <dd class="mt-0.5 font-display text-[1.65rem] font-semibold leading-none tracking-[-0.03em]">100%</dd>
+          </div>
+        </dl>
+      </div>
+
+      <div class="relative mx-auto w-full max-w-[520px] pb-7">
+        <div class="arch aspect-[4/5] overflow-hidden border-[7px] border-panel bg-bg-subtle shadow-[var(--fc-shadow-lg)]">
+          <img
+            class="h-full w-full object-cover"
+            src="/editorial/hero-produce.jpg"
+            alt="A wooden table covered with freshly harvested vegetables"
+            width="1600"
+            height="1067"
+            fetchpriority="high"
+          />
+        </div>
+
+        <div class="absolute -left-2 bottom-12 flex max-w-[230px] -rotate-2 items-center gap-3 rounded-xl border border-line bg-panel px-3.5 py-3 shadow-[var(--fc-shadow-md)] sm:-left-5">
+          <span class="grid h-9 w-9 flex-none place-items-center rounded-full bg-citrus-100 text-clay-600" set:html={icon("sun", 18)} />
+          <span>
+            <strong class="block text-xs font-semibold leading-tight">Harvested today</strong>
+            <span class="text-[10.5px] text-muted">In 12 baskets near you</span>
+          </span>
+        </div>
+
+        <div class="absolute right-0 top-6 grid h-[82px] w-[82px] rotate-[8deg] place-content-center rounded-full border border-dashed border-forest-800 bg-citrus-400 text-center text-forest-950">
+          <span class="font-display text-xl font-bold leading-none">100%</span>
+          <small class="text-[8.5px] font-bold uppercase tracking-wider">organic</small>
+        </div>
+
+        <p class="absolute bottom-0 right-0 text-[9.5px] uppercase tracking-[0.09em] text-muted">
+          This week at Cedar Grove Farm · 6:40am
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <div class="overflow-hidden border-y border-forest-800 bg-forest-900 text-sand-100" aria-hidden="true">
+    <div class="marquee-track py-3.5">
+      {[0, 1].map(() => (
+        <div class="marquee-row">
+          {marquee.map((item) => (
+            <span>
+              {item}
+              <span class="text-citrus-400" set:html={icon("leaf", 15)} />
+            </span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <section class="mx-auto max-w-[1240px] px-6 py-20 lg:py-28">
+    <div class="mb-9 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="fc-eyebrow">Shop by what is good right now</p>
+        <h2 class="fc-title mt-2">The weekly harvest</h2>
+      </div>
+      <a class="inline-flex items-center gap-2 text-[13px] font-semibold text-brand" href="/shop">
+        Browse everything <span set:html={icon("arrow-right", 16)} />
+      </a>
+    </div>
+
+    <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      {categories.map((category) => (
+        <a class="group relative isolate block min-h-[240px] overflow-hidden rounded-2xl bg-forest-900 text-sand-50" href={`/shop?category=${category.id}`}>
+          <img class="absolute inset-0 -z-20 h-full w-full object-cover transition duration-700 group-hover:scale-[1.05]" src={category.image} alt="" width="900" height="900" loading="lazy" />
+          <span class="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(8_26_18_/_0.05)_25%,rgb(8_26_18_/_0.86)_100%)]"></span>
+          <span class="absolute inset-x-5 bottom-4">
+            <span class="block font-display text-[1.55rem] font-semibold leading-tight tracking-[-0.02em]">{category.name}</span>
+            <span class="mt-1 block text-[11.5px] leading-snug text-sand-50/75">{category.blurb}</span>
+          </span>
+          <span class="absolute right-4 top-4 grid h-9 w-9 place-items-center rounded-full border border-white/30 bg-white/10 opacity-0 backdrop-blur transition group-hover:opacity-100" set:html={icon("arrow-right", 18)} />
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1240px] px-6 pb-20 lg:pb-28">
+    <div class="mb-9 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="fc-eyebrow">Picked for this week</p>
+        <h2 class="fc-title mt-2">What we are eating</h2>
+      </div>
+      <a class="inline-flex items-center gap-2 text-[13px] font-semibold text-brand" href="/shop">
+        Shop all 18 <span set:html={icon("arrow-right", 16)} />
+      </a>
+    </div>
+
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {featured.map((product) => (
+        <ProductCard product={product} />
+      ))}
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-bg-subtle">
+    <div class="mx-auto max-w-[1240px] px-6 py-20 lg:py-28">
+      <div class="max-w-[760px]">
+        <p class="fc-eyebrow">Why Freshcery</p>
+        <h2 class="fc-title mt-2">
+          Good food should not need <em class="text-clay-500">a supply chain diagram.</em>
+        </h2>
+      </div>
+      <div class="mt-10 grid gap-4 md:grid-cols-3">
+        {values.map((value) => (
+          <article class="rounded-2xl border border-line bg-panel p-7">
+            <span class="mb-5 grid h-[50px] w-[50px] place-items-center rounded-full bg-forest-50 text-brand" set:html={icon(value.icon, 24)} />
+            <h3 class="font-display text-[1.3rem] font-semibold leading-tight tracking-[-0.015em]">{value.title}</h3>
+            <p class="mt-2 text-[13.5px] leading-[1.65] text-muted">{value.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-[1240px] items-center gap-14 px-6 py-20 lg:grid-cols-[.85fr_1.15fr] lg:py-28">
+    <div class="relative mx-auto w-full max-w-[470px]">
+      <img class="arch aspect-[4/5] w-full object-cover shadow-[var(--fc-shadow-md)]" src="/editorial/farmer-portrait.jpg" alt="Mateo Ríos, a grower at Solana Grove" width="1600" height="1600" loading="lazy" />
+      <span class="absolute bottom-4 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full bg-panel px-3.5 py-2 text-[10.5px] font-semibold uppercase tracking-[0.05em] shadow-[var(--fc-shadow-sm)]">
+        Solana Grove · since 1998
+      </span>
+    </div>
+    <div>
+      <p class="fc-eyebrow">Meet your grower</p>
+      <blockquote class="mt-4 font-display text-[clamp(1.65rem,2.8vw,2.5rem)] font-medium italic leading-[1.16] tracking-[-0.03em] text-balance">
+        “If it doesn't taste like the place it grew, what are we even doing?”
+      </blockquote>
+      <p class="mt-5 text-xs font-bold uppercase tracking-[0.09em]">Mateo Ríos</p>
+      <p class="mt-0.5 text-[12.5px] text-muted">Avocados, lemons and a very opinionated compost heap.</p>
+      <p class="mt-4 max-w-[54ch] text-[14.5px] leading-[1.7] text-ink-soft">
+        Mateo took over his family's coastal grove in 2004 and has been farming it without synthetic
+        inputs ever since. You will find him at the Saturday market, usually covered in avocado
+        leaves.
+      </p>
+      <a class="mt-5 inline-flex items-center gap-2 text-[13px] font-semibold text-brand" href="/about">
+        Read our story <span set:html={icon("arrow-right", 16)} />
+      </a>
+    </div>
+  </section>
+
+  <section class="bg-forest-900 text-sand-100">
+    <div class="mx-auto max-w-[1240px] px-6 py-20 lg:py-28">
+      <p class="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-forest-300">How it works</p>
+      <h2 class="mt-2 font-display text-[clamp(1.75rem,3vw,2.5rem)] font-semibold tracking-[-0.02em] text-sand-50">
+        A shorter path to dinner
+      </h2>
+      <div class="mt-11 grid gap-8 md:grid-cols-3">
+        {steps.map((step) => (
+          <article class="border-t border-sand-100/20 pt-6">
+            <span class="mb-7 block font-display text-[2.2rem] font-semibold leading-none tracking-[-0.04em] text-citrus-400">{step.number}</span>
+            <h3 class="font-display text-[1.35rem] font-semibold">{step.title}</h3>
+            <p class="mt-2 max-w-[36ch] text-[13.5px] leading-[1.65] text-sand-100/70">{step.body}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1240px] px-6 pb-20 pt-16 lg:pb-28">
+    <div class="grid overflow-hidden rounded-[28px] bg-forest-800 text-sand-100 lg:grid-cols-[1.1fr_.9fr]">
+      <div class="p-8 sm:p-12 lg:p-14">
+        <p class="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-citrus-300">Field notes</p>
+        <h2 class="mt-2 font-display text-[clamp(2rem,3.4vw,3rem)] font-semibold leading-[1.05] tracking-[-0.035em] text-sand-50">
+          What is growing, once a week.
+        </h2>
+        <p class="mt-4 max-w-[46ch] text-sm leading-[1.7] text-sand-100/70">
+          A short letter from the farms: what is peaking, what to cook with it, and the odd recipe
+          from someone who knows better than us.
+        </p>
+        <form id="newsletter" class="mt-6 flex flex-col gap-2 sm:flex-row">
+          <label class="sr-only" for="newsletter-email">Email address</label>
+          <input
+            id="newsletter-email"
+            class="min-h-[52px] min-w-0 flex-1 rounded-full border border-sand-100/25 bg-sand-100/10 px-5 text-sm text-sand-50 placeholder:text-sand-100/50 focus:outline-none"
+            type="email"
+            name="email"
+            placeholder="you@example.com"
+            required
+          />
+          <button class="fc-btn fc-btn--lg" type="submit">Join the harvest</button>
+        </form>
+        <p id="newsletter-status" class="mt-3.5 text-[10.5px] text-citrus-200" role="status"></p>
+      </div>
+      <div class="relative hidden min-h-[300px] lg:block">
+        <img class="h-full w-full object-cover" src="/editorial/fruit-flatlay.jpg" alt="" width="1600" height="1067" loading="lazy" />
+        <span class="absolute inset-0 bg-[linear-gradient(90deg,var(--fc-forest-800),transparent_45%)]"></span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById("newsletter") as HTMLFormElement | null;
+    const status = document.getElementById("newsletter-status");
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (status) status.textContent = "You're on the list. Look out for the next field note.";
+      form.reset();
+    });
+  </script>
+</Base>

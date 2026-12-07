@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Freshcery">
+  <rect width="48" height="48" rx="14" fill="#1F5C3F"/>
+  <path d="M14.5 32.5c0-10 7.5-17.5 20-18.5-1 12-8.5 19.5-18 19.5" fill="#FBF8F1"/>
+  <path d="M15 34c3.5-8.5 8.5-13 16-16" fill="none" stroke="#1F5C3F" stroke-width="2.4" stroke-linecap="round"/>
+  <circle cx="34" cy="14" r="3.2" fill="#F5B027"/>
+</svg>
