@@ -7,7 +7,7 @@
   React/Next.js, Vue and Astro.</p>
 
   [![CI](https://github.com/teguhrianto/Groceries-Organic-Store/actions/workflows/ci.yml/badge.svg)](https://github.com/teguhrianto/Groceries-Organic-Store/actions/workflows/ci.yml)
-  [![npm @freshcery/core](https://img.shields.io/npm/v/@freshcery/core?label=%40freshcery%2Fcore&color=1f5c3f)](https://www.npmjs.com/package/@freshcery/core)
+  [![npm @freshcery/core](https://img.shields.io/npm/v/@freshcery/core?label=npm&color=1f5c3f)](https://www.npmjs.com/package/@freshcery/core)
   [![Landing](https://img.shields.io/badge/landing-live-1f5c3f.svg)](https://freshcery.teguhrianto.com/)
   [![MIT License](https://img.shields.io/badge/license-MIT-1f5c3f.svg)](LICENSE)
   [![Zero runtime deps](https://img.shields.io/badge/runtime%20deps-0-1f5c3f.svg)](#what-is-inside)
