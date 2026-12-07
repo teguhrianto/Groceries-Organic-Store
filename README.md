@@ -552,7 +552,7 @@ mapping, removed dependencies, asset mapping, and the porting checklist.
 
 ---
 
-## Status & roadmap
+## Status
 
 - **v2.0.1** — first staged OIDC release; all five packages live on npm.
 - **v2.0.0** — framework-agnostic core, React/Vue/Astro adapters, four demos,
@@ -562,11 +562,55 @@ mapping, removed dependencies, asset mapping, and the porting checklist.
   and a working checkout through the generic REST adapter. [Live demo](https://freshcery-demo.teguhrianto.com/).
 - **Publishing** — `@freshcery/*@2.0.1` live on npm; trusted publisher validated;
   future releases stage via OIDC and require maintainer 2FA approval.
-- Next: add a Shopify Storefront API or Medusa adapter, a `create-freshcery`
-  starter, and a Svelte adapter.
-- Not real by design: authentication, payments, email and order fulfilment. The
-  demo auth and `/api` order stub exist to make the pages complete; replace them
-  with your provider before launch.
+- **Deployment** — static landing at
+  [freshcery.teguhrianto.com](https://freshcery.teguhrianto.com/) and the Next.js
+  demo at [freshcery-demo.teguhrianto.com](https://freshcery-demo.teguhrianto.com/).
+
+---
+
+## Roadmap
+
+Direction, not a delivery promise. Priorities move when a real integration or
+use case asks for them.
+
+### Shipped
+
+- [x] Framework-agnostic core with Web Components, SSR markup and a local-first
+  cart
+- [x] React, Vue and Astro adapters
+- [x] Public `@freshcery/*` packages, trusted publishing and provenance
+- [x] Complete Next.js reference storefront and live demo
+- [x] Generic REST `CommerceAdapter` with typed orders and tracking
+- [x] Static landing page with framework examples and package docs
+
+### Next
+
+- [ ] **Shopify Storefront API adapter** — products, cart and checkout handoff
+  behind the existing `CommerceAdapter`
+- [ ] **Medusa adapter** — same contract, region-aware pricing and cart
+- [ ] **`create-freshcery` starter** — scaffold Next.js, Astro, Vue or vanilla
+  with the right tokens and adapter
+- [ ] **Svelte adapter** — parity with the React and Vue bindings
+- [ ] **Auth.js + database example** — replace demo localStorage accounts and the
+  in-memory order stub with a real reference flow
+- [ ] **Browser tests in CI** — Playwright journeys for cart, checkout, account
+  and delivery tracking
+
+### Later
+
+- [ ] Stripe payment and webhook example
+- [ ] CMS-backed journal and product content
+- [ ] Multi-currency and i18n helpers
+- [ ] Figma token sync and a starter UI kit
+- [ ] Cloudflare Pages and Netlify deployment recipes
+- [ ] More themes built from the same token contract
+
+### Out of scope
+
+The kit is a frontend layer, not a hosted commerce backend. It deliberately does
+not include authentication, payments, email delivery, order management or
+fulfilment. The demo auth, contact form and `/api` routes exist to make the
+reference flows complete; replace them with your provider before launch.
 
 ### Tooling compatibility
 
