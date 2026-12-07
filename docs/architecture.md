@@ -260,10 +260,13 @@ The Astro app mirrors the journal and legal pages in `src/pages/blog`,
 ## Publishing
 
 The packages set `publishConfig.access: public`. `.github/workflows/release.yml`
-publishes all five packages on a `v*` tag with provenance. See
-[docs/publishing.md](publishing.md) for scope ownership, `NPM_TOKEN`, manual
-publishing and troubleshooting. The current environment has no npm credentials,
-so the actual publish is a maintainer step.
+publishes all five packages on a `v*` tag with **npm trusted publishing (OIDC)**
+and provenance — no long-lived `NPM_TOKEN`. Trusted publishing attaches to
+existing packages, so the first version is published once manually with 2FA;
+after that, `pnpm trust:github` attaches the workflow and tags publish tokenlessly.
+See [docs/publishing.md](publishing.md) for the one-time sequence, scope
+ownership and troubleshooting. The `@freshcery` scope is not created yet, so the
+actual first publish remains a maintainer step.
 
 ## Trade-offs and known limits
 

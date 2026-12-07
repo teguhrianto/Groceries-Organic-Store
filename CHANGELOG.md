@@ -32,8 +32,9 @@ The framework-agnostic rewrite.
 - Privacy, terms and contact pages, with example legal copy clearly marked.
 - Demo REST backend in the Next example (`/api/products`, `/api/orders`) wired to
   checkout; `NEXT_PUBLIC_COMMERCE_API_URL` switches to a real backend.
-- Public npm publishing setup: `publishConfig.access`, a tag-driven release
-  workflow with provenance, and a publishing runbook.
+- Public npm publishing setup: `publishConfig.access`, tokenless OIDC trusted
+  publishing via GitHub Actions, a tag-driven release workflow with provenance,
+  a trust-configuration helper and a publishing runbook.
 - 44 core tests with Vitest and happy-dom.
 - CI workflow, pnpm workspace, shared asset pipeline, architecture, positioning
   and migration docs.

@@ -100,10 +100,11 @@ different hosting models:
 | [`examples/vanilla`](examples/vanilla) | HTML + TypeScript, Vite 8 | No framework at all; native `<dialog>` checkout |
 
 > **Publishing note:** the packages are configured for public npm publication
-> (`publishConfig.access: public`, a tag-driven release workflow and provenance).
-> The final `npm publish` needs the npm scope owner's credentials; see
-> [docs/publishing.md](docs/publishing.md). Until then, consume them from this
-> workspace or via git.
+> with **OIDC trusted publishing** (no `NPM_TOKEN` in CI) and a tag-driven release
+> workflow with provenance. The `@freshcery` npm org must be created and the first
+> version published once manually with 2FA; after that `pnpm trust:github`
+> attaches the workflow and tags publish tokenlessly. See
+> [docs/publishing.md](docs/publishing.md).
 
 ![Account, tracking, journal and legal pages](docs/images/complete-pages.jpg)
 
@@ -445,7 +446,7 @@ gitignored; `pnpm sync:assets` copies them from `assets/`.
 | `pnpm build:packages` | Build only `packages/*` |
 | `pnpm test` | Run 44 core tests |
 | `pnpm typecheck` | Typecheck all packages and examples |
-| `pnpm release` | Build, test and publish all `@freshcery/*` packages |
+| `pnpm trust:github` | Attach the release workflow as an npm trusted publisher (after first publish) |
 | `pnpm sync:assets` | Copy brand/product/editorial images into examples |
 | `pnpm preview:*` | Preview a built example |
 
@@ -457,27 +458,34 @@ Previews: `preview:next` (:3000), `preview:astro` (:4321), `preview:vue`
 ## Publishing
 
 The packages are configured for public npm publication and the examples are
-marked `private`. The repository includes a tag-driven release workflow
-(`.github/workflows/release.yml`) that builds, typechecks, tests and publishes
-with provenance.
+marked `private`. The release workflow
+(`.github/workflows/release.yml`) uses **npm trusted publishing over GitHub OIDC**
+— no `NPM_TOKEN` and no 2FA-bypass token in the publish path.
 
-**Before the first publish:** the `@freshcery` scope must be owned by your npm
-account or organization, and the publishing machine or CI needs an `NPM_TOKEN`.
-This checkout is not authenticated with npm, so the final publish step must be
-run by the scope owner.
+This matters after npm's July 2026 restriction on bypass-2FA granular tokens and
+the January 2027 removal of their direct-publish ability. See the
+[GitHub changelog](https://blog.github.com/changelog/2026-07-31-restricting-npm-bypass-2fa-granular-access-tokens/)
+and [docs/publishing.md](docs/publishing.md).
 
-```bash
-# Manual publish (all packages, dependency order)
-pnpm build:packages
-pnpm test
-pnpm -r --filter "./packages/**" publish --access public --no-git-checks
+The one-time sequence is:
 
-# Or tag and let CI publish
-git tag v2.0.0
-git push origin v2.0.0
-```
+1. **Create the `@freshcery` npm org** (web-only): <https://www.npmjs.com/org/create>.
+   It does not exist yet; `npm org ls freshcery` currently returns 404.
+2. **Publish `2.0.0` once manually with an OTP** so the packages exist. Trusted
+   publishing can only be attached to existing packages.
+3. **Attach the workflow as a trusted publisher:**
+   ```bash
+   pnpm trust:github
+   ```
+4. **Tag and push:**
+   ```bash
+   git tag v2.0.0
+   git push origin v2.0.0
+   ```
 
-Full instructions, scope checks, provenance and troubleshooting:
+Step 2 and step 3 are the remaining external actions. The repo is prepared;
+publishing cannot succeed until the scope exists and the first OTP publish is
+run. Full commands, staged publishing, provenance checks and troubleshooting:
 [docs/publishing.md](docs/publishing.md).
 
 ---

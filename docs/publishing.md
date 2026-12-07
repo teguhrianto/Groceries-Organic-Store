@@ -1,145 +1,210 @@
 # Publishing `@freshcery/*` to npm
 
-The five packages are publish-ready:
+This repo publishes with **npm trusted publishing (OIDC)** from GitHub Actions.
+There is no long-lived `NPM_TOKEN` and no 2FA-bypass token in the release path.
 
-| Package | Contents |
-| --- | --- |
-| `@freshcery/tokens` | `dist` CSS, Tailwind theme, JS + types |
-| `@freshcery/core` | `dist` JS + types |
-| `@freshcery/react` | `dist` JS + types |
-| `@freshcery/vue` | `dist` JS + types |
-| `@freshcery/astro` | `.astro` source components |
+That matters more than usual: npm granular access tokens configured to bypass 2FA
+lost sensitive account/org/package permissions on **31 July 2026**, and they are
+scheduled to lose direct publish in **January 2027**. See the
+[GitHub changelog](https://blog.github.com/changelog/2026-07-31-restricting-npm-bypass-2fa-granular-access-tokens/)
+and npm's [trusted publishing docs](https://docs.npmjs.com/trusted-publishers/).
 
-`publishConfig.access` is `public` on every package. The examples are private and
-are never published.
+The setup has three one-time steps:
 
-## Prerequisites
+1. Create the `@freshcery` npm scope.
+2. Publish version `2.0.0` once manually with interactive 2FA.
+3. Attach GitHub Actions as a trusted publisher for each package.
 
-1. **Own the `@freshcery` scope on npm.** Either create the organization
-   `freshcery` on npm or rename the packages to a scope you control. You can
-   check with:
+After that, tagging `v*` publishes tokenlessly through
+[`.github/workflows/release.yml`](../.github/workflows/release.yml).
+
+## Why the first publish is manual
+
+npm trusted publishing attaches a trust relationship to an **existing package**.
+You cannot configure OIDC for a package that has never been published. The first
+version needs an interactive publish (2FA/OTP), or npm's
+[staged publishing](https://docs.npmjs.com/staged-publishing/) flow with a
+maintainer approval. Every later release can be tokenless OIDC.
+
+## Step 1 — Create the `@freshcery` scope
+
+Npm orgs are created on the web; the CLI only manages members of an existing org.
+The current account (`teguhrianto`) does **not** own a `freshcery` scope
+(`npm org ls freshcery` returns 404).
+
+1. Go to <https://www.npmjs.com/org/create>.
+2. Create the organization **`freshcery`** on the free public plan.
+3. Confirm you are the owner:
    ```bash
    npm org ls freshcery
    ```
-2. **Log in on the publishing machine** (or use a CI token):
+4. Make sure the packages exist before trusting them:
    ```bash
-   npm login
-   npm whoami
-   ```
-3. Use Node 24 and pnpm 12:
-   ```bash
-   corepack enable
-   pnpm install
+   npm view @freshcery/core version
    ```
 
-The current sandbox is **not authenticated** with npm (`npm whoami` returns
-`ENEEDAUTH`), so the maintainer must run the final publish step with their own
-credentials or add the `NPM_TOKEN` secret in GitHub.
+If the name is unavailable, rename the scope (for example `@teguhrianto`) and
+update the package names, imports and docs with:
 
-## Verify the packages without publishing
+```bash
+rg "@freshcery" --files-with-matches
+```
+
+## Step 2 — First publish with 2FA
+
+Log in interactively:
+
+```bash
+npm login
+npm whoami
+```
+
+On this machine the default npm cache (`~/.npm`) has root-owned files and npm may
+throw `EPERM`. A project-local cache avoids that:
+
+```bash
+export NPM_CONFIG_CACHE="$PWD/.npm-cache"
+npm whoami
+```
+
+Build, verify and pack the exact tarballs (pnpm rewrites `workspace:^` ranges):
 
 ```bash
 pnpm build:packages
 pnpm test
 pnpm typecheck
 
-# Inspect the exact tarballs npm would receive
 mkdir -p /tmp/freshcery-packs
-pnpm --filter @freshcery/tokens pack --pack-destination /tmp/freshcery-packs
-pnpm --filter @freshcery/core pack --pack-destination /tmp/freshcery-packs
-pnpm --filter @freshcery/react pack --pack-destination /tmp/freshcery-packs
-pnpm --filter @freshcery/vue pack --pack-destination /tmp/freshcery-packs
-pnpm --filter @freshcery/astro pack --pack-destination /tmp/freshcery-packs
-tar -tzf /tmp/freshcery-packs/freshcery-core-2.0.0.tgz | head
+for pkg in tokens core react vue astro; do
+  pnpm --filter "@freshcery/$pkg" pack --pack-destination /tmp/freshcery-packs
+done
 ```
 
-Expected:
-
-- `tokens`, `core`, `react`, `vue` contain `dist/` with `.js`, `.d.ts` and (for
-  tokens/core) CSS.
-- `astro` contains `src/*.astro`, `README.md`, `LICENSE` and `package.json`.
-- No examples, tests, `node_modules` or build caches are included.
-
-## Publish manually
-
-From a clean `master` (or release) branch:
+Publish in dependency order with an OTP from your authenticator:
 
 ```bash
-pnpm build:packages
-pnpm test
-pnpm typecheck
-pnpm -r --filter "./packages/**" publish --access public --no-git-checks
+for pkg in tokens core react vue astro; do
+  tarball=$(ls /tmp/freshcery-packs/freshcery-$pkg-*.tgz)
+  npm publish "$tarball" --access public --otp=123456
+done
 ```
 
-pnpm publishes in dependency order (`tokens` → `core` → `react`/`vue`/`astro`)
-and rewrites the `workspace:^` ranges to the published versions.
+Use a fresh OTP if the code expires between packages. If you prefer, publish each
+tarball separately. The first publish is the only one that needs this.
 
-If npm asks for a one-time password:
-
-```bash
-pnpm -r --filter "./packages/**" publish --access public --no-git-checks --otp=123456
-```
-
-## Publish from CI (recommended)
-
-The repo includes [.github/workflows/release.yml](../.github/workflows/release.yml).
-On a tag push it installs, builds, typechecks, tests and publishes with
-`--provenance`.
-
-1. Create an npm **automation/granular token** with publish access to the
-   `@freshcery` scope. If your account enforces 2FA for publishing, use a token
-   configured to bypass 2FA or a granular token with publish permission.
-2. Add it as the repository secret **`NPM_TOKEN`**.
-3. Tag and push:
-   ```bash
-   git tag v2.0.0
-   git push origin v2.0.0
-   ```
-4. Watch the **Release** workflow. It publishes all five packages.
-
-Provenance requires the public repository and `id-token: write`, which the
-workflow already declares.
-
-## After publishing
-
-Verify from a clean directory:
+Verify:
 
 ```bash
-mkdir /tmp/freshcery-smoke && cd /tmp/freshcery-smoke
-npm init -y
-npm install @freshcery/core @freshcery/tokens @freshcery/react react react-dom
+npm view @freshcery/tokens version
 npm view @freshcery/core version
-npm view @freshcery/core dist-tags
+npm view @freshcery/astro version
 ```
 
-Then update the root README to replace the “not yet on npm” note with the
-install command and the package versions.
+## Step 3 — Attach GitHub Actions as a trusted publisher
 
-## Versioning
+This is a sensitive package-management action, so npm requires an interactive
+2FA challenge. The CLI equivalent is `npm trust` (npm ≥ 11.5.1):
 
-- All five packages share the same version (`2.0.0` at the time of writing).
-- Bump **major** for breaking component/cart/API changes, **minor** for new
-  components/pages, **patch** for fixes.
-- Publish `tokens`/`core` before dependent packages; pnpm does this for you.
-- Never unpublish a version consumers may depend on. Use `npm deprecate` and a
-  follow-up release instead.
-- Tag the exact git commit that was published (`git tag v2.0.0`).
+```bash
+npm trust github @freshcery/tokens --file release.yml \
+  --repo teguhrianto/Groceries-Organic-Store -y
+```
 
-## What is intentionally not published
+Repeat for `core`, `react`, `vue` and `astro`, or use the helper:
 
-- `examples/*` — private demos.
-- `scripts/` — repo-only asset sync.
-- Demo images and brand assets — keep these in the repo; not part of the
-  packages.
-- The local `/api` order stub — it lives in the Next example, not in a package.
+```bash
+pnpm trust:github
+```
+
+The helper loops all five packages, inherits your terminal for the 2FA prompt,
+and supports:
+
+```bash
+NPM_TRUST_REPO=owner/repo NPM_TRUST_WORKFLOW=release.yml pnpm trust:github
+pnpm trust:github --dry-run
+```
+
+Verify:
+
+```bash
+npm trust list @freshcery/core
+```
+
+In the npm web UI this is **Package → Settings → Trusted Publishing → GitHub
+Actions**, with:
+
+- Repository: `teguhrianto/Groceries-Organic-Store`
+- Workflow filename: `release.yml`
+- Environment: leave blank (the workflow does not use a GitHub environment)
+
+Do this for every package. npm currently supports one trusted publisher
+configuration per package.
+
+## Step 4 — Release tokenlessly
+
+The workflow is already configured:
+
+- `permissions.id-token: write`
+- `actions/setup-node` with `registry-url: https://registry.npmjs.org`
+- `pnpm build:packages`, `pnpm typecheck`, `pnpm test`
+- `pnpm pack` for each package (rewrites workspace ranges)
+- `npm publish <tarball> --access public --provenance` with **no auth token**
+
+Tag and push:
+
+```bash
+git tag v2.0.0
+git push origin v2.0.0
+```
+
+GitHub Actions exchanges its OIDC identity for a short-lived npm publish
+credential. No `NPM_TOKEN` secret is required. If you previously created one,
+delete it from the repository secrets.
+
+Why `npm publish` and not `pnpm publish`? pnpm 12.4.2 predates OIDC support in
+`pnpm publish`; npm CLI has supported trusted publishing since 11.5.1. We still
+use pnpm to pack, which is what safely rewrites `workspace:^` ranges.
+
+## Verify the release
+
+```bash
+npm view @freshcery/core version dist-tags repository.url
+npm audit signatures
+```
+
+Check the workflow run at
+<https://github.com/teguhrianto/Groceries-Organic-Store/actions/workflows/release.yml>
+and download an attestation from the package version page on npm.
+
+## Operating rules
+
+- Never store a long-lived npm token in GitHub secrets.
+- Do not create 2FA-bypass tokens for org/package administration. npm now forces
+  an interactive challenge for those actions.
+- Keep the workflow filename and repository in the trust config in sync. Renaming
+  the file breaks publishing until the trust config is updated.
+- Protect `v*` tags with a GitHub ruleset so only maintainers can trigger a
+  release.
+- Bump all five package versions together, publish `tokens` and `core` before
+  dependants, and tag the exact commit that was published.
+- Use `npm deprecate` rather than unpublishing a version consumers may depend on.
 
 ## Troubleshooting
 
 | Error | Fix |
 | --- | --- |
-| `ENEEDAUTH` | `npm login`, or set `NODE_AUTH_TOKEN` / `NPM_TOKEN` in CI |
-| `E403` scope not found | Create the `freshcery` org or rename to a scope you own |
-| `E403` cannot publish over existing version | Bump versions or publish a new tag |
-| `EPUBLISHCONFLICT` | The version already exists; bump |
-| Missing `dist` in tarball | Run `pnpm build:packages` first |
-| Provenance error | The repo must be public and the workflow needs `id-token: write` |
+| `ENEEDAUTH` | `npm login`, or in CI ensure `id-token: write` and a trusted publisher exists |
+| `E404` on `@freshcery/*` | Create the `freshcery` org, or rename the scope |
+| `E403` scope not found | You are not an owner of the org |
+| `npm trust` 404 | The package has not been published yet; do step 2 first |
+| 2FA prompt during `npm trust` | Expected; this is a sensitive action under the new policy |
+| OIDC publish fails | Check repo, `release.yml` filename and package trust list |
+| `EPERM` on `~/.npm` | Set `NPM_CONFIG_CACHE="$PWD/.npm-cache"` or fix cache ownership |
+| Provenance error | The repo must be public; workflow needs `id-token: write` |
+
+## What is intentionally not published
+
+- `examples/*` — private demos.
+- `scripts/` — repo-only asset and publishing helpers.
+- Demo images and brand assets — repo-only.
+- The local `/api` order stub — it lives in the Next example, not in a package.

@@ -5,6 +5,8 @@ on:
     tags:
       - "v*"
 
+# Tokenless npm publishing via OIDC trusted publishing.
+# No NPM_TOKEN secret is used or required.
 permissions:
   contents: read
   id-token: write
@@ -37,7 +39,23 @@ jobs:
       - name: Test
         run: pnpm test
 
-      - name: Publish @freshcery/* to npm
-        run: pnpm -r --filter "./packages/**" publish --access public --no-git-checks --provenance
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+      - name: Pack publishable tarballs
+        run: |
+          set -euo pipefail
+          PACK_DIR="${RUNNER_TEMP}/freshcery-packs"
+          rm -rf "$PACK_DIR"
+          mkdir -p "$PACK_DIR"
+          for pkg in tokens core react vue astro; do
+            pnpm --filter "@freshcery/$pkg" pack --pack-destination "$PACK_DIR"
+          done
+
+      - name: Publish via npm OIDC trusted publishing
+        run: |
+          set -euo pipefail
+          PACK_DIR="${RUNNER_TEMP}/freshcery-packs"
+          # Dependency order matters: tokens, core, then dependants.
+          for pkg in tokens core react vue astro; do
+            tarball=$(find "$PACK_DIR" -maxdepth 1 -name "freshcery-${pkg}-*.tgz" -print -quit)
+            echo "Publishing $tarball"
+            npm publish "$tarball" --access public --provenance
+          done
