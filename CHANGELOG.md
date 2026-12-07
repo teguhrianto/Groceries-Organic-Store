@@ -2,6 +2,14 @@
 
 All notable changes to this project are documented here.
 
+## [2.0.3] — 2026-12-08
+
+### Fixed
+
+- `FcQuantityStepper` now exposes writable `min`, `max` and `step` properties.
+  React assigns these as element properties, so the getter-only accessors
+  crashed the product detail page at hydration time. Added a regression test.
+
 ## [2.0.2] — 2026-12-08
 
 ### Added

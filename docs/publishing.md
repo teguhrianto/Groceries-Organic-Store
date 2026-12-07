@@ -9,8 +9,8 @@ scheduled to lose direct publish in **January 2027**. See the
 [GitHub changelog](https://blog.github.com/changelog/2026-07-31-restricting-npm-bypass-2fa-granular-access-tokens/)
 and npm's [trusted publishing docs](https://docs.npmjs.com/trusted-publishers/).
 
-**Current status (8 December 2026):** `@freshcery/*@2.0.0` and `@freshcery/*@2.0.1`
-are live. The trusted publisher is attached with the **`npm stage publish`**
+**Current status (8 December 2026):** `@freshcery/*@2.0.0`, `2.0.1` and `2.0.2`
+are live; `2.0.3` is staged. The trusted publisher is attached with the **`npm stage publish`**
 permission and has been validated by the 2.0.1 staged release. Future releases
 follow the same flow: bump, tag, stage via OIDC, approve with 2FA.
 
@@ -212,7 +212,7 @@ release through it is staged; npm expires unvalidated configs after roughly
 `2.0.0` was published manually. `2.0.1` was the first staged OIDC release; it was
 approved and is live. Do **not** retag versions that already exist.
 
-For the next release, bump all five packages (for example to `2.0.2`) and commit.
+For the next release, bump all five packages (for example to `2.0.4`) and commit.
 The workflow is configured for staged publishing:
 
 - `permissions.id-token: write`
@@ -224,19 +224,19 @@ The workflow is configured for staged publishing:
 Tag and push:
 
 ```bash
-git tag v2.0.2
-git push origin v2.0.2
+git tag v2.0.4
+git push origin v2.0.4
 ```
 
-Before pushing, verify the tag points at the commit that contains the 2.0.2
+Before pushing, verify the tag points at the commit that contains the 2.0.4
 bump and the stage workflow:
 
 ```bash
-git show v2.0.2:packages/core/package.json | grep '"version"'
-git show v2.0.2:.github/workflows/release.yml | grep "npm stage publish"
+git show v2.0.4:packages/core/package.json | grep '"version"'
+git show v2.0.4:.github/workflows/release.yml | grep "npm stage publish"
 ```
 
-Both should say `2.0.2` and `npm stage publish`. A tag pointing at a pre-bump
+Both should say `2.0.4` and `npm stage publish`. A tag pointing at a pre-bump
 commit makes the workflow publish the old version and fail with
 `You cannot publish over the previously published versions`. Delete and
 recreate the tag at the release commit.

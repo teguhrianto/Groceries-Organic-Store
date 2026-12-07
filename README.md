@@ -110,7 +110,7 @@ Production builds:
 
 ```bash
 pnpm build         # syncs assets, builds packages, then every example
-pnpm test          # 48 core unit tests (Vitest + happy-dom)
+pnpm test          # 49 core unit tests (Vitest + happy-dom)
 pnpm typecheck     # all packages and examples
 ```
 
@@ -136,7 +136,7 @@ different hosting models:
 | [`examples/vue`](examples/vue) | Vue 3.5, Vite 8 | `useCart`, `v-model` stepper, SPA flow |
 | [`examples/vanilla`](examples/vanilla) | HTML + TypeScript, Vite 8 | No framework at all; native `<dialog>` checkout |
 
-> **Publishing note:** `@freshcery/*@2.0.1` is live on npm. The trusted publisher
+> **Publishing note:** `@freshcery/*@2.0.2` is live on npm; `2.0.3` is staged. The trusted publisher
 > is attached with **`npm stage publish`** permission, so CI stages future
 > releases and a maintainer approves them with 2FA. There is no `NPM_TOKEN`.
 > See [docs/publishing.md](docs/publishing.md).
@@ -487,7 +487,7 @@ gitignored; `pnpm sync:assets` copies them from `assets/`.
 | `pnpm dev:vanilla` | Start vanilla Vite on :5174 |
 | `pnpm build` | Build packages + all examples |
 | `pnpm build:packages` | Build only `packages/*` |
-| `pnpm test` | Run 48 core tests |
+| `pnpm test` | Run 49 core tests |
 | `pnpm typecheck` | Typecheck all packages and examples |
 | `pnpm publish:first` | One-time interactive first publish + trusted-publisher setup |
 | `pnpm trust:github` | Attach the release workflow as an npm trusted publisher (after first publish) |
@@ -522,11 +522,11 @@ All five packages have a trusted publisher: repository
 
 For the next release:
 
-1. Bump all five packages (for example to `2.0.2`) and commit.
+1. Bump all five packages (for example to `2.0.4`) and commit.
 2. Tag and push:
    ```bash
-   git tag v2.0.2
-   git push origin v2.0.2
+   git tag v2.0.4
+   git push origin v2.0.4
    ```
    Verify the tag points at the bumped commit before pushing. The workflow
    stages all five packages.
@@ -538,7 +538,7 @@ For the next release:
    ```
 4. Verify:
    ```bash
-   npm view @freshcery/core version   # 2.0.2
+   npm view @freshcery/core version   # 2.0.4
    ```
 
 For a fresh fork or a new scope, [docs/publishing.md](docs/publishing.md) covers
@@ -556,8 +556,10 @@ mapping, removed dependencies, asset mapping, and the porting checklist.
 
 ## Status
 
+- **v2.0.3** — fixes writable min/max/step properties on the quantity stepper
+  (product page hydration). Staged release.
 - **v2.0.2** — toast feedback, loading shimmer, interaction motion, shop
-  pagination, shared UI primitives and a 48-test core suite.
+  pagination, shared UI primitives and a 48-test core suite; live on npm.
 - **v2.0.1** — first staged OIDC release; all five packages live on npm.
 - **v2.0.0** — framework-agnostic core, React/Vue/Astro adapters, four demos,
   tokens, local-first cart, dark mode, a11y, 44 tests.

@@ -240,7 +240,7 @@ that applies the saved preference before first paint.
 - `pagination.test.ts` — page slicing, clamping, ranges, empty lists and oversized
   page sizes.
 
-Run with `pnpm test` (Vitest 5, 48 tests). The commerce suite verifies URL
+Run with `pnpm test` (Vitest 5, 49 tests). The commerce suite verifies URL
 construction, envelopes, auth headers, error normalization and the 404 →
 `null` contract.
 

@@ -41,6 +41,21 @@ export class FcQuantityStepper extends HTMLElementBase {
     return Math.max(1, toInt(this.getAttribute("step"), 1));
   }
 
+  // React and other adapters assign these as element properties. Keep them
+  // writable so custom-element property assignment cannot hit a getter-only
+  // accessor at runtime.
+  set min(value: number | string) {
+    this.setAttribute("min", String(value));
+  }
+
+  set max(value: number | string) {
+    this.setAttribute("max", String(value));
+  }
+
+  set step(value: number | string) {
+    this.setAttribute("step", String(value));
+  }
+
   connectedCallback(): void {
     if (!this.hasValueProperty) {
       this.current = this.clamp(toInt(this.getAttribute("value"), 1));

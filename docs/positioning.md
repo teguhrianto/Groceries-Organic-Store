@@ -157,7 +157,7 @@ Alternatives to test:
 | One UI, every runtime | The same product card, drawer and stepper run in plain HTML, React/Next.js, Vue and Astro. | Four examples import the same `@freshcery/core` components. |
 | Zero lock-in | No runtime dependencies. Tokens are plain CSS variables. The cart is framework-agnostic. | `@freshcery/core` has no runtime deps; ~12 KB gzip. |
 | A real design system | One JSON token file generates CSS, Tailwind v4 theme and TypeScript. Dark mode included. | `packages/tokens`, generated `tokens.css` and `tailwind.css`. |
-| Local-first cart | Typed cart with persistence, stock clamping and cross-tab sync. No backend required. | `createCart`, 48 unit tests, working checkout demos. |
+| Local-first cart | Typed cart with persistence, stock clamping and cross-tab sync. No backend required. | `createCart`, 49 unit tests, working checkout demos. |
 | Accessible by default | Focus trap, Escape, focus restore, ARIA live regions, reduced motion, keyboard-first controls. | Core components and the drawer test coverage. |
 | SSR-friendly | Server-rendered fallback markup upgrades in place; no flash of empty content. | React/Vue/Astro adapters render shared fallback HTML. |
 | A complete storefront | Home, shop, product, basket, checkout, journal, auth, dashboard, transactions, tracking, settings and legal pages. | The Next reference builds 44 pages, including account and tracking flows. |

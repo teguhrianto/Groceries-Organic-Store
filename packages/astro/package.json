@@ -1,6 +1,6 @@
 {
   "name": "@freshcery/astro",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Astro components for the Freshcery commerce UI kit.",
   "type": "module",
   "license": "MIT",

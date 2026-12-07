@@ -40,6 +40,23 @@ describe("<fc-product-card>", () => {
 });
 
 describe("<fc-quantity-stepper>", () => {
+  it("accepts min/max/step as writable properties", () => {
+    const element = document.createElement("fc-quantity-stepper") as HTMLElement & {
+      min: number;
+      max: number;
+      step: number;
+    };
+    document.body.append(element);
+    element.min = 2;
+    element.max = 5;
+    element.step = 2;
+    expect(element.getAttribute("min")).toBe("2");
+    expect(element.getAttribute("max")).toBe("5");
+    expect(element.getAttribute("step")).toBe("2");
+    expect(element.min).toBe(2);
+    expect(element.max).toBe(5);
+  });
+
   it("clamps to min/max and emits fc:change", () => {
     const element = document.createElement("fc-quantity-stepper");
     element.setAttribute("value", "2");

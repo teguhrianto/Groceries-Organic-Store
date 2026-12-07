@@ -102,7 +102,7 @@ without Shadow DOM barriers.
 pnpm test
 ```
 
-48 tests cover cart maths, persistence, corruption handling, catalog integrity,
+49 tests cover cart maths, persistence, corruption handling, catalog integrity,
 markup escaping, element hydration, drawer behaviour, theme toggling and the
 generic REST commerce adapter.
 

@@ -1,6 +1,6 @@
 {
   "name": "@freshcery/tokens",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "description": "Freshcery design tokens \u2014 one source of truth for CSS, Tailwind v4, and TypeScript.",
   "type": "module",
   "license": "MIT",
