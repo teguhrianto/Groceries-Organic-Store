@@ -6,8 +6,9 @@ Vercel or GitHub Pages.
 
 **Live:**
 
-- GitHub Pages: <https://teguhrianto.github.io/Groceries-Organic-Store/>
-- Vercel: <https://groceries-organic-store-teguh-riantos-projects.vercel.app>
+- Landing: <https://freshcery.teguhrianto.com/>
+- GitHub Pages mirror: <https://teguhrianto.github.io/Groceries-Organic-Store/>
+- Demo (separate project): <https://freshcery-demo.teguhrianto.com/>
 
 ## Local preview
 

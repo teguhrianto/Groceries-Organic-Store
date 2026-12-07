@@ -16,7 +16,7 @@
 
 ![Freshcery storefront](docs/images/storefront.jpg)
 
-**Live landing page:** [Pages](https://teguhrianto.github.io/Groceries-Organic-Store/) · [Vercel](https://groceries-organic-store-teguh-riantos-projects.vercel.app) — source in [`landing/`](landing). Both deployments serve the same static page.
+**Live landing page:** [freshcery.teguhrianto.com](https://freshcery.teguhrianto.com/) — source in [`landing/`](landing). Mirror: [GitHub Pages](https://teguhrianto.github.io/Groceries-Organic-Store/).
 
 ---
 
