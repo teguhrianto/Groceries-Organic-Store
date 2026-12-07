@@ -14,6 +14,9 @@ All notable changes to this project are documented here.
   and drawer actions.
 - Reusable `paginate()` core utility and URL-driven shop pagination in the Next
   reference storefront.
+- Shared React `Button`, `Field`, `Input`, `Select` and `Textarea` primitives,
+  used by every Next form; the native Astro/Vue/vanilla forms share the same
+  `fc-btn` / `fc-field` / `fc-input` classes.
 
 ## [2.0.1] — 2026-12-08
 

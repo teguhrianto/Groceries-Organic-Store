@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { formatMoney, getProductById, icon } from "@freshcery/core";
-import { useCart } from "@freshcery/react";
+import { Button, useCart } from "@freshcery/react";
 import { useAccount } from "./AccountProvider";
 import { OrderStatusBadge } from "./OrderStatus";
 import {
@@ -126,10 +126,10 @@ export function OrderDetailView({ id }: { id: string }) {
           All orders
         </Link>
         <div className="order-detail__actions">
-          <button className="fc-btn fc-btn--outline fc-btn--sm" type="button" onClick={reorder}>
+          <Button variant="outline" size="sm" type="button" onClick={reorder}>
             <span dangerouslySetInnerHTML={{ __html: icon("basket", 15) }} />
             {reordered ? "Added to basket" : "Buy again"}
-          </button>
+          </Button>
           <a className="fc-btn fc-btn--sm" href="mailto:hello@freshcery.example?subject=Order%20help">
             Get help
           </a>

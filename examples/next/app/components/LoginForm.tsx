@@ -4,9 +4,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { icon, showToast } from "@freshcery/core";
+import { Button, Field, Input } from "@freshcery/react";
 import { useAccount } from "./AccountProvider";
 import { DEMO_EMAIL, DEMO_PASSWORD } from "../../lib/account";
-import { LoadingButton } from "./LoadingButton";
 
 export function LoginForm({ nextPath = "/account" }: { nextPath?: string }) {
   const { login, status, user } = useAccount();
@@ -78,10 +78,8 @@ export function LoginForm({ nextPath = "/account" }: { nextPath?: string }) {
         </button>
       </div>
 
-      <label className="fc-field">
-        <span className="fc-label">Email</span>
-        <input
-          className="fc-input"
+      <Field label="Email">
+        <Input
           type="email"
           name="email"
           autoComplete="email"
@@ -89,12 +87,10 @@ export function LoginForm({ nextPath = "/account" }: { nextPath?: string }) {
           onChange={(event) => setEmail(event.target.value)}
           required
         />
-      </label>
+      </Field>
 
-      <label className="fc-field">
-        <span className="fc-label">Password</span>
-        <input
-          className="fc-input"
+      <Field label="Password">
+        <Input
           type="password"
           name="password"
           autoComplete="current-password"
@@ -103,7 +99,7 @@ export function LoginForm({ nextPath = "/account" }: { nextPath?: string }) {
           required
           minLength={1}
         />
-      </label>
+      </Field>
 
       <div className="auth-form__row">
         <label className="auth-check">
@@ -121,14 +117,14 @@ export function LoginForm({ nextPath = "/account" }: { nextPath?: string }) {
         </p>
       ) : null}
 
-      <LoadingButton
-        className="fc-btn fc-btn--lg fc-btn--block"
+      <Button
+        className="fc-btn--lg fc-btn--block"
         type="submit"
         loading={pending}
         loadingLabel="Signing in…"
       >
         Sign in <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />
-      </LoadingButton>
+      </Button>
 
       <p className="auth-note">
         Demo authentication only. Passwords are never stored or checked; accounts and orders live

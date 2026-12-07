@@ -33,6 +33,31 @@ function CartCount() {
 }
 ```
 
+## UI primitives
+
+Buttons and form controls share one implementation and one set of core classes:
+
+```tsx
+import { Button, Field, Input, Select, Textarea } from "@freshcery/react";
+
+<Field label="Email">
+  <Input type="email" name="email" required />
+</Field>
+
+<Button type="submit" loading={saving} loadingLabel="Saving…">
+  Save changes
+</Button>
+```
+
+`Button` supports `variant` (`primary`, `outline`, `ghost`), `size`
+(`sm`, `md`, `lg`), `block` and `loading`. `Field` keeps the shared
+`fc-field` / `fc-label` structure, while `Input`, `Select` and `Textarea`
+apply `fc-input`, `fc-select` and `fc-textarea`.
+
+The Astro, Vue and vanilla examples use the same classes from
+`@freshcery/core/styles.css`; their form markup stays native so form semantics
+remain predictable without a framework wrapper.
+
 ## Notes
 
 - The package is a `"use client"` boundary, but components still server-render

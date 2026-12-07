@@ -9,7 +9,7 @@ import {
   type CategoryId,
   type Product,
 } from "@freshcery/core";
-import { ProductCard } from "@freshcery/react";
+import { Button, Input, ProductCard } from "@freshcery/react";
 import { SortSelect } from "../components/SortSelect";
 import { Pagination } from "../components/Pagination";
 
@@ -124,18 +124,17 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
               <label className="fc-sr-only" htmlFor="shop-search">
                 Search the harvest
               </label>
-              <input
+              <Input
                 id="shop-search"
-                className="fc-input"
                 type="search"
                 name="q"
                 defaultValue={query}
                 placeholder="Search tomatoes, bread, a farm…"
               />
-              <button className="fc-btn" type="submit" aria-label="Search">
+              <Button type="submit" aria-label="Search">
                 <span dangerouslySetInnerHTML={{ __html: icon("search", 17) }} />
                 Search
-              </button>
+              </Button>
             </form>
           </div>
 

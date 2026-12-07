@@ -122,7 +122,7 @@ pnpm typecheck     # all packages and examples
 | --- | --- | --- |
 | [`@freshcery/tokens`](packages/tokens) | Token JSON → CSS variables, Tailwind v4 theme, TS helpers | 0 |
 | [`@freshcery/core`](packages/core) | Product schema, catalog, money helpers, cart store, generic REST commerce adapter, 5 Web Components, SSR markup, icons, theme | 0 |
-| [`@freshcery/react`](packages/react) | `CartProvider`, `useCart`, `ProductCard`, `CartBadge`, `CartDrawer`, `QuantityStepper`, `ThemeToggle` | React peer |
+| [`@freshcery/react`](packages/react) | `CartProvider`, `useCart`, `ProductCard`, `CartBadge`, `CartDrawer`, `QuantityStepper`, `ThemeToggle`, `Button`, `Field`, `Input`, `Select`, `Textarea` | React peer |
 | [`@freshcery/vue`](packages/vue) | `FreshceryPlugin`, `useCart`, the same component set | Vue peer |
 | [`@freshcery/astro`](packages/astro) | `.astro` wrappers with SSR fallback + client script | Astro peer |
 

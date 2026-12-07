@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { icon, showToast } from "@freshcery/core";
-import { LoadingButton } from "./LoadingButton";
+import { Button, Field, Input, Select, Textarea } from "@freshcery/react";
 
 export function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -17,9 +17,9 @@ export function ContactForm() {
           This is a demo, so no email was sent. In a real store, hello@freshcery.example would reply
           within a few hours.
         </p>
-        <button className="fc-btn fc-btn--outline" type="button" onClick={() => setSent(false)}>
+        <Button variant="outline" type="button" onClick={() => setSent(false)}>
           Send another
-        </button>
+        </Button>
       </div>
     );
   }
@@ -39,43 +39,38 @@ export function ContactForm() {
       }}
     >
       <div className="form-grid">
-        <label className="fc-field">
-          <span className="fc-label">Your name</span>
-          <input className="fc-input" name="name" autoComplete="name" required />
-        </label>
-        <label className="fc-field">
-          <span className="fc-label">Email</span>
-          <input className="fc-input" type="email" name="email" autoComplete="email" required />
-        </label>
-        <label className="fc-field form-grid__wide">
-          <span className="fc-label">What is it about?</span>
-          <select className="fc-select" name="topic" defaultValue="order">
+        <Field label="Your name">
+          <Input name="name" autoComplete="name" required />
+        </Field>
+        <Field label="Email">
+          <Input type="email" name="email" autoComplete="email" required />
+        </Field>
+        <Field label="What is it about?" className="form-grid__wide">
+          <Select name="topic" defaultValue="order">
             <option value="order">An order</option>
             <option value="delivery">Delivery</option>
             <option value="produce">A product or grower</option>
             <option value="account">My account</option>
             <option value="other">Something else</option>
-          </select>
-        </label>
-        <label className="fc-field form-grid__wide">
-          <span className="fc-label">Message</span>
-          <textarea
-            className="fc-textarea"
+          </Select>
+        </Field>
+        <Field label="Message" className="form-grid__wide">
+          <Textarea
             name="message"
             rows={6}
             required
             placeholder="Tell us what you need. Order numbers help if you have one."
           />
-        </label>
+        </Field>
       </div>
-      <LoadingButton
-        className="fc-btn fc-btn--lg"
+      <Button
+        className="fc-btn--lg"
         type="submit"
         loading={sending}
         loadingLabel="Sending…"
       >
         Send message <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 16) }} />
-      </LoadingButton>
+      </Button>
       <p className="contact-form__note">We usually reply within a few hours, Tuesday to Saturday.</p>
     </form>
   );

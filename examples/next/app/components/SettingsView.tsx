@@ -3,10 +3,9 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { applyTheme, icon, showToast } from "@freshcery/core";
-import { useCart } from "@freshcery/react";
+import { Button, Field, Input, useCart } from "@freshcery/react";
 import { useAccount } from "./AccountProvider";
 import type { AccountPreferences } from "../../lib/account";
-import { LoadingButton } from "./LoadingButton";
 
 type ThemeChoice = "light" | "dark" | "system";
 
@@ -102,82 +101,67 @@ export function SettingsView() {
         </div>
 
         <div className="form-grid">
-          <label className="fc-field">
-            <span className="fc-label">Full name</span>
-            <input
-              className="fc-input"
+          <Field label="Full name">
+            <Input
               value={name}
               onChange={(event) => setName(event.target.value)}
               autoComplete="name"
               required
             />
-          </label>
-          <label className="fc-field">
-            <span className="fc-label">Email</span>
-            <input className="fc-input" value={user.email} readOnly autoComplete="email" />
-          </label>
-          <label className="fc-field">
-            <span className="fc-label">Phone</span>
-            <input
-              className="fc-input"
+          </Field>
+          <Field label="Email">
+            <Input value={user.email} readOnly autoComplete="email" />
+          </Field>
+          <Field label="Phone">
+            <Input
               value={phone}
               onChange={(event) => setPhone(event.target.value)}
               autoComplete="tel"
               placeholder="+44 7700 900 000"
             />
-          </label>
+          </Field>
         </div>
 
         <div className="settings-card__divider" />
         <p className="fc-eyebrow">Delivery address</p>
         <div className="form-grid">
-          <label className="fc-field form-grid__wide">
-            <span className="fc-label">Street address</span>
-            <input
-              className="fc-input"
+          <Field label="Street address" className="form-grid__wide">
+            <Input
               value={address.line1}
               onChange={(event) => setAddress({ ...address, line1: event.target.value })}
               autoComplete="street-address"
               required
             />
-          </label>
-          <label className="fc-field form-grid__wide">
-            <span className="fc-label">Apartment, gate code (optional)</span>
-            <input
-              className="fc-input"
+          </Field>
+          <Field label="Apartment, gate code (optional)" className="form-grid__wide">
+            <Input
               value={address.line2}
               onChange={(event) => setAddress({ ...address, line2: event.target.value })}
             />
-          </label>
-          <label className="fc-field">
-            <span className="fc-label">City</span>
-            <input
-              className="fc-input"
+          </Field>
+          <Field label="City">
+            <Input
               value={address.city}
               onChange={(event) => setAddress({ ...address, city: event.target.value })}
               autoComplete="address-level2"
               required
             />
-          </label>
-          <label className="fc-field">
-            <span className="fc-label">Postcode</span>
-            <input
-              className="fc-input"
+          </Field>
+          <Field label="Postcode">
+            <Input
               value={address.postcode}
               onChange={(event) => setAddress({ ...address, postcode: event.target.value })}
               autoComplete="postal-code"
               required
             />
-          </label>
-          <label className="fc-field">
-            <span className="fc-label">Country</span>
-            <input
-              className="fc-input"
+          </Field>
+          <Field label="Country">
+            <Input
               value={address.country ?? ""}
               onChange={(event) => setAddress({ ...address, country: event.target.value })}
               autoComplete="country-name"
             />
-          </label>
+          </Field>
         </div>
 
         <div className="settings-card__divider" />
@@ -239,14 +223,9 @@ export function SettingsView() {
         </div>
 
         <div className="settings-card__actions">
-          <LoadingButton
-            className="fc-btn"
-            type="submit"
-            loading={saving}
-            loadingLabel="Saving…"
-          >
+          <Button type="submit" loading={saving} loadingLabel="Saving…">
             Save changes
-          </LoadingButton>
+          </Button>
           {status ? (
             <span className="settings-status" role="status">
               <span dangerouslySetInnerHTML={{ __html: icon("check", 15) }} />
@@ -271,8 +250,8 @@ export function SettingsView() {
           </p>
         </div>
         <div className="settings-card__actions">
-          <button
-            className="fc-btn fc-btn--outline"
+          <Button
+            variant="outline"
             type="button"
             onClick={() => {
               logout();
@@ -281,7 +260,7 @@ export function SettingsView() {
             }}
           >
             Sign out
-          </button>
+          </Button>
           <button className="settings-danger-button" type="button" onClick={reset}>
             Reset demo account & data
           </button>

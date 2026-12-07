@@ -4,8 +4,8 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { icon, showToast } from "@freshcery/core";
+import { Button, Field, Input } from "@freshcery/react";
 import { useAccount } from "./AccountProvider";
-import { LoadingButton } from "./LoadingButton";
 
 export function RegisterForm({ nextPath = "/account" }: { nextPath?: string }) {
   const { register, status, user } = useAccount();
@@ -73,30 +73,25 @@ export function RegisterForm({ nextPath = "/account" }: { nextPath?: string }) {
         <p>Join once. Your details are kept in this browser for the demo.</p>
       </div>
 
-      <label className="fc-field">
-        <span className="fc-label">Full name</span>
-        <input className="fc-input" name="name" autoComplete="name" required />
-      </label>
+      <Field label="Full name">
+        <Input name="name" autoComplete="name" required />
+      </Field>
 
-      <label className="fc-field">
-        <span className="fc-label">Email</span>
-        <input className="fc-input" type="email" name="email" autoComplete="email" required />
-      </label>
+      <Field label="Email">
+        <Input type="email" name="email" autoComplete="email" required />
+      </Field>
 
-      <label className="fc-field">
-        <span className="fc-label">Phone (optional)</span>
-        <input className="fc-input" type="tel" name="phone" autoComplete="tel" />
-      </label>
+      <Field label="Phone (optional)">
+        <Input type="tel" name="phone" autoComplete="tel" />
+      </Field>
 
       <div className="form-grid">
-        <label className="fc-field">
-          <span className="fc-label">Password</span>
-          <input className="fc-input" type="password" name="password" autoComplete="new-password" required minLength={6} />
-        </label>
-        <label className="fc-field">
-          <span className="fc-label">Confirm password</span>
-          <input className="fc-input" type="password" name="confirm" autoComplete="new-password" required minLength={6} />
-        </label>
+        <Field label="Password">
+          <Input type="password" name="password" autoComplete="new-password" required minLength={6} />
+        </Field>
+        <Field label="Confirm password">
+          <Input type="password" name="confirm" autoComplete="new-password" required minLength={6} />
+        </Field>
       </div>
 
       <label className="auth-check">
@@ -117,14 +112,14 @@ export function RegisterForm({ nextPath = "/account" }: { nextPath?: string }) {
         </p>
       ) : null}
 
-      <LoadingButton
-        className="fc-btn fc-btn--lg fc-btn--block"
+      <Button
+        className="fc-btn--lg fc-btn--block"
         type="submit"
         loading={pending}
         loadingLabel="Creating account…"
       >
         Create account <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />
-      </LoadingButton>
+      </Button>
 
       <p className="auth-note">
         Demo registration only. Passwords are not stored; use a throwaway password.

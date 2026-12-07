@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { Button, Input } from "@freshcery/react";
 import { icon } from "@freshcery/core";
 
 const columns = [
@@ -72,17 +73,14 @@ export function SiteFooter() {
               <label className="fc-sr-only" htmlFor="footer-email">
                 Email address
               </label>
-              <input
+              <Input
                 id="footer-email"
-                className="fc-input"
                 type="email"
                 name="email"
                 placeholder="you@example.com"
                 required
               />
-              <button className="fc-btn" type="submit">
-                Join
-              </button>
+              <Button type="submit">Join</Button>
             </form>
           </div>
         </div>

@@ -3,10 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { formatMoney, icon, showToast, type Order } from "@freshcery/core";
-import { useCart } from "@freshcery/react";
+import { Button, Field, Input, Textarea, useCart } from "@freshcery/react";
 import { useAccount } from "./AccountProvider";
 import { commerce } from "../../lib/commerce";
-import { LoadingButton } from "./LoadingButton";
 
 const DELIVERY_FEE = 590;
 const slots = [
@@ -165,37 +164,21 @@ export function CheckoutView() {
             <h2>Contact</h2>
           </div>
           <div className="form-grid">
-            <label className="fc-field">
-              <span className="fc-label">Full name</span>
-              <input
-                className="fc-input"
-                name="name"
-                autoComplete="name"
-                required
-                defaultValue={user?.name ?? ""}
-              />
-            </label>
-            <label className="fc-field">
-              <span className="fc-label">Email</span>
-              <input
-                className="fc-input"
+            <Field label="Full name">
+              <Input name="name" autoComplete="name" required defaultValue={user?.name ?? ""} />
+            </Field>
+            <Field label="Email">
+              <Input
                 name="email"
                 type="email"
                 autoComplete="email"
                 required
                 defaultValue={user?.email ?? ""}
               />
-            </label>
-            <label className="fc-field form-grid__wide">
-              <span className="fc-label">Phone (optional, for the driver)</span>
-              <input
-                className="fc-input"
-                name="phone"
-                type="tel"
-                autoComplete="tel"
-                defaultValue={user?.phone ?? ""}
-              />
-            </label>
+            </Field>
+            <Field label="Phone (optional, for the driver)" className="form-grid__wide">
+              <Input name="phone" type="tel" autoComplete="tel" defaultValue={user?.phone ?? ""} />
+            </Field>
           </div>
         </section>
 
@@ -205,45 +188,37 @@ export function CheckoutView() {
             <h2>Delivery address</h2>
           </div>
           <div className="form-grid">
-            <label className="fc-field form-grid__wide">
-              <span className="fc-label">Street address</span>
-              <input
-                className="fc-input"
+            <Field label="Street address" className="form-grid__wide">
+              <Input
                 name="address"
                 autoComplete="street-address"
                 required
                 defaultValue={user?.address.line1 ?? ""}
               />
-            </label>
-            <label className="fc-field">
-              <span className="fc-label">City</span>
-              <input
-                className="fc-input"
+            </Field>
+            <Field label="City">
+              <Input
                 name="city"
                 autoComplete="address-level2"
                 required
                 defaultValue={user?.address.city ?? ""}
               />
-            </label>
-            <label className="fc-field">
-              <span className="fc-label">Postcode</span>
-              <input
-                className="fc-input"
+            </Field>
+            <Field label="Postcode">
+              <Input
                 name="postcode"
                 autoComplete="postal-code"
                 required
                 defaultValue={user?.address.postcode ?? ""}
               />
-            </label>
-            <label className="fc-field form-grid__wide">
-              <span className="fc-label">Delivery notes (optional)</span>
-              <textarea
-                className="fc-textarea"
+            </Field>
+            <Field label="Delivery notes (optional)" className="form-grid__wide">
+              <Textarea
                 name="notes"
                 rows={3}
                 placeholder="Gate code, leave with a neighbour, the dog is friendly…"
               />
-            </label>
+            </Field>
           </div>
         </section>
 
@@ -322,14 +297,14 @@ export function CheckoutView() {
             </p>
           ) : null}
 
-          <LoadingButton
-            className="fc-btn fc-btn--lg fc-btn--block"
+          <Button
+            className="fc-btn--lg fc-btn--block"
             type="submit"
             loading={submitting}
             loadingLabel="Placing order…"
           >
             Place order <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />
-          </LoadingButton>
+          </Button>
           <p className="checkout-summary__note">
             Demo checkout via the generic REST adapter. No payment is taken and no data leaves this
             demo backend.

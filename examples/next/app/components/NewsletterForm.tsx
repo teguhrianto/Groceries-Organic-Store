@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { showToast } from "@freshcery/core";
-import { LoadingButton } from "./LoadingButton";
+import { Button, Input } from "@freshcery/react";
 
 export function NewsletterForm() {
   const [joined, setJoined] = useState(false);
@@ -33,7 +33,7 @@ export function NewsletterForm() {
       <label className="fc-sr-only" htmlFor="newsletter-email">
         Email address
       </label>
-      <input
+      <Input
         id="newsletter-email"
         name="email"
         type="email"
@@ -42,14 +42,14 @@ export function NewsletterForm() {
         placeholder="you@example.com"
         className="newsletter__input"
       />
-      <LoadingButton
-        className="fc-btn fc-btn--lg"
+      <Button
+        className="fc-btn--lg"
         type="submit"
         loading={pending}
         loadingLabel="Joining…"
       >
         Join the harvest
-      </LoadingButton>
+      </Button>
     </form>
   );
 }

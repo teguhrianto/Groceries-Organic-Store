@@ -1,6 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
+import { Select } from "@freshcery/react";
 
 const options = [
   { value: "featured", label: "Featured" },
@@ -22,8 +23,7 @@ export function SortSelect({ value, category, query }: SortSelectProps) {
   return (
     <label className="sort-select">
       <span>Sort</span>
-      <select
-        className="fc-select"
+      <Select
         value={value}
         onChange={(event) => {
           const params = new URLSearchParams();
@@ -39,7 +39,7 @@ export function SortSelect({ value, category, query }: SortSelectProps) {
             {option.label}
           </option>
         ))}
-      </select>
+      </Select>
     </label>
   );
 }

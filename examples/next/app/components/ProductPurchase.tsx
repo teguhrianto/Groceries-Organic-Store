@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { formatMoney, icon, showToast, type Product } from "@freshcery/core";
-import { QuantityStepper, useCart } from "@freshcery/react";
+import { Button, QuantityStepper, useCart } from "@freshcery/react";
 
 export function ProductPurchase({ product }: { product: Product }) {
   const [quantity, setQuantity] = useState(1);
@@ -25,8 +25,8 @@ export function ProductPurchase({ product }: { product: Product }) {
           label={`Quantity of ${product.name}`}
           className="purchase__stepper"
         />
-        <button
-          className={`fc-btn fc-btn--lg purchase__add${added ? " is-added" : ""}`}
+        <Button
+          className={`fc-btn--lg purchase__add${added ? " is-added" : ""}`}
           type="button"
           disabled={soldOut}
           onClick={() => {
@@ -48,7 +48,7 @@ export function ProductPurchase({ product }: { product: Product }) {
               <span dangerouslySetInnerHTML={{ __html: icon(added ? "check" : "basket", 17) }} />
             </>
           )}
-        </button>
+        </Button>
       </div>
       <p className="purchase__status" role="status" aria-live="polite">
         {added ? `${quantity} × ${product.name} added to your basket.` : ""}
