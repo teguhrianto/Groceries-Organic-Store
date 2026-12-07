@@ -34,9 +34,9 @@ function run(command, args) {
   execFileSync(command, args, { stdio: "inherit", env: process.env });
 }
 
-function alreadyPublished(name) {
+function alreadyPublished(name, wanted = version) {
   try {
-    execFileSync("npm", ["view", `${name}@${version}`, "version"], {
+    execFileSync("npm", ["view", `${name}@${wanted}`, "version"], {
       encoding: "utf8",
       stdio: ["ignore", "pipe", "ignore"],
     });
@@ -44,6 +44,25 @@ function alreadyPublished(name) {
   } catch {
     return false;
   }
+}
+
+function sleep(ms) {
+  Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, ms);
+}
+
+function waitForPublication(name, timeoutMs = 10 * 60 * 1000) {
+  const started = Date.now();
+  process.stdout.write(`Waiting for ${name}@${version} to appear on npm`);
+  while (Date.now() - started < timeoutMs) {
+    if (alreadyPublished(name)) {
+      process.stdout.write("\n");
+      return;
+    }
+    process.stdout.write(".");
+    sleep(10_000);
+  }
+  process.stdout.write("\n");
+  throw new Error(`${name}@${version} did not appear on npm within 10 minutes.`);
 }
 
 console.log(`\nFreshcery first publish · v${version}`);
@@ -76,6 +95,10 @@ for (const pkg of packages) {
   if (!tarball) throw new Error(`No tarball found for ${name}`);
   console.log(`\nPublishing ${name}@${version} — npm will ask for your 2FA/OTP`);
   run("npm", ["publish", join(packDir, tarball), "--access", "public"]);
+}
+
+for (const pkg of packages) {
+  waitForPublication(`@freshcery/${pkg}`);
 }
 
 for (const pkg of packages) {

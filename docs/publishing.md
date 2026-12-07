@@ -114,6 +114,12 @@ npm view @freshcery/core version
 npm view @freshcery/astro version
 ```
 
+New packages can take several minutes to appear even after npm returns `202
+Accepted`. `publish:first` waits for all five versions to resolve before it
+configures trust. If you are doing this manually, **wait until the versions
+resolve before running `npm trust`** — otherwise npm returns `400 Bad Request`
+because the package does not exist yet. Do not republish; it is already queued.
+
 ## Step 3 — Attach GitHub Actions as a trusted publisher
 
 This is a sensitive package-management action, so npm requires an interactive
@@ -218,8 +224,10 @@ and download an attestation from the package version page on npm.
 | --- | --- |
 | `ENEEDAUTH` | `npm login`, or in CI ensure `id-token: write` and a trusted publisher exists |
 | `E404` on `@freshcery/*` | Create the `freshcery` org, or rename the scope |
+| `E400` on `/trust` | The package is still being processed; wait until `npm view @freshcery/<pkg> version` resolves, then retry `pnpm trust:github` |
 | `E403` scope not found | You are not an owner of the org |
 | `npm trust` 404 | The package has not been published yet; do step 2 first |
+| `EOTP` during `npm trust` | Expected: sensitive package management requires interactive 2FA. Run it in a real terminal and complete the browser/OTP prompt |
 | 2FA prompt during `npm trust` | Expected; this is a sensitive action under the new policy |
 | OIDC publish fails | Check repo, `release.yml` filename and package trust list |
 | `EPERM` on `~/.npm` | Set `NPM_CONFIG_CACHE="$PWD/.npm-cache"` or fix cache ownership |
