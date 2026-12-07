@@ -33,8 +33,5 @@
     "preview:vanilla": "pnpm --filter @freshcery/vanilla-example preview",
     "trust:github": "node scripts/setup-npm-trust.mjs",
     "publish:first": "node scripts/first-publish.mjs"
-  },
-  "devDependencies": {
-    "playwright-core": "1.65.2"
   }
 }
