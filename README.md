@@ -462,10 +462,9 @@ component has a shared SSR fallback (`productCardFallback`,
 │   ├── vercel.json          # static landing deployment (root: landing)
 │   └── assets/
 ├── scripts/sync-assets.mjs  # copy shared images into example public dirs
-├── docs/deployment.md       # Vercel + GitHub Pages runbook
+├── docs/deployment.md       # Vercel landing + demo runbook
 ├── .github/workflows/
 │   ├── ci.yml
-│   ├── pages.yml            # deploy landing/ to GitHub Pages
 │   └── release.yml          # tag-driven npm staging (OIDC)
 ├── pnpm-workspace.yaml
 └── package.json

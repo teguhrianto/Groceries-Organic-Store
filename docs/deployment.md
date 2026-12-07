@@ -1,14 +1,12 @@
 # Deployment
 
 The Freshcery landing page is a static site in [`landing/`](../landing). It has no
-build step and no runtime dependencies, so it deploys cleanly from either
-Vercel or GitHub Pages.
+build step and no runtime dependencies, so it deploys cleanly from Vercel.
 
 **Live:**
 
 - Landing: <https://freshcery.teguhrianto.com/>
 - Demo (separate Vercel project): <https://freshcery-demo.teguhrianto.com/>
-- GitHub Pages mirror: <https://teguhrianto.github.io/Groceries-Organic-Store/>
 
 ## Local preview
 
@@ -39,25 +37,14 @@ supported monorepo setup: each project only builds the app it serves.
 
 Both integrations deploy production on `master` and previews for pull requests.
 
-## GitHub Pages
-
-The [`pages.yml`](../.github/workflows/pages.yml) workflow uploads `landing/` as
-the Pages artifact. Pages is configured with **build type: workflow** (not the old
-legacy branch deploy).
-
-Live URL: <https://teguhrianto.github.io/Groceries-Organic-Store/>
-
-The workflow runs on changes to `landing/**` or the workflow file, and can also
-be run manually with **workflow_dispatch**.
-
 ## Checks
 
 ```bash
-curl -I https://teguhrianto.github.io/Groceries-Organic-Store/
-curl -I https://groceries-organic-store-teguh-riantos-projects.vercel.app
+curl -I https://freshcery.teguhrianto.com/
+curl -I https://freshcery-demo.teguhrianto.com/
 ```
 
-Both should return `200` and the page title
+Both should return `200`; the landing title is
 `Freshcery UI — One storefront. Every framework.`.
 
 ## Notes
