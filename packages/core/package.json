@@ -23,7 +23,8 @@
     "build": "tsc -p tsconfig.build.json && cp src/styles.css dist/styles.css",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm build"
   },
   "devDependencies": {
     "happy-dom": "^21.0.0",
@@ -38,5 +39,8 @@
   },
   "bugs": {
     "url": "https://github.com/teguhrianto/Groceries-Organic-Store/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

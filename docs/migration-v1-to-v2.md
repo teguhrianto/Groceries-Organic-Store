@@ -30,12 +30,15 @@ storefront examples. This guide maps the old surface to the new one.
 | `shop.html` | `examples/next/app/shop/page.tsx`, `examples/astro/src/pages/shop.astro` | Category filters + search + sort |
 | `detail-product.html` | `examples/next/app/products/[slug]/page.tsx`, `examples/astro/src/pages/products/[slug].astro` | Real product data, related products, quantity stepper |
 | `cart.html` | `examples/next/app/cart/page.tsx`, `examples/astro/src/pages/cart.astro` | Live cart, free-delivery progress |
-| `checkout.html` | `examples/next/app/checkout/page.tsx` + vanilla demo dialog | Demo checkout only — wire your payment provider |
+| `checkout.html` | `examples/next/app/checkout/page.tsx` + vanilla demo dialog | Checkout through the generic REST adapter; the `/api` route is a demo stub |
 | `about.html` | `examples/next/app/about/page.tsx`, `examples/astro/src/pages/about.astro` | Story, growers, contact |
 | `faq.html` | `examples/next/app/faq/page.tsx`, `examples/astro/src/pages/faq.astro` | Delivery, returns, packaging, accounts |
-| `contact.html` | About page `#contact` | Email/address/hours + field-notes form |
-| `login.html`, `register.html`, `setting.html`, `transaction.html` | Not included | Requires auth/order backend; add your provider |
-| `privacy.html`, `terms.html` | Not included | Replace the footer links with your own legal pages |
+| `contact.html` | `examples/next/app/contact/page.tsx`, `examples/astro/src/pages/about.astro#contact` | Dedicated contact page in Next; contact section in Astro |
+| `login.html`, `register.html` | `examples/next/app/login`, `/register` | Demo auth in localStorage; wire a real provider |
+| `setting.html` | `/account/settings` | Profile, address, preferences, theme, reset |
+| `transaction.html` | `/account/orders` + `/account/orders/[id]` | Transactions list + order detail with live tracking |
+| `privacy.html`, `terms.html` | `/privacy`, `/terms` (Next and Astro) | Example legal copy, clearly marked for review |
+| — | `/blog`, `/blog/[slug]` | New journal; no v1 equivalent |
 
 ## Asset mapping
 
@@ -133,6 +136,12 @@ system. The old pages are available on `master` for reference.
 v1 did not have a real cart. Its dropdown and cart page used static sample items
 ("Carrot", Rp. 100.000). There is no cart state to migrate.
 
+v1 had no real auth or order history either. The v2 account, orders and tracking
+pages use a deliberate localStorage demo (`demo@freshcery.example`, any
+password). See `examples/next/lib/account.ts` and replace it with your auth and
+order API. The generic REST adapter in `@freshcery/core` is the intended seam for
+a real backend.
+
 v2 stores carts under `freshcery.cart.v1` in `localStorage` by default. If you
 already ship a cart under a different key, pass it explicitly:
 
@@ -152,8 +161,10 @@ createCart({ storageKey: "my-store.cart.v1" });
 - [ ] Move product data into a real source (CMS/API) and keep the `Product`
       shape or map to it.
 - [ ] Replace the sample images and update `imageAlt`.
-- [ ] Wire the checkout to a real payment/order backend.
-- [ ] Add legal pages for privacy/terms if you collect data.
+- [ ] Wire the checkout to a real payment/order backend (replace the `/api` REST
+      stub and the demo order store).
+- [ ] Replace the example privacy/terms copy with a reviewed policy if you
+      collect data.
 - [ ] Re-run accessibility and performance checks.
 
 ## Deployment notes

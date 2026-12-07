@@ -25,7 +25,8 @@
   "scripts": {
     "build": "node build.mjs",
     "typecheck": "node --check build.mjs",
-    "prepack": "node build.mjs"
+    "prepack": "node build.mjs",
+    "prepublishOnly": "pnpm build"
   },
   "homepage": "https://github.com/teguhrianto/Groceries-Organic-Store",
   "repository": {
@@ -35,5 +36,8 @@
   },
   "bugs": {
     "url": "https://github.com/teguhrianto/Groceries-Organic-Store/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

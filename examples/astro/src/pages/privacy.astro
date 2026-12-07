@@ -1,0 +1,9 @@
+---
+import Base from "../layouts/Base.astro";
+import LegalPage from "../components/LegalPage.astro";
+import { privacy } from "../data/legal";
+---
+
+<Base title="Privacy policy · Freshcery" description="How the Freshcery demo stores and uses your information.">
+  <LegalPage document={privacy} />
+</Base>

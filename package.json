@@ -30,6 +30,7 @@
     "preview:next": "pnpm --filter @freshcery/next start",
     "preview:astro": "pnpm --filter @freshcery/astro-example preview",
     "preview:vue": "pnpm --filter @freshcery/vue-example preview",
-    "preview:vanilla": "pnpm --filter @freshcery/vanilla-example preview"
+    "preview:vanilla": "pnpm --filter @freshcery/vanilla-example preview",
+    "release": "pnpm build:packages && pnpm test && pnpm -r --filter './packages/**' publish --access public --no-git-checks"
   }
 }

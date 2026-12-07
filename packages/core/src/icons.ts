@@ -13,7 +13,11 @@ export type IconName =
   | "moon"
   | "menu"
   | "search"
-  | "sprout";
+  | "sprout"
+  | "shield"
+  | "link"
+  | "share"
+  | "user";
 
 const paths: Record<IconName, string> = {
   leaf: '<path d="M5 19c0-8 6-14 15-15-1 9-7 15-15 15Z"/><path d="M5 21c2.5-6 7-10 13-13"/>',
@@ -36,6 +40,14 @@ const paths: Record<IconName, string> = {
   search: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 4.5 4.5"/>',
   sprout:
     '<path d="M12 21v-8"/><path d="M12 13C7 13 4 10 4 5c5 0 8 3 8 8Z"/><path d="M12 11c0-4 2.7-7 7-7 0 4-2.7 7-7 7Z"/>',
+  shield:
+    '<path d="M12 3 5 6v5c0 4.5 3 8 7 10 4-2 7-5.5 7-10V6l-7-3Z"/><path d="m9 12 2 2 4-4"/>',
+  link:
+    '<path d="M10 13.5a4 4 0 0 0 5.7 0l2.8-2.8a4 4 0 0 0-5.7-5.7L11.5 6.3"/><path d="M14 10.5a4 4 0 0 0-5.7 0l-2.8 2.8a4 4 0 0 0 5.7 5.7l1.3-1.3"/>',
+  share:
+    '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="m8.2 10.8 7.6-4.4M8.2 13.2l7.6 4.4"/>',
+  user:
+    '<circle cx="12" cy="8" r="3.5"/><path d="M5 20c.8-3.8 3.5-6 7-6s6.2 2.2 7 6"/>',
 };
 
 const filled: IconName[] = ["star"];

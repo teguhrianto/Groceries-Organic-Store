@@ -23,7 +23,18 @@ The framework-agnostic rewrite.
   and plain HTML + TypeScript.
 - Full browse → basket → checkout demo flows; native `<dialog>` checkout in the
   vanilla demo.
-- 36 core tests with Vitest and happy-dom.
+- Generic REST `CommerceAdapter` (`createRestCommerceAdapter`) with typed orders,
+  tracking stops, normalized `CommerceError` handling and 44 core tests.
+- Complete Next.js account surface: demo login/register, dashboard, transactions
+  list, order detail with live delivery tracking, and settings.
+- Journal (list + article detail) in Next and Astro, with JSON-LD, sharing and
+  related posts.
+- Privacy, terms and contact pages, with example legal copy clearly marked.
+- Demo REST backend in the Next example (`/api/products`, `/api/orders`) wired to
+  checkout; `NEXT_PUBLIC_COMMERCE_API_URL` switches to a real backend.
+- Public npm publishing setup: `publishConfig.access`, a tag-driven release
+  workflow with provenance, and a publishing runbook.
+- 44 core tests with Vitest and happy-dom.
 - CI workflow, pnpm workspace, shared asset pipeline, architecture, positioning
   and migration docs.
 - New brand system, 18 real products, 6 growers, light/dark themes and a

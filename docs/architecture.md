@@ -15,7 +15,7 @@ tokens ──► core ──┬──► react ──► examples/next      (Nex
 | Package | Responsibility | Runtime deps |
 | --- | --- | --- |
 | `@freshcery/tokens` | `tokens.json` → CSS variables, Tailwind v4 theme, TS helpers | none |
-| `@freshcery/core` | Product schema, catalog, money, cart store, Web Components, SSR markup, icons, theme | none |
+| `@freshcery/core` | Product schema, catalog, money, cart store, generic REST commerce adapter, Web Components, SSR markup, icons, theme | none |
 | `@freshcery/react` | `CartProvider`, `useCart`, `ProductCard`, `CartBadge`, `CartDrawer`, `QuantityStepper`, `ThemeToggle` | `@freshcery/core`, React peer |
 | `@freshcery/vue` | `FreshceryPlugin`, `useCart`, the same component set | `@freshcery/core`, Vue peer |
 | `@freshcery/astro` | `.astro` wrappers that server-render fallback markup and load the core script | `@freshcery/core`, Astro peer |
@@ -79,6 +79,62 @@ custom currency, storage key or storage implementation. Multiple instances of
 - Pass `storage: null` for SSR/tests and `createMemoryStorage()` for isolated
   tests.
 
+## Commerce adapter
+
+`packages/core/src/commerce.ts` defines the boundary between the UI and a
+commerce backend:
+
+```ts
+interface CommerceAdapter {
+  listProducts(): Promise<Product[]>;
+  createOrder(input: CreateOrderInput): Promise<Order>;
+  getOrder(id: string): Promise<Order | null>;
+  listOrders(): Promise<Order[]>;
+}
+```
+
+`createRestCommerceAdapter({ baseUrl, getToken, headers, fetchImpl })` implements
+the contract against four conventional endpoints:
+
+| Method | Path | Response |
+| --- | --- | --- |
+| `GET` | `/products` | `Product[]` or `{ products }` |
+| `GET` | `/orders` | `Order[]` or `{ orders }` |
+| `GET` | `/orders/:id` | `Order` (404 → `null`) |
+| `POST` | `/orders` | `Order` |
+
+The client sends product ids and quantities only; the backend is responsible for
+pricing, stock and totals. Failures are normalized to `CommerceError` with a
+status and payload. `Order` includes items, totals, delivery window, customer,
+address, timeline events and an optional `tracking` object with progress and
+stops.
+
+The Next example has a demo backend at `app/api/products` and `app/api/orders`.
+It stores orders in memory (a global map) and is wired through
+`examples/next/lib/commerce.ts`. Set `NEXT_PUBLIC_COMMERCE_API_URL` to point at a
+real service without touching the UI. Shopify or Medusa adapters can implement
+the same interface in a future version; the UI and account pages do not need to
+change.
+
+## Account and orders (Next demo)
+
+The complete account experience is intentionally a **demo layer**, not fake
+production auth:
+
+- `examples/next/lib/account.ts` is a localStorage store for profiles, session,
+  preferences and orders. It seeds `demo@freshcery.example` with three orders so
+  the dashboard and tracking pages are populated.
+- `AccountProvider` exposes `status`, `user`, `orders`, `login`, `register`,
+  `logout`, `updateProfile`, `recordOrder` and `resetDemoData`.
+- Passwords are **never stored or checked**. The login form says so. Real auth
+  must be wired to your provider.
+- Checkout posts to the local REST stub and, when signed in, records the returned
+  `Order` in the account store. The new order appears immediately in
+  `/account/orders` and its tracking page.
+- `app/account/orders/[id]` reads from the local account store. The demo API's
+  in-memory order map is not durable across server restarts; the account copy is
+  the durable browser-side record for this template.
+
 ## Tokens
 
 `packages/tokens/tokens.json` is the single source of truth:
@@ -139,6 +195,8 @@ that applies the saved preference before first paint.
 - Product/cart pages use small page-level TypeScript scripts rather than a
   framework island. This keeps the Astro demo JS-light and proves the core works
   without React or Vue.
+- The Astro site mirrors the marketing surface: journal list/detail, privacy and
+  terms. The account/checkout experience lives in the Next reference app.
 
 ## Accessibility
 
@@ -177,13 +235,41 @@ that applies the saved preference before first paint.
 - `elements.test.ts` — happy-dom tests for registration, product hydration,
   add-to-cart events, stepper clamping, badge updates, drawer open/close and
   theme toggling.
+- `commerce.test.ts` — REST URL construction, envelope unwrapping, auth headers,
+  error normalization, 404 handling and network failures.
 
-Run with `pnpm test` (Vitest 5, 36 tests).
+Run with `pnpm test` (Vitest 5, 44 tests). The commerce suite verifies URL
+construction, envelopes, auth headers, error normalization and the 404 →
+`null` contract.
+
+## Pages and data
+
+The Next reference app adds:
+
+- `app/blog` + `app/blog/[slug]` — journal content in `lib/blog.ts`, JSON-LD,
+  metadata, share controls and related posts.
+- `app/privacy`, `app/terms` — structured legal copy in `lib/legal.ts`.
+- `app/contact` — contact details and a demo form.
+- `app/login`, `app/register` — auth UI against the demo account store.
+- `app/account` — dashboard, orders/tracking, settings.
+- `app/api/*` — the demo REST commerce stub.
+
+The Astro app mirrors the journal and legal pages in `src/pages/blog`,
+`src/pages/privacy.astro` and `src/pages/terms.astro`.
+
+## Publishing
+
+The packages set `publishConfig.access: public`. `.github/workflows/release.yml`
+publishes all five packages on a `v*` tag with provenance. See
+[docs/publishing.md](publishing.md) for scope ownership, `NPM_TOKEN`, manual
+publishing and troubleshooting. The current environment has no npm credentials,
+so the actual publish is a maintainer step.
 
 ## Trade-offs and known limits
 
-- **No backend.** Checkout is a demo. Integrate Shopify/Medusa/Stripe in the
-  examples or replace the cart store's persistence layer.
+- **No production backend.** The default checkout uses a local REST stub and an
+  in-memory order map. The `CommerceAdapter` is the seam for Shopify/Medusa/your
+  API; payments and durable order storage are not included.
 - **No SSR of interactive drawer contents.** The drawer is client-only; the
   product content is server-rendered.
 - **Light DOM means class-name collisions are possible.** All core classes are
@@ -193,6 +279,8 @@ Run with `pnpm test` (Vitest 5, 36 tests).
   and call `cart.add` with the latest product snapshot.
 - **Local-first cart is per browser.** For logged-in carts, swap the storage
   adapter for a server sync layer.
+- **Demo auth is not auth.** It is a localStorage persona for completing the
+  pages. Do not collect real passwords with it.
 
 ## Extension points
 

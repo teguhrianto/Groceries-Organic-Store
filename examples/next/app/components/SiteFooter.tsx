@@ -16,8 +16,8 @@ const columns = [
     links: [
       { href: "/about", label: "Our farms" },
       { href: "/about#story", label: "Our story" },
+      { href: "/blog", label: "Journal" },
       { href: "/faq", label: "FAQ" },
-      { href: "/about#contact", label: "Contact" },
     ],
   },
   {
@@ -26,7 +26,8 @@ const columns = [
       { href: "/faq#delivery", label: "Delivery" },
       { href: "/faq#returns", label: "Returns" },
       { href: "/faq#packaging", label: "Packaging" },
-      { href: "/checkout", label: "Checkout" },
+      { href: "/contact", label: "Contact" },
+      { href: "/account", label: "Your account" },
     ],
   },
 ];
@@ -89,8 +90,8 @@ export function SiteFooter() {
         <div className="site-footer__bottom">
           <p>© {new Date().getFullYear()} Freshcery. A demo storefront for Freshcery UI.</p>
           <div className="site-footer__legal">
-            <Link href="/faq">Privacy</Link>
-            <Link href="/faq">Terms</Link>
+            <Link href="/privacy">Privacy</Link>
+            <Link href="/terms">Terms</Link>
             <a href="https://github.com/teguhrianto/Groceries-Organic-Store">Source</a>
           </div>
         </div>

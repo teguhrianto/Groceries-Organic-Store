@@ -2,6 +2,7 @@
 node_modules/
 .pnpm-store/
 .pnpm-cache/
+.npm-cache/
 
 # builds
 dist/

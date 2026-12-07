@@ -30,5 +30,8 @@
   },
   "bugs": {
     "url": "https://github.com/teguhrianto/Groceries-Organic-Store/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }

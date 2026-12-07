@@ -21,8 +21,9 @@ a direct-to-consumer food or farm brand who want a beautiful storefront without
 committing the design and cart logic to one framework.
 
 **What it deliberately is not:** a commerce backend, payment provider, CMS,
-page builder or subscription-billing platform. Integrate it with Shopify,
-Medusa, Stripe or a custom API.
+page builder or subscription-billing platform. It ships a generic REST
+`CommerceAdapter` to integrate with Shopify, Medusa, Stripe or a custom API; the
+Next demo includes a local REST stub for the complete checkout flow.
 
 ---
 
@@ -156,9 +157,10 @@ Alternatives to test:
 | One UI, every runtime | The same product card, drawer and stepper run in plain HTML, React/Next.js, Vue and Astro. | Four examples import the same `@freshcery/core` components. |
 | Zero lock-in | No runtime dependencies. Tokens are plain CSS variables. The cart is framework-agnostic. | `@freshcery/core` has no runtime deps; ~12 KB gzip. |
 | A real design system | One JSON token file generates CSS, Tailwind v4 theme and TypeScript. Dark mode included. | `packages/tokens`, generated `tokens.css` and `tailwind.css`. |
-| Local-first cart | Typed cart with persistence, stock clamping and cross-tab sync. No backend required. | `createCart`, 36 unit tests, working checkout demos. |
+| Local-first cart | Typed cart with persistence, stock clamping and cross-tab sync. No backend required. | `createCart`, 44 unit tests, working checkout demos. |
 | Accessible by default | Focus trap, Escape, focus restore, ARIA live regions, reduced motion, keyboard-first controls. | Core components and the drawer test coverage. |
 | SSR-friendly | Server-rendered fallback markup upgrades in place; no flash of empty content. | React/Vue/Astro adapters render shared fallback HTML. |
+| A complete storefront | Home, shop, product, basket, checkout, journal, auth, dashboard, transactions, tracking, settings and legal pages. | The Next reference builds 44 pages, including account and tracking flows. |
 
 ### Voice
 
@@ -228,15 +230,23 @@ Honesty here increases trust and pre-qualifies the right users.
 | Buyers expect a backend | Be explicit; ship a backend adapter next. |
 | Npm scope not owned / publish friction | Keep packages publish-ready; document git/workspace consumption until release. |
 
+## Decisions taken (v2.0.0)
+
+- **Positioning:** framework-agnostic commerce UI kit, as above.
+- **Publishing:** publish `@freshcery/*` publicly; release workflow and runbook
+  are in [publishing.md](publishing.md).
+- **First backend:** generic REST `CommerceAdapter`, with a working local stub.
+  Shopify/Medusa adapters are the next step, not a v2 dependency.
+- **Completeness:** the Next reference includes account, orders/tracking, journal
+  and legal pages; Astro mirrors the marketing/journal/legal surface.
+
 ## Open decisions
 
 - **License/commercial model:** MIT for the UI kit; paid starter/backend
   adapters? Keep MIT for now.
 - **Name:** keep `Freshcery` as the demo brand; the package scope is
   `@freshcery`. A separate neutral package name may be better for npm; decide
-  before publishing.
-- **First backend:** Shopify Storefront API vs. Medusa vs. a generic REST
-  contract. Generic cart adapter first is the least risky.
+  before the first publish.
 - **Visual identity:** the current cream/forest/clay palette is strong; consider
   a second theme (market blue or tomato red) to show token flexibility.
 - **Figma kit:** worth doing if agencies are the primary buyer.
@@ -246,7 +256,7 @@ Honesty here increases trust and pre-qualifies the right users.
 1. A 60-second screen recording of the same product card added in all four
    frameworks.
 2. Landing page A/B: "framework-agnostic" vs. "never rewrite your storefront".
-3. Publish a minimal `@freshcery/core` package and measure install-to-first-card
-   time with three developers.
+3. Publish `@freshcery/core` and measure install-to-first-card time with three
+   developers.
 4. Add Svelte as a fifth adapter; measure maintenance cost.
-5. Offer a "bring your own backend" guide with a 50-line REST cart adapter.
+5. Offer a "bring your own backend" guide for the generic REST adapter.

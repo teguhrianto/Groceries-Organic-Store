@@ -2,8 +2,10 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { formatMoney, icon } from "@freshcery/core";
+import { formatMoney, icon, type Order } from "@freshcery/core";
 import { useCart } from "@freshcery/react";
+import { useAccount } from "./AccountProvider";
+import { commerce } from "../../lib/commerce";
 
 const DELIVERY_FEE = 590;
 const slots = [
@@ -13,19 +15,21 @@ const slots = [
 ];
 
 interface Confirmation {
-  orderNumber: string;
+  order: Order;
   name: string;
-  total: number;
 }
 
 export function CheckoutView() {
   const cart = useCart();
+  const { user, status: accountStatus, recordOrder } = useAccount();
   const [mounted, setMounted] = useState(false);
   const [confirmation, setConfirmation] = useState<Confirmation | null>(null);
+  const [submitting, setSubmitting] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => setMounted(true), []);
 
-  if (!mounted) {
+  if (!mounted || accountStatus === "loading") {
     return <div className="skeleton skeleton--panel" aria-busy="true" aria-label="Loading checkout" />;
   }
 
@@ -34,22 +38,33 @@ export function CheckoutView() {
       <div className="order-confirmation">
         <span className="order-confirmation__icon" dangerouslySetInnerHTML={{ __html: icon("check", 30) }} />
         <p className="fc-eyebrow">Order confirmed</p>
-        <h2>Thank you, {confirmation.name.split(" ")[0]}.</h2>
+        <h2>Thank you, {confirmation.name.split(" ")[0] || "friend"}.</h2>
         <p>
-          Your order <strong>{confirmation.orderNumber}</strong> is with the growers. We will email
+          Your order <strong>{confirmation.order.number}</strong> is with the growers. We will email
           you the moment it leaves the farm.
         </p>
         <dl>
           <div>
             <dt>Total paid</dt>
-            <dd>{formatMoney(confirmation.total, "USD")}</dd>
+            <dd>{formatMoney(confirmation.order.totalCents, confirmation.order.currency)}</dd>
           </div>
           <div>
             <dt>Delivery</dt>
-            <dd>Tomorrow, 8am – 12pm</dd>
+            <dd>{confirmation.order.deliveryWindow.label}</dd>
           </div>
+          {confirmation.order.tracking ? (
+            <div>
+              <dt>Tracking</dt>
+              <dd>{confirmation.order.tracking.number}</dd>
+            </div>
+          ) : null}
         </dl>
         <div className="order-confirmation__actions">
+          {user ? (
+            <Link className="fc-btn" href={`/account/orders/${confirmation.order.id}`}>
+              Track this order
+            </Link>
+          ) : null}
           <Link className="fc-btn" href="/shop">
             Keep shopping
           </Link>
@@ -57,8 +72,15 @@ export function CheckoutView() {
             Back home
           </Link>
         </div>
+        {!user ? (
+          <p className="order-confirmation__demo">
+            Want live tracking? <Link href="/register">Create an account</Link> before your next
+            order — this guest order will not be added to an account.
+          </p>
+        ) : null}
         <p className="order-confirmation__demo">
-          This is a demo checkout. No payment was taken and no real order was placed.
+          Demo checkout. No payment was taken. The order was created by the local REST adapter at
+          <code> /api/orders</code>.
         </p>
       </div>
     );
@@ -83,16 +105,54 @@ export function CheckoutView() {
   return (
     <form
       className="checkout-layout"
-      onSubmit={(event) => {
+      onSubmit={async (event) => {
         event.preventDefault();
+        if (submitting) return;
+        setError(null);
         const form = new FormData(event.currentTarget);
-        setConfirmation({
-          orderNumber: `FR-${Date.now().toString(36).toUpperCase()}`,
-          name: String(form.get("name") || "friend"),
-          total,
-        });
-        cart.clear();
-        window.scrollTo({ top: 0, behavior: "smooth" });
+        const name = String(form.get("name") ?? "").trim();
+        const email = String(form.get("email") ?? "").trim();
+        const phone = String(form.get("phone") ?? "").trim();
+        const address = String(form.get("address") ?? "").trim();
+        const city = String(form.get("city") ?? "").trim();
+        const postcode = String(form.get("postcode") ?? "").trim();
+        const notes = String(form.get("notes") ?? "").trim();
+        const slot = String(form.get("slot") ?? "morning");
+        const payment = String(form.get("payment") ?? "card");
+
+        setSubmitting(true);
+        try {
+          const order = await commerce.createOrder({
+            items: cart.lines.map((line) => ({
+              productId: line.product.id,
+              quantity: line.quantity,
+            })),
+            customer: { name, email, phone: phone || undefined },
+            shippingAddress: {
+              line1: address,
+              city,
+              postcode,
+              country: "United Kingdom",
+            },
+            deliveryWindowId: slot,
+            paymentMethod: payment,
+            notes: notes || undefined,
+            currency: cart.currency,
+          });
+
+          if (user) recordOrder(order);
+          setConfirmation({ order, name });
+          cart.clear();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } catch (caught) {
+          setError(
+            caught instanceof Error
+              ? caught.message
+              : "We could not place the order. Please try again.",
+          );
+        } finally {
+          setSubmitting(false);
+        }
       }}
     >
       <div className="checkout-form">
@@ -104,11 +164,34 @@ export function CheckoutView() {
           <div className="form-grid">
             <label className="fc-field">
               <span className="fc-label">Full name</span>
-              <input className="fc-input" name="name" autoComplete="name" required />
+              <input
+                className="fc-input"
+                name="name"
+                autoComplete="name"
+                required
+                defaultValue={user?.name ?? ""}
+              />
             </label>
             <label className="fc-field">
               <span className="fc-label">Email</span>
-              <input className="fc-input" name="email" type="email" autoComplete="email" required />
+              <input
+                className="fc-input"
+                name="email"
+                type="email"
+                autoComplete="email"
+                required
+                defaultValue={user?.email ?? ""}
+              />
+            </label>
+            <label className="fc-field form-grid__wide">
+              <span className="fc-label">Phone (optional, for the driver)</span>
+              <input
+                className="fc-input"
+                name="phone"
+                type="tel"
+                autoComplete="tel"
+                defaultValue={user?.phone ?? ""}
+              />
             </label>
           </div>
         </section>
@@ -121,15 +204,33 @@ export function CheckoutView() {
           <div className="form-grid">
             <label className="fc-field form-grid__wide">
               <span className="fc-label">Street address</span>
-              <input className="fc-input" name="address" autoComplete="street-address" required />
+              <input
+                className="fc-input"
+                name="address"
+                autoComplete="street-address"
+                required
+                defaultValue={user?.address.line1 ?? ""}
+              />
             </label>
             <label className="fc-field">
               <span className="fc-label">City</span>
-              <input className="fc-input" name="city" autoComplete="address-level2" required />
+              <input
+                className="fc-input"
+                name="city"
+                autoComplete="address-level2"
+                required
+                defaultValue={user?.address.city ?? ""}
+              />
             </label>
             <label className="fc-field">
               <span className="fc-label">Postcode</span>
-              <input className="fc-input" name="postcode" autoComplete="postal-code" required />
+              <input
+                className="fc-input"
+                name="postcode"
+                autoComplete="postal-code"
+                required
+                defaultValue={user?.address.postcode ?? ""}
+              />
             </label>
             <label className="fc-field form-grid__wide">
               <span className="fc-label">Delivery notes (optional)</span>
@@ -212,12 +313,30 @@ export function CheckoutView() {
             </div>
           </dl>
 
-          <button className="fc-btn fc-btn--lg fc-btn--block" type="submit">
-            Place order <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />
+          {error ? (
+            <p className="checkout-error" role="alert">
+              {error}
+            </p>
+          ) : null}
+
+          <button className="fc-btn fc-btn--lg fc-btn--block" type="submit" disabled={submitting}>
+            {submitting ? (
+              "Placing order…"
+            ) : (
+              <>
+                Place order <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />
+              </>
+            )}
           </button>
           <p className="checkout-summary__note">
-            Demo checkout. No payment is taken and no data leaves this browser.
+            Demo checkout via the generic REST adapter. No payment is taken and no data leaves this
+            demo backend.
           </p>
+          {!user ? (
+            <p className="checkout-summary__note">
+              <Link href="/login?next=/checkout">Sign in</Link> to save this order and track it.
+            </p>
+          ) : null}
         </div>
       </aside>
     </form>

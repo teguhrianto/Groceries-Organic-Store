@@ -73,7 +73,7 @@ Production builds:
 
 ```bash
 pnpm build         # syncs assets, builds packages, then every example
-pnpm test          # 36 core unit tests (Vitest + happy-dom)
+pnpm test          # 44 core unit tests (Vitest + happy-dom)
 pnpm typecheck     # all packages and examples
 ```
 
@@ -84,7 +84,7 @@ pnpm typecheck     # all packages and examples
 | Package | What it gives you | Runtime deps |
 | --- | --- | --- |
 | [`@freshcery/tokens`](packages/tokens) | Token JSON → CSS variables, Tailwind v4 theme, TS helpers | 0 |
-| [`@freshcery/core`](packages/core) | Product schema, catalog, money helpers, cart store, 5 Web Components, SSR markup, icons, theme | 0 |
+| [`@freshcery/core`](packages/core) | Product schema, catalog, money helpers, cart store, generic REST commerce adapter, 5 Web Components, SSR markup, icons, theme | 0 |
 | [`@freshcery/react`](packages/react) | `CartProvider`, `useCart`, `ProductCard`, `CartBadge`, `CartDrawer`, `QuantityStepper`, `ThemeToggle` | React peer |
 | [`@freshcery/vue`](packages/vue) | `FreshceryPlugin`, `useCart`, the same component set | Vue peer |
 | [`@freshcery/astro`](packages/astro) | `.astro` wrappers with SSR fallback + client script | Astro peer |
@@ -94,14 +94,44 @@ different hosting models:
 
 | Example | Stack | What it demonstrates |
 | --- | --- | --- |
-| [`examples/next`](examples/next) | Next.js 16, React 19, App Router | Full storefront, server components, metadata, JSON-LD, checkout |
+| [`examples/next`](examples/next) | Next.js 16, React 19, App Router | **Complete reference**: storefront, account, orders + tracking, journal, legal, REST checkout |
 | [`examples/astro`](examples/astro) | Astro 7, Tailwind v4 | Static marketing site + shop, zero-framework islands |
 | [`examples/vue`](examples/vue) | Vue 3.5, Vite 8 | `useCart`, `v-model` stepper, SPA flow |
 | [`examples/vanilla`](examples/vanilla) | HTML + TypeScript, Vite 8 | No framework at all; native `<dialog>` checkout |
 
-> **Publishing note:** the packages are publish-ready but not yet on npm. Until
-> they are published, consume them from this workspace or via git. See
-> [Publishing](#publishing).
+> **Publishing note:** the packages are configured for public npm publication
+> (`publishConfig.access: public`, a tag-driven release workflow and provenance).
+> The final `npm publish` needs the npm scope owner's credentials; see
+> [docs/publishing.md](docs/publishing.md). Until then, consume them from this
+> workspace or via git.
+
+![Account, tracking, journal and legal pages](docs/images/complete-pages.jpg)
+
+### Complete storefront pages (Next.js reference)
+
+The Next.js example is the full reference site. The Astro example mirrors the
+journal, legal and marketing pages; Vue and vanilla focus on the catalogue and
+cart integration.
+
+| Route | Page |
+| --- | --- |
+| `/` | Storefront home |
+| `/shop` | Search, category filter and sort |
+| `/products/[slug]` | Product detail + quantity stepper |
+| `/cart` | Basket |
+| `/checkout` | Checkout through the generic REST adapter |
+| `/blog`, `/blog/[slug]` | Journal list and article |
+| `/login`, `/register` | Demo sign-in / registration |
+| `/account` | Dashboard: next delivery, orders, details |
+| `/account/orders` | Transactions list with filters |
+| `/account/orders/[id]` | Order detail + live delivery tracking |
+| `/account/settings` | Profile, address, preferences, theme, reset |
+| `/about`, `/faq`, `/contact` | Brand, support and contact |
+| `/privacy`, `/terms` | Example legal pages |
+
+**Demo account:** `demo@freshcery.example` / `harvest` (or any password). Auth is
+mocked in localStorage for the template; do not use a real password. See
+[docs/architecture.md](docs/architecture.md) for the demo/real boundary.
 
 ---
 
@@ -287,6 +317,49 @@ shared by the Web Components; `setDefaultCart()` lets an app inject its own.
 
 ---
 
+## Commerce adapter (generic REST)
+
+The core ships a dependency-free REST adapter, so the UI is not tied to a
+specific commerce platform:
+
+```ts
+import { createRestCommerceAdapter } from "@freshcery/core";
+
+const commerce = createRestCommerceAdapter({
+  baseUrl: "https://api.your-store.com",
+  getToken: () => localStorage.getItem("session"),
+});
+
+const products = await commerce.listProducts();
+const order = await commerce.createOrder({
+  items: [{ productId: "p-heirloom-tomatoes", quantity: 2 }],
+  customer: { name: "Maya Chen", email: "maya@example.com" },
+  shippingAddress: { line1: "14 Orchard Lane", city: "Bristol", postcode: "BS1 4QA" },
+  deliveryWindowId: "morning",
+});
+```
+
+Expected endpoints:
+
+| Method | Path | Response |
+| --- | --- | --- |
+| `GET` | `/products` | `Product[]` or `{ products }` |
+| `GET` | `/orders` | `Order[]` or `{ orders }` |
+| `GET` | `/orders/:id` | `Order` (404 → `null`) |
+| `POST` | `/orders` | `Order` |
+
+The adapter never trusts client prices: it sends product ids and quantities and
+lets the backend calculate totals. Errors are thrown as `CommerceError` with a
+status and payload.
+
+The Next example includes a demo REST stub at `/api/products` and `/api/orders`
+(in-memory, for the demo), wired through `examples/next/lib/commerce.ts`. Set
+`NEXT_PUBLIC_COMMERCE_API_URL` to point at a real backend without changing the UI.
+A Shopify or Medusa adapter can implement the same `CommerceAdapter` contract
+later.
+
+---
+
 ## Components
 
 | Element | What it does |
@@ -339,12 +412,18 @@ component has a shared SSR fallback (`productCardFallback`,
 │   ├── vue/                 # Vue bindings
 │   └── astro/               # Astro components
 ├── examples/
-│   ├── next/                # Next.js 16 flagship storefront
-│   ├── astro/               # Astro 7 + Tailwind v4 site
+│   ├── next/                # Next.js 16 complete storefront
+│   │   ├── app/account/     # dashboard, orders, tracking, settings
+│   │   ├── app/blog/        # journal list + article
+│   │   ├── app/api/         # demo REST commerce stub
+│   │   └── app/login, ...   # auth, legal, contact
+│   ├── astro/               # Astro 7 + Tailwind v4 site (journal, legal)
 │   ├── vue/                 # Vue 3 SPA demo
 │   └── vanilla/             # plain HTML + TypeScript demo
 ├── scripts/sync-assets.mjs  # copy shared images into example public dirs
-├── .github/workflows/ci.yml
+├── .github/workflows/
+│   ├── ci.yml
+│   └── release.yml          # tag-driven npm publish
 ├── pnpm-workspace.yaml
 └── package.json
 ```
@@ -364,8 +443,9 @@ gitignored; `pnpm sync:assets` copies them from `assets/`.
 | `pnpm dev:vanilla` | Start vanilla Vite on :5174 |
 | `pnpm build` | Build packages + all examples |
 | `pnpm build:packages` | Build only `packages/*` |
-| `pnpm test` | Run 36 core tests |
+| `pnpm test` | Run 44 core tests |
 | `pnpm typecheck` | Typecheck all packages and examples |
+| `pnpm release` | Build, test and publish all `@freshcery/*` packages |
 | `pnpm sync:assets` | Copy brand/product/editorial images into examples |
 | `pnpm preview:*` | Preview a built example |
 
@@ -376,20 +456,29 @@ Previews: `preview:next` (:3000), `preview:astro` (:4321), `preview:vue`
 
 ## Publishing
 
-The packages are workspace-local and publish-ready; the examples are marked
-`private`. Before publishing, decide on the npm scope (the current packages use
-`@freshcery`). Then:
+The packages are configured for public npm publication and the examples are
+marked `private`. The repository includes a tag-driven release workflow
+(`.github/workflows/release.yml`) that builds, typechecks, tests and publishes
+with provenance.
+
+**Before the first publish:** the `@freshcery` scope must be owned by your npm
+account or organization, and the publishing machine or CI needs an `NPM_TOKEN`.
+This checkout is not authenticated with npm, so the final publish step must be
+run by the scope owner.
 
 ```bash
+# Manual publish (all packages, dependency order)
 pnpm build:packages
-pnpm --filter @freshcery/tokens publish --access public
-pnpm --filter @freshcery/core publish --access public
-pnpm --filter @freshcery/react publish --access public
-pnpm --filter @freshcery/vue publish --access public
-pnpm --filter @freshcery/astro publish --access public
+pnpm test
+pnpm -r --filter "./packages/**" publish --access public --no-git-checks
+
+# Or tag and let CI publish
+git tag v2.0.0
+git push origin v2.0.0
 ```
 
-The workspace `workspace:^` dependency ranges are rewritten by pnpm on publish.
+Full instructions, scope checks, provenance and troubleshooting:
+[docs/publishing.md](docs/publishing.md).
 
 ---
 
@@ -404,11 +493,18 @@ mapping, removed dependencies, asset mapping, and the porting checklist.
 ## Status & roadmap
 
 - **v2.0.0** — framework-agnostic core, React/Vue/Astro adapters, four demos,
-  tokens, local-first cart, dark mode, a11y, tests.
-- Next: publish packages, add a Shopify Storefront API cart adapter, add a
-  `create-freshcery` starter, and a Svelte adapter.
-- Not included by design: auth, order management, payments, CMS, email. The
-  demo checkout is intentionally a dead end without a backend.
+  tokens, local-first cart, dark mode, a11y, 44 tests.
+- **Complete Next.js surface** — account dashboard, transactions, order detail
+  with live delivery tracking, settings, login/register, journal, legal, contact
+  and a working checkout through the generic REST adapter.
+- **Publishing** — public `publishConfig`, tag-driven release workflow with
+  provenance and a publishing runbook.
+- Next: publish the packages (needs npm scope credentials), add a Shopify
+  Storefront API or Medusa adapter, a `create-freshcery` starter, and a Svelte
+  adapter.
+- Not real by design: authentication, payments, email and order fulfilment. The
+  demo auth and `/api` order stub exist to make the pages complete; replace them
+  with your provider before launch.
 
 ### Tooling compatibility
 

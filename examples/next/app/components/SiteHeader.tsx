@@ -1,12 +1,14 @@
 import Link from "next/link";
 import { icon } from "@freshcery/core";
 import { CartBadge, ThemeToggle } from "@freshcery/react";
+import { AccountMenu } from "./AccountMenu";
 
 const links = [
   { href: "/shop", label: "Shop" },
+  { href: "/blog", label: "Journal" },
   { href: "/about", label: "Our farms" },
   { href: "/faq", label: "FAQ" },
-  { href: "/about#contact", label: "Contact" },
+  { href: "/contact", label: "Contact" },
 ];
 
 export function SiteHeader() {
@@ -41,6 +43,7 @@ export function SiteHeader() {
 
           <div className="nav-actions">
             <ThemeToggle />
+            <AccountMenu />
             <CartBadge label="Basket" />
             <details className="mobile-menu">
               <summary aria-label="Open menu">

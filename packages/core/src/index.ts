@@ -7,6 +7,7 @@ export * from "./markup.js";
 export * from "./icons.js";
 export * from "./theme.js";
 export * from "./define.js";
+export * from "./commerce.js";
 
 export { FcProductCard } from "./elements/product-card.js";
 export { FcQuantityStepper } from "./elements/quantity-stepper.js";

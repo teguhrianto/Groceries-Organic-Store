@@ -10,6 +10,8 @@ storefronts.
 - Five accessible, light-DOM Web Components:
   `<fc-product-card>`, `<fc-quantity-stepper>`, `<fc-cart-badge>`,
   `<fc-cart-drawer>`, `<fc-theme-toggle>`.
+- `createRestCommerceAdapter()` with a typed `CommerceAdapter` contract for
+  products, orders and tracking.
 - SSR fallback markup for React/Vue/Astro adapters.
 - Inline SVG icon set, theme helpers and component CSS.
 
@@ -52,6 +54,20 @@ cart.subscribe((state) => console.log(state.count, state.subtotalCents));
 
 Pass `storage: null` for SSR/tests, or use `createMemoryStorage()`.
 
+## Commerce adapter
+
+```ts
+import { createRestCommerceAdapter } from "@freshcery/core";
+
+const commerce = createRestCommerceAdapter({ baseUrl: "https://api.example.com" });
+const products = await commerce.listProducts();
+const order = await commerce.createOrder(input);
+```
+
+Endpoints: `GET /products`, `GET /orders`, `GET /orders/:id`, `POST /orders`.
+The adapter sends product ids and quantities only, so the backend owns pricing,
+stock and totals. Errors are thrown as `CommerceError`.
+
 ## SSR
 
 `defineFreshcery()` is a no-op on the server. Use the shared renderers to output
@@ -74,7 +90,8 @@ without Shadow DOM barriers.
 pnpm test
 ```
 
-36 tests cover cart maths, persistence, corruption handling, catalog integrity,
-markup escaping, element hydration, drawer behaviour and theme toggling.
+44 tests cover cart maths, persistence, corruption handling, catalog integrity,
+markup escaping, element hydration, drawer behaviour, theme toggling and the
+generic REST commerce adapter.
 
 MIT licensed.

@@ -156,6 +156,12 @@ fc-cart-drawer[open] {
   font-size: 0.9375rem;
 }
 
+.fc-btn--sm {
+  min-height: 36px;
+  padding: 8px 14px;
+  font-size: 0.75rem;
+}
+
 .fc-btn--block {
   width: 100%;
 }

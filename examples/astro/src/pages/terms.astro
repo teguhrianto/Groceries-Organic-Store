@@ -1,0 +1,9 @@
+---
+import Base from "../layouts/Base.astro";
+import LegalPage from "../components/LegalPage.astro";
+import { terms } from "../data/legal";
+---
+
+<Base title="Terms & conditions · Freshcery" description="The terms that apply to the Freshcery demo storefront.">
+  <LegalPage document={terms} />
+</Base>

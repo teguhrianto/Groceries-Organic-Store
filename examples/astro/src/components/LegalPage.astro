@@ -1,0 +1,62 @@
+---
+import type { LegalDocument } from "../data/legal";
+
+export interface Props {
+  document: LegalDocument;
+}
+
+const { document } = Astro.props;
+---
+
+<section class="border-b border-line bg-bg-subtle">
+  <div class="mx-auto max-w-[1240px] px-6 py-10 lg:py-14">
+    <nav class="mb-5 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted" aria-label="Breadcrumb">
+      <a class="hover:text-ink" href="/">Home</a>
+      <span>/</span>
+      <span class="normal-case tracking-normal text-ink-soft">{document.title}</span>
+    </nav>
+    <p class="fc-eyebrow">{document.eyebrow}</p>
+    <h1 class="mt-2 font-display text-[clamp(2.6rem,5vw,4.2rem)] font-semibold leading-[0.98] tracking-[-0.045em]">{document.title}</h1>
+    <p class="mt-3 text-[10.5px] uppercase tracking-wider text-muted">Last updated {document.updated}</p>
+  </div>
+</section>
+
+<div class="mx-auto grid max-w-[1240px] gap-10 px-6 py-12 lg:grid-cols-[220px_1fr] lg:gap-16 lg:py-20">
+  <aside class="lg:sticky lg:top-[128px] lg:self-start">
+    <p class="fc-eyebrow">On this page</p>
+    <nav class="mt-3 flex flex-wrap gap-x-4 gap-y-2 lg:grid" aria-label={`${document.title} sections`}>
+      {document.sections.map((section) => (
+        <a class="text-[11.5px] leading-snug text-muted hover:text-ink" href={`#${section.id}`}>{section.title}</a>
+      ))}
+    </nav>
+    <div class="mt-5 hidden rounded-xl bg-bg-subtle p-3 text-[10px] leading-relaxed text-muted lg:block">
+      Example copy. Replace with a policy reviewed for your business.
+    </div>
+  </aside>
+
+  <article class="max-w-[760px]">
+    <p class="rounded-r-xl border-l-[3px] border-citrus-400 bg-bg-subtle px-4 py-3.5 text-[13.5px] leading-[1.7] text-ink-soft">
+      {document.intro}
+    </p>
+    {document.sections.map((section) => (
+      <section id={section.id} class="mt-9 scroll-mt-[130px]">
+        <h2 class="mb-2.5 font-display text-[clamp(1.4rem,2.3vw,1.75rem)] font-semibold tracking-[-0.025em]">{section.title}</h2>
+        {section.paragraphs.map((paragraph) => (
+          <p class="mb-3 text-[13.5px] leading-[1.75] text-muted">{paragraph}</p>
+        ))}
+        {section.items ? (
+          <ul class="my-3 grid list-disc gap-1.5 pl-4 text-[13px] leading-[1.65] text-muted">
+            {section.items.map((item) => <li>{item}</li>)}
+          </ul>
+        ) : null}
+      </section>
+    ))}
+    <div class="mt-10 rounded-2xl border border-line bg-panel p-6">
+      <p class="fc-eyebrow">Questions</p>
+      <h2 class="mt-1 font-display text-[1.5rem] font-semibold">We are a real inbox.</h2>
+      <p class="mt-2 text-[12.5px] leading-relaxed text-muted">
+        Email <a class="text-brand underline underline-offset-2" href="mailto:hello@freshcery.example">hello@freshcery.example</a> or use the <a class="text-brand underline underline-offset-2" href="/about#contact">contact section</a>. For a production store, add your registered company details here.
+      </p>
+    </div>
+  </article>
+</div>
