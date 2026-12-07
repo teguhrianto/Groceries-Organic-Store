@@ -4,6 +4,7 @@ on:
   push:
     tags:
       - "v*"
+  workflow_dispatch:
 
 # Tokenless npm staging via OIDC trusted publishing.
 # The trusted publisher has "npm stage publish" permission: CI stages a
