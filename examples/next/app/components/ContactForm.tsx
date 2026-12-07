@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { icon, showToast } from "@freshcery/core";
+import { LoadingButton } from "./LoadingButton";
 
 export function ContactForm() {
   const [sent, setSent] = useState(false);
@@ -67,23 +68,14 @@ export function ContactForm() {
           />
         </label>
       </div>
-      <button
-        className={`fc-btn fc-btn--lg${sending ? " is-loading" : ""}`}
+      <LoadingButton
+        className="fc-btn fc-btn--lg"
         type="submit"
-        disabled={sending}
-        aria-busy={sending}
+        loading={sending}
+        loadingLabel="Sending…"
       >
-        {sending ? (
-          <>
-            <span className="fc-spinner" aria-hidden="true" />
-            Sending…
-          </>
-        ) : (
-          <>
-            Send message <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 16) }} />
-          </>
-        )}
-      </button>
+        Send message <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 16) }} />
+      </LoadingButton>
       <p className="contact-form__note">We usually reply within a few hours, Tuesday to Saturday.</p>
     </form>
   );

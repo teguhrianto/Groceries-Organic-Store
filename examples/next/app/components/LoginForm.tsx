@@ -6,6 +6,7 @@ import { useState } from "react";
 import { icon, showToast } from "@freshcery/core";
 import { useAccount } from "./AccountProvider";
 import { DEMO_EMAIL, DEMO_PASSWORD } from "../../lib/account";
+import { LoadingButton } from "./LoadingButton";
 
 export function LoginForm({ nextPath = "/account" }: { nextPath?: string }) {
   const { login, status, user } = useAccount();
@@ -120,23 +121,14 @@ export function LoginForm({ nextPath = "/account" }: { nextPath?: string }) {
         </p>
       ) : null}
 
-      <button
-        className={`fc-btn fc-btn--lg fc-btn--block${pending ? " is-loading" : ""}`}
+      <LoadingButton
+        className="fc-btn fc-btn--lg fc-btn--block"
         type="submit"
-        disabled={pending}
-        aria-busy={pending}
+        loading={pending}
+        loadingLabel="Signing in…"
       >
-        {pending ? (
-          <>
-            <span className="fc-spinner" aria-hidden="true" />
-            Signing in…
-          </>
-        ) : (
-          <>
-            Sign in <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />
-          </>
-        )}
-      </button>
+        Sign in <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />
+      </LoadingButton>
 
       <p className="auth-note">
         Demo authentication only. Passwords are never stored or checked; accounts and orders live

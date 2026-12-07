@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { icon, showToast } from "@freshcery/core";
 import { useAccount } from "./AccountProvider";
+import { LoadingButton } from "./LoadingButton";
 
 export function RegisterForm({ nextPath = "/account" }: { nextPath?: string }) {
   const { register, status, user } = useAccount();
@@ -116,23 +117,14 @@ export function RegisterForm({ nextPath = "/account" }: { nextPath?: string }) {
         </p>
       ) : null}
 
-      <button
-        className={`fc-btn fc-btn--lg fc-btn--block${pending ? " is-loading" : ""}`}
+      <LoadingButton
+        className="fc-btn fc-btn--lg fc-btn--block"
         type="submit"
-        disabled={pending}
-        aria-busy={pending}
+        loading={pending}
+        loadingLabel="Creating account…"
       >
-        {pending ? (
-          <>
-            <span className="fc-spinner" aria-hidden="true" />
-            Creating account…
-          </>
-        ) : (
-          <>
-            Create account <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />
-          </>
-        )}
-      </button>
+        Create account <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />
+      </LoadingButton>
 
       <p className="auth-note">
         Demo registration only. Passwords are not stored; use a throwaway password.

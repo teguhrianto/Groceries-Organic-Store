@@ -6,6 +6,7 @@ import { applyTheme, icon, showToast } from "@freshcery/core";
 import { useCart } from "@freshcery/react";
 import { useAccount } from "./AccountProvider";
 import type { AccountPreferences } from "../../lib/account";
+import { LoadingButton } from "./LoadingButton";
 
 type ThemeChoice = "light" | "dark" | "system";
 
@@ -238,21 +239,14 @@ export function SettingsView() {
         </div>
 
         <div className="settings-card__actions">
-          <button
-            className={`fc-btn${saving ? " is-loading" : ""}`}
+          <LoadingButton
+            className="fc-btn"
             type="submit"
-            disabled={saving}
-            aria-busy={saving}
+            loading={saving}
+            loadingLabel="Saving…"
           >
-            {saving ? (
-              <>
-                <span className="fc-spinner" aria-hidden="true" />
-                Saving…
-              </>
-            ) : (
-              "Save changes"
-            )}
-          </button>
+            Save changes
+          </LoadingButton>
           {status ? (
             <span className="settings-status" role="status">
               <span dangerouslySetInnerHTML={{ __html: icon("check", 15) }} />

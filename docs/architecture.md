@@ -237,8 +237,10 @@ that applies the saved preference before first paint.
   theme toggling.
 - `commerce.test.ts` — REST URL construction, envelope unwrapping, auth headers,
   error normalization, 404 handling and network failures.
+- `pagination.test.ts` — page slicing, clamping, ranges, empty lists and oversized
+  page sizes.
 
-Run with `pnpm test` (Vitest 5, 44 tests). The commerce suite verifies URL
+Run with `pnpm test` (Vitest 5, 48 tests). The commerce suite verifies URL
 construction, envelopes, auth headers, error normalization and the 404 →
 `null` contract.
 

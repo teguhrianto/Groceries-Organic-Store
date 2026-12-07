@@ -110,7 +110,7 @@ Production builds:
 
 ```bash
 pnpm build         # syncs assets, builds packages, then every example
-pnpm test          # 44 core unit tests (Vitest + happy-dom)
+pnpm test          # 48 core unit tests (Vitest + happy-dom)
 pnpm typecheck     # all packages and examples
 ```
 
@@ -487,7 +487,7 @@ gitignored; `pnpm sync:assets` copies them from `assets/`.
 | `pnpm dev:vanilla` | Start vanilla Vite on :5174 |
 | `pnpm build` | Build packages + all examples |
 | `pnpm build:packages` | Build only `packages/*` |
-| `pnpm test` | Run 44 core tests |
+| `pnpm test` | Run 48 core tests |
 | `pnpm typecheck` | Typecheck all packages and examples |
 | `pnpm publish:first` | One-time interactive first publish + trusted-publisher setup |
 | `pnpm trust:github` | Attach the release workflow as an npm trusted publisher (after first publish) |
@@ -556,6 +556,8 @@ mapping, removed dependencies, asset mapping, and the porting checklist.
 
 ## Status
 
+- **Unreleased** — toast feedback, loading shimmer, interaction motion, shop
+  pagination and a 48-test core suite.
 - **v2.0.1** — first staged OIDC release; all five packages live on npm.
 - **v2.0.0** — framework-agnostic core, React/Vue/Astro adapters, four demos,
   tokens, local-first cart, dark mode, a11y, 44 tests.
@@ -584,6 +586,7 @@ use case asks for them.
 - [x] Complete Next.js reference storefront and live demo
 - [x] Generic REST `CommerceAdapter` with typed orders and tracking
 - [x] Static landing page with framework examples and package docs
+- [x] URL-driven shop pagination backed by a reusable core `paginate()` helper
 
 ### Next
 

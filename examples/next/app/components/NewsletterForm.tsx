@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { showToast } from "@freshcery/core";
+import { LoadingButton } from "./LoadingButton";
 
 export function NewsletterForm() {
   const [joined, setJoined] = useState(false);
@@ -41,21 +42,14 @@ export function NewsletterForm() {
         placeholder="you@example.com"
         className="newsletter__input"
       />
-      <button
-        className={`fc-btn fc-btn--lg${pending ? " is-loading" : ""}`}
+      <LoadingButton
+        className="fc-btn fc-btn--lg"
         type="submit"
-        disabled={pending}
-        aria-busy={pending}
+        loading={pending}
+        loadingLabel="Joining…"
       >
-        {pending ? (
-          <>
-            <span className="fc-spinner" aria-hidden="true" />
-            Joining…
-          </>
-        ) : (
-          "Join the harvest"
-        )}
-      </button>
+        Join the harvest
+      </LoadingButton>
     </form>
   );
 }

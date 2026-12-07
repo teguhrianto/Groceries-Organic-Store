@@ -12,6 +12,8 @@ All notable changes to this project are documented here.
   forms and image surfaces.
 - Reduced-motion-aware micro-interactions for add-to-cart, cart badge updates
   and drawer actions.
+- Reusable `paginate()` core utility and URL-driven shop pagination in the Next
+  reference storefront.
 
 ## [2.0.1] — 2026-12-08
 

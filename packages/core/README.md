@@ -68,6 +68,18 @@ Endpoints: `GET /products`, `GET /orders`, `GET /orders/:id`, `POST /orders`.
 The adapter sends product ids and quantities only, so the backend owns pricing,
 stock and totals. Errors are thrown as `CommerceError`.
 
+## Pagination
+
+`paginate(items, page, pageSize)` returns a clamped page slice plus
+`page`, `pageCount`, `total`, `start`, `end`, `hasPrevious`, `hasNext` and a
+`pages` array. Invalid URL params are normalized instead of throwing.
+
+```ts
+import { paginate } from "@freshcery/core";
+
+const results = paginate(products, Number(searchParams.get("page")), 9);
+```
+
 ## SSR
 
 `defineFreshcery()` is a no-op on the server. Use the shared renderers to output
@@ -90,7 +102,7 @@ without Shadow DOM barriers.
 pnpm test
 ```
 
-44 tests cover cart maths, persistence, corruption handling, catalog integrity,
+48 tests cover cart maths, persistence, corruption handling, catalog integrity,
 markup escaping, element hydration, drawer behaviour, theme toggling and the
 generic REST commerce adapter.
 

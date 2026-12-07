@@ -6,6 +6,7 @@ import { formatMoney, icon, showToast, type Order } from "@freshcery/core";
 import { useCart } from "@freshcery/react";
 import { useAccount } from "./AccountProvider";
 import { commerce } from "../../lib/commerce";
+import { LoadingButton } from "./LoadingButton";
 
 const DELIVERY_FEE = 590;
 const slots = [
@@ -321,23 +322,14 @@ export function CheckoutView() {
             </p>
           ) : null}
 
-          <button
-            className={`fc-btn fc-btn--lg fc-btn--block${submitting ? " is-loading" : ""}`}
+          <LoadingButton
+            className="fc-btn fc-btn--lg fc-btn--block"
             type="submit"
-            disabled={submitting}
-            aria-busy={submitting}
+            loading={submitting}
+            loadingLabel="Placing order…"
           >
-            {submitting ? (
-              <>
-                <span className="fc-spinner" aria-hidden="true" />
-                Placing order…
-              </>
-            ) : (
-              <>
-                Place order <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />
-              </>
-            )}
-          </button>
+            Place order <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />
+          </LoadingButton>
           <p className="checkout-summary__note">
             Demo checkout via the generic REST adapter. No payment is taken and no data leaves this
             demo backend.

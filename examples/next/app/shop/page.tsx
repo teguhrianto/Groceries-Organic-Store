@@ -5,11 +5,13 @@ import {
   getProductsByCategory,
   icon,
   searchProducts,
+  paginate,
   type CategoryId,
   type Product,
 } from "@freshcery/core";
 import { ProductCard } from "@freshcery/react";
 import { SortSelect } from "../components/SortSelect";
+import { Pagination } from "../components/Pagination";
 
 export const metadata: Metadata = {
   title: "Shop the harvest",
@@ -39,11 +41,12 @@ function sortProducts(items: Product[], sort: string): Product[] {
   }
 }
 
-function hrefFor(category: string, query: string, sort: string): string {
+function hrefFor(category: string, query: string, sort: string, page = 1): string {
   const params = new URLSearchParams();
   if (category !== "all") params.set("category", category);
   if (query) params.set("q", query);
   if (sort !== "featured") params.set("sort", sort);
+  if (page > 1) params.set("page", String(page));
   const queryString = params.toString();
   return queryString ? `/shop?${queryString}` : "/shop";
 }
@@ -56,10 +59,12 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
     : "all";
   const query = first(params.q).trim();
   const sort = first(params.sort) || "featured";
+  const requestedPage = Number(first(params.page));
 
   let items = query ? searchProducts(query) : getProductsByCategory(category);
   if (query && category !== "all") items = items.filter((product) => product.category === category);
   items = sortProducts(items, sort);
+  const results = paginate(items, Number.isFinite(requestedPage) ? requestedPage : 1, 9);
 
   const activeCategory = categories.find((item) => item.id === category);
 
@@ -136,17 +141,22 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
 
           <div className="shop-meta">
             <p>
-              <strong>{items.length}</strong> {items.length === 1 ? "thing" : "things"}
+              <strong>{results.total}</strong> {results.total === 1 ? "thing" : "things"}
               {query ? (
                 <>
                   {" "}matching <span className="shop-meta__query">“{query}”</span>
+                </>
+              ) : null}
+              {results.total > 0 ? (
+                <>
+                  {" "}· showing {results.start}–{results.end}
                 </>
               ) : null}
             </p>
             <SortSelect value={sort} category={category} query={query} />
           </div>
 
-          {items.length === 0 ? (
+          {results.items.length === 0 ? (
             <div className="empty-state">
               <span className="empty-state__icon" dangerouslySetInnerHTML={{ __html: icon("search", 26) }} />
               <h2>Nothing in this patch yet.</h2>
@@ -156,11 +166,18 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
               </Link>
             </div>
           ) : (
-            <div className="product-grid product-grid--shop">
-              {items.map((product, index) => (
-                <ProductCard key={product.id} product={product} priority={index < 4} />
-              ))}
-            </div>
+            <>
+              <div className="product-grid product-grid--shop">
+                {results.items.map((product, index) => (
+                  <ProductCard key={product.id} product={product} priority={index < 4} />
+                ))}
+              </div>
+              <Pagination
+                page={results.page}
+                pageCount={results.pageCount}
+                hrefFor={(page) => hrefFor(category, query, sort, page)}
+              />
+            </>
           )}
         </div>
       </section>
