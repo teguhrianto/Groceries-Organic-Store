@@ -166,11 +166,20 @@ NPM_TRUST_REPO=owner/repo NPM_TRUST_WORKFLOW=release.yml pnpm trust:github
 pnpm trust:github --dry-run
 ```
 
-Verify:
+Verify after each create:
 
 ```bash
 npm trust list @freshcery/core
 ```
+
+A successful create prints:
+
+```text
+Trust configuration created successfully for @freshcery/core
+```
+
+`No trust configurations found` means the create did not complete — not that
+the list command failed.
 
 In the npm web UI this is **Package → Settings → Trusted Publishing → GitHub
 Actions**, with:
@@ -249,6 +258,8 @@ and download an attestation from the package version page on npm.
 | `E403` scope not found | You are not an owner of the org |
 | `npm trust` 404 | The package has not been published yet; do step 2 first |
 | `EOTP` during `npm trust` | Expected: sensitive package management requires interactive 2FA. Run it in Terminal.app/iTerm, press Enter to open the browser, and approve. An IDE "Run" pane or agent shell is usually not a TTY. |
+| `No trust configurations found` | The read succeeded, but no publisher is attached yet. Run the create command (`npm trust github ...`), not just `trust list`. |
+| `trust list` asks for 2FA | Expected: trust configuration is a sensitive read/write. Complete the browser challenge in a real terminal; an empty list is not an error. |
 | `npm token list` is empty | Granular access tokens are not listed there; it does not mean you are logged out. Check `npm whoami`. |
 | 2FA prompt during `npm trust` | Expected; this is a sensitive action under the new policy |
 | OIDC publish fails | Check repo, `release.yml` filename and package trust list |
