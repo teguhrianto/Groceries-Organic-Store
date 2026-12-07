@@ -1316,6 +1316,12 @@ code {
   }
 }
 
+@media (max-width: 1080px) {
+  .header-demo {
+    display: none;
+  }
+}
+
 @media (max-width: 780px) {
   html {
     scroll-padding-top: 78px;
