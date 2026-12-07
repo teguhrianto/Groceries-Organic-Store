@@ -491,7 +491,7 @@
 }
 
 .account-hero__user strong,
-.account-hero__user span {
+.account-hero__user > div > span {
   display: block;
 }
 
@@ -690,7 +690,7 @@
   color: var(--fc-brand);
 }
 
-.dash-stat span {
+.dash-stat > div > span {
   display: block;
   color: var(--fc-muted);
   font-size: 9.5px;
