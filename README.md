@@ -480,11 +480,13 @@ The one-time sequence is:
    pnpm publish:first
    ```
    Or run `pnpm trust:github` after a manual publish.
-4. **Tag and push:**
+4. **First OIDC release is a new version.** `2.0.0` now exists from the manual
+   publish, so bump the packages (for example `2.0.1`), then tag and push that:
    ```bash
-   git tag v2.0.0
-   git push origin v2.0.0
+   git tag v2.0.1
+   git push origin v2.0.1
    ```
+   Do not tag `v2.0.0`; npm will reject the existing version.
 
 Step 2 and step 3 are the remaining external actions. The repo is prepared;
 publishing cannot succeed until the scope exists and the first OTP publish is

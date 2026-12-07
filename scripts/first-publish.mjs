@@ -11,8 +11,9 @@
  *   export NPM_CONFIG_CACHE="$PWD/.npm-cache"   # optional, avoids EPERM here
  *   pnpm publish:first
  *
- * Run this once. Later releases are tag-driven and tokenless:
- *   git tag v2.0.0 && git push origin v2.0.0
+ * Run this once. Later releases are tag-driven and tokenless. Because this
+ * publishes 2.0.0, bump to 2.0.1 for the first OIDC release:
+ *   git tag v2.0.1 && git push origin v2.0.1
  */
 import { execFileSync } from "node:child_process";
 import { mkdtempSync, readFileSync, readdirSync } from "node:fs";
@@ -26,6 +27,8 @@ const workflow = process.env.NPM_TRUST_WORKFLOW ?? "release.yml";
 const version = JSON.parse(
   readFileSync(join(root, "packages", "core", "package.json"), "utf8"),
 ).version;
+const [major, minor, patch] = version.split(".").map(Number);
+const nextVersion = `${major}.${minor}.${patch + 1}`;
 
 function run(command, args) {
   execFileSync(command, args, { stdio: "inherit", env: process.env });
@@ -93,7 +96,11 @@ for (const pkg of packages) {
 console.log(`
 Done. ${packages.length} packages are published and trusted.
 
-Next releases are tokenless OIDC:
-  git tag v${version}
-  git push origin v${version}
+v${version} was the one-time manual publish. Do not tag v${version}: npm will
+reject it as an existing version.
+
+For the first tokenless OIDC release, bump all packages to v${nextVersion},
+commit, then tag and push:
+  git tag v${nextVersion}
+  git push origin v${nextVersion}
 `);

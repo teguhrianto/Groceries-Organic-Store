@@ -156,7 +156,14 @@ Actions**, with:
 Do this for every package. npm currently supports one trusted publisher
 configuration per package.
 
-## Step 4 — Release tokenlessly
+## Step 4 — First OIDC release (new version)
+
+Version `2.0.0` was published manually in step 2 and already exists on npm.
+Do **not** tag `v2.0.0` — the workflow would try to publish an existing version
+and fail.
+
+For the first tokenless release, bump all five packages to the next version
+(for example `2.0.1`), commit, then tag **that** version:
 
 The workflow is already configured:
 
@@ -166,11 +173,9 @@ The workflow is already configured:
 - `pnpm pack` for each package (rewrites workspace ranges)
 - `npm publish <tarball> --access public --provenance` with **no auth token**
 
-Tag and push:
-
 ```bash
-git tag v2.0.0
-git push origin v2.0.0
+git tag v2.0.1
+git push origin v2.0.1
 ```
 
 GitHub Actions exchanges its OIDC identity for a short-lived npm publish
@@ -203,6 +208,8 @@ and download an attestation from the package version page on npm.
   release.
 - Bump all five package versions together, publish `tokens` and `core` before
   dependants, and tag the exact commit that was published.
+- The manual first release has its own version; the first OIDC release is the
+  next version (for example `2.0.1`), never the already-published `2.0.0`.
 - Use `npm deprecate` rather than unpublishing a version consumers may depend on.
 
 ## Troubleshooting
