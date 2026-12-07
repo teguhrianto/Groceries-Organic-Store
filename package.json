@@ -31,6 +31,7 @@
     "preview:astro": "pnpm --filter @freshcery/astro-example preview",
     "preview:vue": "pnpm --filter @freshcery/vue-example preview",
     "preview:vanilla": "pnpm --filter @freshcery/vanilla-example preview",
-    "trust:github": "node scripts/setup-npm-trust.mjs"
+    "trust:github": "node scripts/setup-npm-trust.mjs",
+    "publish:first": "node scripts/first-publish.mjs"
   }
 }

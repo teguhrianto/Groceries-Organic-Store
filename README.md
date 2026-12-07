@@ -446,6 +446,7 @@ gitignored; `pnpm sync:assets` copies them from `assets/`.
 | `pnpm build:packages` | Build only `packages/*` |
 | `pnpm test` | Run 44 core tests |
 | `pnpm typecheck` | Typecheck all packages and examples |
+| `pnpm publish:first` | One-time interactive first publish + trusted-publisher setup |
 | `pnpm trust:github` | Attach the release workflow as an npm trusted publisher (after first publish) |
 | `pnpm sync:assets` | Copy brand/product/editorial images into examples |
 | `pnpm preview:*` | Preview a built example |
@@ -473,10 +474,12 @@ The one-time sequence is:
    It does not exist yet; `npm org ls freshcery` currently returns 404.
 2. **Publish `2.0.0` once manually with an OTP** so the packages exist. Trusted
    publishing can only be attached to existing packages.
-3. **Attach the workflow as a trusted publisher:**
+3. **Attach the workflow as a trusted publisher.** Steps 2 and 3 are available
+   as one interactive command:
    ```bash
-   pnpm trust:github
+   pnpm publish:first
    ```
+   Or run `pnpm trust:github` after a manual publish.
 4. **Tag and push:**
    ```bash
    git tag v2.0.0

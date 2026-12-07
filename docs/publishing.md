@@ -18,6 +18,20 @@ The setup has three one-time steps:
 After that, tagging `v*` publishes tokenlessly through
 [`.github/workflows/release.yml`](../.github/workflows/release.yml).
 
+Steps 2 and 3 can be run as one command in your terminal:
+
+```bash
+export NPM_CONFIG_CACHE="$PWD/.npm-cache"   # optional, avoids EPERM here
+pnpm publish:first
+```
+
+It builds, tests, packs all five tarballs, publishes them in dependency order
+(with npm prompting for your 2FA/OTP), then attaches the trusted publisher for
+each package. It skips any version that already exists, so it is safe to re-run.
+It must run in an interactive terminal because npm needs a real 2FA prompt.
+
+The full manual sequence is below if you prefer to do it step by step.
+
 ## Why the first publish is manual
 
 npm trusted publishing attaches a trust relationship to an **existing package**.
@@ -109,6 +123,8 @@ This is a sensitive package-management action, so npm requires an interactive
 npm trust github @freshcery/tokens --file release.yml \
   --repo teguhrianto/Groceries-Organic-Store -y
 ```
+
+Or simply run `pnpm publish:first`, which does steps 2 and 3 together.
 
 Repeat for `core`, `react`, `vue` and `astro`, or use the helper:
 
