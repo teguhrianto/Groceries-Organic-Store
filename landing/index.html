@@ -1,0 +1,407 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Freshcery UI — One storefront. Every framework.</title>
+    <meta
+      name="description"
+      content="A framework-agnostic commerce UI kit for organic and farm-direct brands. Design tokens, accessible Web Components and a local-first cart for Next.js, Astro, Vue, React and plain HTML."
+    />
+    <meta name="theme-color" content="#f7f2e7" />
+    <link rel="canonical" href="https://teguhrianto.github.io/Groceries-Organic-Store/" />
+    <meta property="og:url" content="https://teguhrianto.github.io/Groceries-Organic-Store/" />
+    <link rel="icon" href="assets/logo.svg" type="image/svg+xml" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Freshcery UI — One storefront. Every framework." />
+    <meta
+      property="og:description"
+      content="A framework-agnostic commerce UI kit for organic and farm-direct brands. Next.js, Astro, Vue, React and plain HTML."
+    />
+    <meta property="og:image" content="https://teguhrianto.github.io/Groceries-Organic-Store/assets/storefront.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://teguhrianto.github.io/Groceries-Organic-Store/assets/storefront.jpg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body id="top">
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="#top" aria-label="Freshcery UI home">
+          <img src="assets/logo.svg" alt="" width="240" height="48" />
+        </a>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+          <a href="#why">Why</a>
+          <a href="#frameworks">Frameworks</a>
+          <a href="#packages">Packages</a>
+          <a href="https://github.com/teguhrianto/Groceries-Organic-Store#readme">Docs</a>
+        </nav>
+        <div class="header-actions">
+          <a class="button button--ink button--small" href="#install">Install</a>
+          <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span class="nav-toggle__bars" aria-hidden="true"></span>
+            <span class="sr-only">Toggle navigation</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow__dot"></span> Framework-agnostic commerce UI</p>
+          <h1 id="hero-title">One storefront.<br />Every framework.<br /><em>Zero lock-in.</em></h1>
+          <p class="hero-lede">
+            A commerce UI kit for organic and farm-direct brands. One set of design tokens,
+            accessible <strong>Web Components</strong> and a local-first cart that runs in
+            Next.js, Astro, Vue, React — or plain HTML.
+          </p>
+          <div class="hero-actions">
+            <a class="button button--forest" href="#install">
+              Start building
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" /></svg>
+            </a>
+            <a class="button button--ghost" href="https://github.com/teguhrianto/Groceries-Organic-Store">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.18-3.37-1.18-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.61.07-.61 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.64 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.37.2 2.39.1 2.64.64.7 1.03 1.59 1.03 2.68 0 3.84-2.33 4.68-4.55 4.93.36.31.68.92.68 1.85V21c0 .27.18.58.69.48A10 10 0 0 0 12 2Z" /></svg>
+              View on GitHub
+            </a>
+          </div>
+          <dl class="hero-stats">
+            <div><dt>Packages</dt><dd>5 on npm</dd></div>
+            <div><dt>Runtime deps</dt><dd>0</dd></div>
+            <div><dt>Tests</dt><dd>44 passing</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-browser">
+            <div class="hero-browser__bar"><span></span><span></span><span></span><b>freshcery.store</b></div>
+            <img src="assets/storefront.jpg" alt="Freshcery storefront: editorial hero, category tiles and produce" />
+          </div>
+          <div class="floating floating--one"><span>01</span><strong>Next.js 16</strong><small>App Router</small></div>
+          <div class="floating floating--two"><span>02</span><strong>Astro 7</strong><small>Static by default</small></div>
+          <div class="floating floating--three"><span>03</span><strong>Web Components</strong><small>Zero runtime deps</small></div>
+        </div>
+      </section>
+
+      <section class="logo-strip" aria-label="Supported frameworks">
+        <div class="wrap">
+          <p>One component library. Five ways to ship.</p>
+          <div class="logo-strip__items" aria-hidden="true">
+            <span>Next.js <b>16</b></span>
+            <span>React <b>19</b></span>
+            <span>Astro <b>7</b></span>
+            <span>Vue <b>3.5</b></span>
+            <span>Vanilla <b>TS</b></span>
+            <span>Tailwind <b>v4</b></span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="why" aria-labelledby="why-title">
+        <div class="section-heading">
+          <p class="eyebrow">The problem with templates</p>
+          <h2 id="why-title">The design shouldn’t be<br />trapped in one stack.</h2>
+        </div>
+        <div class="compare">
+          <div class="compare__col compare__col--old">
+            <p class="compare__label">The old way</p>
+            <ul>
+              <li>A pile of Bootstrap pages, duplicated navbars and a jQuery carousel.</li>
+              <li>Cart logic wired to one framework’s state model.</li>
+              <li>Every move to Next.js, Astro or Vue means a rebuild.</li>
+              <li>Design tokens live in a Figma file and a SCSS variable graveyard.</li>
+            </ul>
+          </div>
+          <div class="compare__col compare__col--new">
+            <p class="compare__label">The Freshcery way</p>
+            <ul>
+              <li>One accessible component layer, rendered by every framework.</li>
+              <li>Cart, catalog and checkout contract in dependency-free TypeScript.</li>
+              <li>Migrate frameworks without rewriting the storefront.</li>
+              <li>One <code>tokens.json</code> → CSS variables, Tailwind theme and TS helpers.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section class="section section--dark" id="frameworks" aria-labelledby="frameworks-title">
+        <div class="wrap">
+          <div class="section-heading section-heading--light">
+            <p class="eyebrow eyebrow--light">One kit · four runtimes</p>
+            <h2 id="frameworks-title">Write the storefront once.<br /><em>Render it anywhere.</em></h2>
+            <p class="section-lede">
+              The same <code>&lt;fc-product-card&gt;</code>, quantity stepper, cart badge and
+              drawer. Pick the adapter that matches your app — or use no adapter at all.
+            </p>
+          </div>
+
+          <div class="code-card">
+            <div class="code-tabs" role="tablist" aria-label="Framework examples">
+              <button role="tab" aria-selected="true" aria-controls="code-html" id="tab-html" tabindex="0">HTML</button>
+              <button role="tab" aria-selected="false" aria-controls="code-react" id="tab-react" tabindex="-1">React</button>
+              <button role="tab" aria-selected="false" aria-controls="code-vue" id="tab-vue" tabindex="-1">Vue</button>
+              <button role="tab" aria-selected="false" aria-controls="code-astro" id="tab-astro" tabindex="-1">Astro</button>
+              <span class="code-tabs__hint">Same UI. Same tokens.</span>
+            </div>
+            <div class="code-panels">
+              <div class="code-panel is-active" id="code-html" role="tabpanel" aria-labelledby="tab-html">
+                <pre><code><span class="c-mut">&lt;!-- Any HTML page --&gt;</span>
+<span class="c-tag">&lt;fc-product-card</span> product-id=<span class="c-str">"heirloom-tomatoes"</span><span class="c-tag">&gt;</span>
+<span class="c-tag">&lt;/fc-product-card&gt;</span>
+
+<span class="c-tag">&lt;script</span> type=<span class="c-str">"module"</span><span class="c-tag">&gt;</span>
+  <span class="c-key">import</span> <span class="c-str">"@freshcery/core"</span>;
+  <span class="c-key">import</span> <span class="c-str">"@freshcery/tokens/tokens.css"</span>;
+<span class="c-tag">&lt;/script&gt;</span></code></pre>
+              </div>
+              <div class="code-panel" id="code-react" role="tabpanel" aria-labelledby="tab-react" hidden>
+                <pre><code><span class="c-key">import</span> { CartProvider, ProductCard } <span class="c-key">from</span> <span class="c-str">"@freshcery/react"</span>;
+
+<span class="c-key">export function</span> <span class="c-fn">Shop</span>({ products }) {
+  <span class="c-key">return</span> (
+    <span class="c-tag">&lt;CartProvider&gt;</span>
+      {products.map((product) =&gt; (
+        <span class="c-tag">&lt;ProductCard</span> key={product.id} product={product} <span class="c-tag">/&gt;</span>
+      ))}
+    <span class="c-tag">&lt;/CartProvider&gt;</span>
+  );
+}</code></pre>
+              </div>
+              <div class="code-panel" id="code-vue" role="tabpanel" aria-labelledby="tab-vue" hidden>
+                <pre><code><span class="c-tag">&lt;script setup&gt;</span>
+<span class="c-key">import</span> { ProductCard } <span class="c-key">from</span> <span class="c-str">"@freshcery/vue"</span>;
+<span class="c-key">import</span> { products } <span class="c-key">from</span> <span class="c-str">"./catalog"</span>;
+<span class="c-tag">&lt;/script&gt;</span>
+
+<span class="c-tag">&lt;template&gt;</span>
+  <span class="c-tag">&lt;ProductCard</span>
+    v-for=<span class="c-str">"product in products"</span>
+    :key=<span class="c-str">"product.id"</span>
+    :product=<span class="c-str">"product"</span>
+  <span class="c-tag">/&gt;</span>
+<span class="c-tag">&lt;/template&gt;</span></code></pre>
+              </div>
+              <div class="code-panel" id="code-astro" role="tabpanel" aria-labelledby="tab-astro" hidden>
+                <pre><code><span class="c-mut">---</span>
+<span class="c-key">import</span> ProductCard <span class="c-key">from</span> <span class="c-str">"@freshcery/astro/ProductCard.astro"</span>;
+<span class="c-key">import</span> { products } <span class="c-key">from</span> <span class="c-str">"../data/catalog"</span>;
+<span class="c-mut">---</span>
+
+<span class="c-tag">&lt;section</span> class=<span class="c-str">"product-grid"</span><span class="c-tag">&gt;</span>
+  {products.map((product) =&gt; (
+    <span class="c-tag">&lt;ProductCard</span> product={product} <span class="c-tag">/&gt;</span>
+  ))}
+<span class="c-tag">&lt;/section&gt;</span></code></pre>
+              </div>
+            </div>
+            <div class="code-foot"><span>No framework-specific design system.</span><a href="#packages">See the packages <span aria-hidden="true">→</span></a></div>
+          </div>
+
+          <div class="framework-grid">
+            <a class="framework" href="https://github.com/teguhrianto/Groceries-Organic-Store/tree/master/examples/next" aria-label="Next.js example source">
+              <span class="framework__num">01</span>
+              <strong>Next.js</strong>
+              <small>App Router + React 19</small>
+            </a>
+            <a class="framework" href="https://github.com/teguhrianto/Groceries-Organic-Store/tree/master/examples/astro" aria-label="Astro example source">
+              <span class="framework__num">02</span>
+              <strong>Astro</strong>
+              <small>Static-first + Tailwind</small>
+            </a>
+            <a class="framework" href="https://github.com/teguhrianto/Groceries-Organic-Store/tree/master/examples/vue" aria-label="Vue example source">
+              <span class="framework__num">03</span>
+              <strong>Vue</strong>
+              <small>Vite + composables</small>
+            </a>
+            <a class="framework" href="https://github.com/teguhrianto/Groceries-Organic-Store/tree/master/examples/vanilla" aria-label="Vanilla example source">
+              <span class="framework__num">04</span>
+              <strong>Vanilla</strong>
+              <small>HTML + TypeScript</small>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" aria-labelledby="features-title">
+        <div class="section-heading">
+          <p class="eyebrow">Built like a product, not a demo</p>
+          <h2 id="features-title">Everything the last template<br />left you to rebuild.</h2>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <span class="feature__icon">✦</span>
+            <h3>Design tokens, for real</h3>
+            <p>One source of truth generates CSS variables, a Tailwind v4 theme, TypeScript autocomplete and light/dark palettes.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon">◒</span>
+            <h3>Local-first cart</h3>
+            <p>Typed state, persistence, stock clamping, free-delivery progress and cross-tab sync. No account or backend required to demo.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon">▤</span>
+            <h3>SSR-ready markup</h3>
+            <p>Server-rendered fallback markup upgrades in place. Content is present before JavaScript loads — no empty product grid.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon">◎</span>
+            <h3>Accessible defaults</h3>
+            <p>Focus trap and restore, Escape handling, ARIA live regions, visible focus states and reduced-motion support.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon">⇄</span>
+            <h3>Bring your own backend</h3>
+            <p>A small <code>CommerceAdapter</code> contract for products, orders and delivery tracking. REST today; Shopify or Medusa next.</p>
+          </article>
+          <article class="feature">
+            <span class="feature__icon">∅</span>
+            <h3>Zero runtime deps</h3>
+            <p>The core is vanilla TypeScript and browser APIs. The vanilla demo ships roughly 12 KB gzip of JavaScript and 7 KB gzip of CSS.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section section--paper" aria-labelledby="inside-title">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">More than a landing page</p>
+            <h2 id="inside-title">A complete reference storefront.</h2>
+            <p class="section-lede">
+              Browse, basket, checkout, account, order tracking, journal and legal pages.
+              The Next.js example is a real end-to-end surface — not a screenshot-only template.
+            </p>
+          </div>
+          <figure class="wide-shot">
+            <img
+              src="assets/complete-pages.jpg"
+              alt="Freshcery account dashboard, delivery tracking, journal and legal pages"
+            />
+            <figcaption>
+              <span>Account · delivery tracking · journal · legal</span>
+              <a href="https://github.com/teguhrianto/Groceries-Organic-Store/tree/master/examples/next">Open the Next.js example <span aria-hidden="true">↗</span></a>
+            </figcaption>
+          </figure>
+          <div class="page-list">
+            <div><span>01</span><strong>Storefront</strong><small>Home, shop, product detail</small></div>
+            <div><span>02</span><strong>Basket</strong><small>Cart drawer + checkout</small></div>
+            <div><span>03</span><strong>Account</strong><small>Orders, tracking, settings</small></div>
+            <div><span>04</span><strong>Journal</strong><small>Editorial list + article</small></div>
+            <div><span>05</span><strong>Legal</strong><small>Privacy, terms, contact</small></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section wrap" id="packages" aria-labelledby="packages-title">
+        <div class="packages">
+          <div class="packages__intro">
+            <p class="eyebrow">Install once. Ship anywhere.</p>
+            <h2 id="packages-title">Five packages.<br />One shared language.</h2>
+            <p>
+              Public on npm under the <a href="https://www.npmjs.com/org/freshcery">@freshcery</a>
+              scope. Every package is typed, tree-shakeable and framework-optional.
+            </p>
+            <div class="install" id="install">
+              <div class="install__bar"><span>terminal</span><button class="copy" type="button" data-copy="install-code">Copy</button></div>
+              <pre><code id="install-code">pnpm add @freshcery/tokens @freshcery/core
+pnpm add @freshcery/react   <span class="c-mut"># or vue / astro</span></code></pre>
+            </div>
+            <div class="install__links">
+              <a href="https://www.npmjs.com/package/@freshcery/core">core <span>2.0.1</span></a>
+              <a href="https://www.npmjs.com/package/@freshcery/tokens">tokens <span>2.0.1</span></a>
+              <a href="https://www.npmjs.com/package/@freshcery/react">react <span>2.0.1</span></a>
+              <a href="https://www.npmjs.com/package/@freshcery/vue">vue <span>2.0.1</span></a>
+              <a href="https://www.npmjs.com/package/@freshcery/astro">astro <span>2.0.1</span></a>
+            </div>
+          </div>
+          <div class="packages__list">
+            <a class="package-row" href="https://www.npmjs.com/package/@freshcery/tokens">
+              <span class="package-row__name">@freshcery/tokens</span>
+              <span class="package-row__desc">Design tokens → CSS, Tailwind, TypeScript</span>
+              <span class="package-row__arrow">↗</span>
+            </a>
+            <a class="package-row" href="https://www.npmjs.com/package/@freshcery/core">
+              <span class="package-row__name">@freshcery/core</span>
+              <span class="package-row__desc">Catalog, cart, commerce adapter, Web Components</span>
+              <span class="package-row__arrow">↗</span>
+            </a>
+            <a class="package-row" href="https://www.npmjs.com/package/@freshcery/react">
+              <span class="package-row__name">@freshcery/react</span>
+              <span class="package-row__desc">Provider, hooks and React components</span>
+              <span class="package-row__arrow">↗</span>
+            </a>
+            <a class="package-row" href="https://www.npmjs.com/package/@freshcery/vue">
+              <span class="package-row__name">@freshcery/vue</span>
+              <span class="package-row__desc">Plugin, composable and Vue components</span>
+              <span class="package-row__arrow">↗</span>
+            </a>
+            <a class="package-row" href="https://www.npmjs.com/package/@freshcery/astro">
+              <span class="package-row__name">@freshcery/astro</span>
+              <span class="package-row__desc">Astro wrappers with SSR fallback markup</span>
+              <span class="package-row__arrow">↗</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta">
+        <div class="wrap cta__inner">
+          <div>
+            <p class="eyebrow eyebrow--light">Your next storefront</p>
+            <h2>Keep the craft.<br /><em>Drop the lock-in.</em></h2>
+          </div>
+          <div class="cta__actions">
+            <a class="button button--cream" href="https://github.com/teguhrianto/Groceries-Organic-Store">
+              Star on GitHub
+              <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11m-4-4 4 4-4 4" /></svg>
+            </a>
+            <a class="button button--outline-light" href="https://www.npmjs.com/org/freshcery">Browse npm packages</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap footer-grid">
+        <div>
+          <a class="brand brand--footer" href="#top" aria-label="Freshcery UI home">
+            <img src="assets/logo.svg" alt="" width="240" height="48" />
+          </a>
+          <p>A framework-agnostic commerce UI kit for organic and farm-direct brands.</p>
+          <p class="footer-fine">MIT licensed · Built with care.</p>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Project</p>
+          <a href="https://github.com/teguhrianto/Groceries-Organic-Store">GitHub</a>
+          <a href="https://www.npmjs.com/org/freshcery">npm</a>
+          <a href="https://github.com/teguhrianto/Groceries-Organic-Store#readme">README</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Examples</p>
+          <a href="https://github.com/teguhrianto/Groceries-Organic-Store/tree/master/examples/next">Next.js</a>
+          <a href="https://github.com/teguhrianto/Groceries-Organic-Store/tree/master/examples/astro">Astro</a>
+          <a href="https://github.com/teguhrianto/Groceries-Organic-Store/tree/master/examples/vue">Vue</a>
+          <a href="https://github.com/teguhrianto/Groceries-Organic-Store/tree/master/examples/vanilla">Vanilla</a>
+        </div>
+        <div class="footer-col">
+          <p class="footer-heading">Source</p>
+          <a href="https://github.com/teguhrianto/Groceries-Organic-Store/tree/master/packages/core">core</a>
+          <a href="https://github.com/teguhrianto/Groceries-Organic-Store/tree/master/packages/tokens">tokens</a>
+          <a href="https://github.com/teguhrianto/Groceries-Organic-Store/tree/master/docs">docs</a>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>© <span id="year">2026</span> Freshcery UI</span>
+        <span>Original concept by <a href="https://github.com/teguhrianto">Teguh Rianto</a></span>
+      </div>
+    </footer>
+  </body>
+</html>

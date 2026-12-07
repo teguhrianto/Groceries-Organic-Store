@@ -8,12 +8,15 @@
 
   [![CI](https://github.com/teguhrianto/Groceries-Organic-Store/actions/workflows/ci.yml/badge.svg)](https://github.com/teguhrianto/Groceries-Organic-Store/actions/workflows/ci.yml)
   [![npm @freshcery/core](https://img.shields.io/npm/v/@freshcery/core?label=%40freshcery%2Fcore&color=1f5c3f)](https://www.npmjs.com/package/@freshcery/core)
+  [![Landing](https://img.shields.io/badge/landing-live-1f5c3f.svg)](https://teguhrianto.github.io/Groceries-Organic-Store/)
   [![MIT License](https://img.shields.io/badge/license-MIT-1f5c3f.svg)](LICENSE)
   [![Zero runtime deps](https://img.shields.io/badge/runtime%20deps-0-1f5c3f.svg)](#what-is-inside)
   [![Node 24](https://img.shields.io/badge/node-%E2%89%A524-1f5c3f.svg)](.nvmrc)
 </div>
 
 ![Freshcery storefront](docs/images/storefront.jpg)
+
+**Live landing page:** [teguhrianto.github.io/Groceries-Organic-Store](https://teguhrianto.github.io/Groceries-Organic-Store/) — source in [`landing/`](landing). Vercel previews deploy the same static page.
 
 ---
 
@@ -443,10 +446,18 @@ component has a shared SSR fallback (`productCardFallback`,
 │   ├── astro/               # Astro 7 + Tailwind v4 site (journal, legal)
 │   ├── vue/                 # Vue 3 SPA demo
 │   └── vanilla/             # plain HTML + TypeScript demo
+├── landing/                 # static Freshcery UI landing page
+│   ├── index.html
+│   ├── styles.css
+│   ├── main.js
+│   └── assets/
 ├── scripts/sync-assets.mjs  # copy shared images into example public dirs
+├── docs/deployment.md       # Vercel + GitHub Pages runbook
 ├── .github/workflows/
 │   ├── ci.yml
+│   ├── pages.yml            # deploy landing/ to GitHub Pages
 │   └── release.yml          # tag-driven npm staging (OIDC)
+├── vercel.json              # serve landing/ without a monorepo build
 ├── pnpm-workspace.yaml
 └── package.json
 ```
