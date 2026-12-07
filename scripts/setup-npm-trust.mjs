@@ -47,7 +47,9 @@ if (failed.length) {
   console.error(
     `\nTrusted publishing was not configured for: ${failed.join(", ")}\n` +
       "The package must exist on npm and the @freshcery scope must be owned by you.\n" +
-      "See docs/publishing.md for the one-time first-publish steps.",
+      "If npm returned E400 with a bypass-2FA notice, your _authToken is a\n" +
+      "2FA-bypass granular token: run `npm logout` then `npm login --auth-type=web`\n" +
+      "and retry. See docs/publishing.md.",
   );
   process.exitCode = 1;
 } else {

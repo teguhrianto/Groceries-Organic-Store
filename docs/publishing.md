@@ -74,9 +74,21 @@ rg "@freshcery" --files-with-matches
 Log in interactively:
 
 ```bash
-npm login
+npm login --auth-type=web
 npm whoami
 ```
+
+If the current `~/.npmrc` was populated with a 2FA-bypass granular token, remove
+it first (back up the file) and log in again:
+
+```bash
+cp ~/.npmrc ~/.npmrc.bak
+npm logout
+npm login --auth-type=web
+npm whoami
+```
+
+`npm trust` cannot use a bypass-2FA token, even if `npm whoami` succeeds.
 
 On this machine the default npm cache (`~/.npm`) has root-owned files and npm may
 throw `EPERM`. A project-local cache avoids that:
@@ -229,10 +241,12 @@ and download an attestation from the package version page on npm.
 | --- | --- |
 | `ENEEDAUTH` | `npm login`, or in CI ensure `id-token: write` and a trusted publisher exists |
 | `E404` on `@freshcery/*` | Create the `freshcery` org, or rename the scope |
-| `E400` on `/trust` | The package is still being processed; wait until `npm view @freshcery/<pkg> version` resolves, then retry `pnpm trust:github` |
+| `E400` on `/trust` | Two causes: (1) the package is still processing — wait until `npm view @freshcery/<pkg> version` resolves; (2) the current npm auth token is a **2FA-bypass granular token**, which npm now rejects for trust/account management. Re-authenticate with `npm login --auth-type=web` (or configure trust in the npm web UI) instead of using the bypass token. |
+| `npm notice ... bypass 2FA ...` during trust | Your `_authToken` is a bypass-2FA GAT. Remove it and use an interactive web login; do not create a new bypass token for trust. |
 | `E403` scope not found | You are not an owner of the org |
 | `npm trust` 404 | The package has not been published yet; do step 2 first |
-| `EOTP` during `npm trust` | Expected: sensitive package management requires interactive 2FA. Run it in a real terminal and complete the browser/OTP prompt |
+| `EOTP` during `npm trust` | Expected: sensitive package management requires interactive 2FA. Run it in a real terminal and complete the browser/OTP prompt. |
+| `npm token list` is empty | Granular access tokens are not listed there; it does not mean you are logged out. Check `npm whoami`. |
 | 2FA prompt during `npm trust` | Expected; this is a sensitive action under the new policy |
 | OIDC publish fails | Check repo, `release.yml` filename and package trust list |
 | `EPERM` on `~/.npm` | Set `NPM_CONFIG_CACHE="$PWD/.npm-cache"` or fix cache ownership |
