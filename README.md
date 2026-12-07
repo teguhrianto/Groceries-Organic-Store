@@ -7,6 +7,7 @@
   React/Next.js, Vue and Astro.</p>
 
   [![CI](https://github.com/teguhrianto/Groceries-Organic-Store/actions/workflows/ci.yml/badge.svg)](https://github.com/teguhrianto/Groceries-Organic-Store/actions/workflows/ci.yml)
+  [![npm @freshcery/core](https://img.shields.io/npm/v/@freshcery/core?label=%40freshcery%2Fcore&color=1f5c3f)](https://www.npmjs.com/package/@freshcery/core)
   [![MIT License](https://img.shields.io/badge/license-MIT-1f5c3f.svg)](LICENSE)
   [![Zero runtime deps](https://img.shields.io/badge/runtime%20deps-0-1f5c3f.svg)](#what-is-inside)
   [![Node 24](https://img.shields.io/badge/node-%E2%89%A524-1f5c3f.svg)](.nvmrc)
@@ -50,9 +51,8 @@ Freshcery UI flips that around:
 **Requirements:** Node **24+**, pnpm **10+** (pnpm 12 is used here).
 
 ```bash
-git clone --branch feat/v2-framework-agnostic https://github.com/teguhrianto/Groceries-Organic-Store.git
+git clone https://github.com/teguhrianto/Groceries-Organic-Store.git
 cd Groceries-Organic-Store
-# On a clone where v2 is already merged, use the default branch instead.
 
 corepack enable
 pnpm install
@@ -68,6 +68,30 @@ pnpm dev:vanilla   # http://localhost:5174
 
 Each `dev:*` script syncs the shared images, builds the packages and starts the
 framework dev server. The build order is handled by the pnpm workspace graph.
+
+---
+
+## Install from npm
+
+The packages are live at **2.0.1**:
+
+```bash
+# Tokens + the framework-agnostic core
+pnpm add @freshcery/tokens @freshcery/core
+
+# Pick your framework adapter
+pnpm add @freshcery/react   # React / Next.js
+pnpm add @freshcery/vue     # Vue 3
+pnpm add @freshcery/astro   # Astro
+```
+
+- [`@freshcery/tokens`](https://www.npmjs.com/package/@freshcery/tokens) — token JSON → CSS variables, Tailwind v4 theme, TS helpers
+- [`@freshcery/core`](https://www.npmjs.com/package/@freshcery/core) — catalog, cart, REST commerce adapter, Web Components, SSR markup
+- [`@freshcery/react`](https://www.npmjs.com/package/@freshcery/react) — React provider, hooks and components
+- [`@freshcery/vue`](https://www.npmjs.com/package/@freshcery/vue) — Vue plugin, composable and components
+- [`@freshcery/astro`](https://www.npmjs.com/package/@freshcery/astro) — Astro wrappers with SSR fallbacks
+
+All five are public under the [`@freshcery` npm org](https://www.npmjs.com/org/freshcery).
 
 Production builds:
 
@@ -99,11 +123,10 @@ different hosting models:
 | [`examples/vue`](examples/vue) | Vue 3.5, Vite 8 | `useCart`, `v-model` stepper, SPA flow |
 | [`examples/vanilla`](examples/vanilla) | HTML + TypeScript, Vite 8 | No framework at all; native `<dialog>` checkout |
 
-> **Publishing note:** `@freshcery/*@2.0.0` is live on npm. `2.0.1` is bumped and
-> ready for the first **staged** OIDC release. The trusted publisher must use the
-> **`npm stage publish`** permission; CI stages the release and a maintainer
-> approves it with 2FA. There is no `NPM_TOKEN`. Do not tag `v2.0.0`; that
-> version already exists. See [docs/publishing.md](docs/publishing.md).
+> **Publishing note:** `@freshcery/*@2.0.1` is live on npm. The trusted publisher
+> is attached with **`npm stage publish`** permission, so CI stages future
+> releases and a maintainer approves them with 2FA. There is no `NPM_TOKEN`.
+> See [docs/publishing.md](docs/publishing.md).
 
 ![Account, tracking, journal and legal pages](docs/images/complete-pages.jpg)
 
@@ -458,8 +481,8 @@ Previews: `preview:next` (:3000), `preview:astro` (:4321), `preview:vue`
 ## Publishing
 
 The packages are configured for public npm publication and the examples are
-marked `private`. `@freshcery/*@2.0.0` is live; the repo is bumped to `2.0.1`
-for the first **staged** release.
+marked `private`. **`@freshcery/*@2.0.0` and `2.0.1` are live**; future releases
+use the staged OIDC flow.
 
 The release workflow (`.github/workflows/release.yml`) uses **npm trusted
 publishing over GitHub OIDC** — no `NPM_TOKEN` and no 2FA-bypass token. It runs
@@ -472,16 +495,20 @@ the January 2027 removal of their direct-publish ability. See the
 [GitHub changelog](https://blog.github.com/changelog/2026-07-31-restricting-npm-bypass-2fa-granular-access-tokens/)
 and [docs/publishing.md](docs/publishing.md).
 
-1. Make sure **all five packages** have a trusted publisher:
-   repository `teguhrianto/Groceries-Organic-Store`, workflow `release.yml`,
-   permission **`npm stage publish`**.
-2. Tag the bumped version:
+All five packages have a trusted publisher: repository
+`teguhrianto/Groceries-Organic-Store`, workflow `release.yml`, permission
+**`npm stage publish`**.
+
+For the next release:
+
+1. Bump all five packages (for example to `2.0.2`) and commit.
+2. Tag and push:
    ```bash
-   git tag v2.0.1
-   git push origin v2.0.1
+   git tag v2.0.2
+   git push origin v2.0.2
    ```
-   The workflow stages all five packages. **Do not tag `v2.0.0`**; that version
-   already exists.
+   Verify the tag points at the bumped commit before pushing. The workflow
+   stages all five packages.
 3. Approve the staged packages with 2FA at **npmjs.com → Account → Staged
    Packages**, or:
    ```bash
@@ -490,8 +517,7 @@ and [docs/publishing.md](docs/publishing.md).
    ```
 4. Verify:
    ```bash
-   npm view @freshcery/core version   # 2.0.1
-   npm trust list @freshcery/core
+   npm view @freshcery/core version   # 2.0.2
    ```
 
 For a fresh fork or a new scope, [docs/publishing.md](docs/publishing.md) covers
@@ -509,16 +535,16 @@ mapping, removed dependencies, asset mapping, and the porting checklist.
 
 ## Status & roadmap
 
+- **v2.0.1** — first staged OIDC release; all five packages live on npm.
 - **v2.0.0** — framework-agnostic core, React/Vue/Astro adapters, four demos,
   tokens, local-first cart, dark mode, a11y, 44 tests.
 - **Complete Next.js surface** — account dashboard, transactions, order detail
   with live delivery tracking, settings, login/register, journal, legal, contact
   and a working checkout through the generic REST adapter.
-- **Publishing** — `@freshcery/*@2.0.0` live on npm; `2.0.1` prepared for the
-  first staged OIDC release. Trusted publisher uses `npm stage publish`, with
-  maintainer 2FA approval before packages go live.
-- Next: approve the `2.0.1` stage, add a Shopify Storefront API or Medusa
-  adapter, a `create-freshcery` starter, and a Svelte adapter.
+- **Publishing** — `@freshcery/*@2.0.1` live on npm; trusted publisher validated;
+  future releases stage via OIDC and require maintainer 2FA approval.
+- Next: add a Shopify Storefront API or Medusa adapter, a `create-freshcery`
+  starter, and a Svelte adapter.
 - Not real by design: authentication, payments, email and order fulfilment. The
   demo auth and `/api` order stub exist to make the pages complete; replace them
   with your provider before launch.

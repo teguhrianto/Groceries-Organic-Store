@@ -7,8 +7,8 @@ All notable changes to this project are documented here.
 ### Changed
 
 - First staged OIDC release after `2.0.0`. The trusted publisher uses the
-  `npm stage publish` permission; CI stages all five packages and a maintainer
-  approves them with 2FA before they go live.
+  `npm stage publish` permission; CI staged all five packages, a maintainer
+  approved them with 2FA, and `2.0.1` is now live on npm.
 - Release workflow installs npm 11.19.1 for `npm stage publish` support.
 - Version bump only: no runtime or API changes from `2.0.0`.
 

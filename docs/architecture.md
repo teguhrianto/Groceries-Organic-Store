@@ -265,7 +265,7 @@ and provenance — no long-lived `NPM_TOKEN`. It uses `npm stage publish`; the
 trusted publisher is configured with the **`npm stage publish`** permission, and
 a maintainer approves the staged version with 2FA before it becomes installable.
 Trusted publishing attaches to existing packages, so `2.0.0` was published once
-manually; `2.0.1` is the first staged OIDC release. See
+manually; `2.0.1` was the first staged OIDC release and is live. See
 [docs/publishing.md](publishing.md) for the one-time sequence, permissions and
 approval commands.
 

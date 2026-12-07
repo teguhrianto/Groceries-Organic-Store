@@ -9,11 +9,10 @@ scheduled to lose direct publish in **January 2027**. See the
 [GitHub changelog](https://blog.github.com/changelog/2026-07-31-restricting-npm-bypass-2fa-granular-access-tokens/)
 and npm's [trusted publishing docs](https://docs.npmjs.com/trusted-publishers/).
 
-**Current status (8 December 2026):** `@freshcery/*@2.0.0` is live. The trusted
-publisher is attached with the **`npm stage publish`** permission and is pending
-validation. The repo is bumped to `2.0.1`; tag it to stage the first OIDC release,
-then approve the staged packages with 2FA. Do not tag `v2.0.0` — it already
-exists.
+**Current status (8 December 2026):** `@freshcery/*@2.0.0` and `@freshcery/*@2.0.1`
+are live. The trusted publisher is attached with the **`npm stage publish`**
+permission and has been validated by the 2.0.1 staged release. Future releases
+follow the same flow: bump, tag, stage via OIDC, approve with 2FA.
 
 The setup has three one-time steps:
 
@@ -208,13 +207,13 @@ configuration per package. A trust config is pending until the first OIDC
 release through it is staged; npm expires unvalidated configs after roughly
 48 hours.
 
-## Step 4 — First staged OIDC release (new version)
+## Step 4 — Staged OIDC releases
 
-Version `2.0.0` was published manually in step 2 and already exists on npm.
-Do **not** tag `v2.0.0` — the workflow would try to stage an existing version
-and fail.
+`2.0.0` was published manually. `2.0.1` was the first staged OIDC release; it was
+approved and is live. Do **not** retag versions that already exist.
 
-The repo is bumped to `2.0.1`; the workflow is configured for staged publishing:
+For the next release, bump all five packages (for example to `2.0.2`) and commit.
+The workflow is configured for staged publishing:
 
 - `permissions.id-token: write`
 - installs npm 11.19.1 (Node 24's bundled npm 11.11 predates `npm stage`)
@@ -225,19 +224,19 @@ The repo is bumped to `2.0.1`; the workflow is configured for staged publishing:
 Tag and push:
 
 ```bash
-git tag v2.0.1
-git push origin v2.0.1
+git tag v2.0.2
+git push origin v2.0.2
 ```
 
-Before pushing, verify the tag points at the commit that contains the 2.0.1
+Before pushing, verify the tag points at the commit that contains the 2.0.2
 bump and the stage workflow:
 
 ```bash
-git show v2.0.1:packages/core/package.json | grep '"version"'
-git show v2.0.1:.github/workflows/release.yml | grep "npm stage publish"
+git show v2.0.2:packages/core/package.json | grep '"version"'
+git show v2.0.2:.github/workflows/release.yml | grep "npm stage publish"
 ```
 
-Both should say `2.0.1` and `npm stage publish`. A tag pointing at a pre-bump
+Both should say `2.0.2` and `npm stage publish`. A tag pointing at a pre-bump
 commit makes the workflow publish the old version and fail with
 `You cannot publish over the previously published versions`. Delete and
 recreate the tag at the release commit.
@@ -294,8 +293,8 @@ and download an attestation from the package version page on npm.
   release.
 - Bump all five package versions together, stage `tokens` and `core` before
   dependants, and tag the exact commit that was staged.
-- The manual first release has its own version; the first OIDC release is the
-  next version (for example `2.0.1`), never the already-published `2.0.0`.
+- `2.0.0` was the manual first release; `2.0.1` was the first staged OIDC
+  release. Never reuse an existing version.
 - Use `npm deprecate` rather than unpublishing a version consumers may depend on.
 
 ## Troubleshooting
