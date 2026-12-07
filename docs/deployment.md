@@ -4,6 +4,11 @@ The Freshcery landing page is a static site in [`landing/`](../landing). It has 
 build step and no runtime dependencies, so it deploys cleanly from either
 Vercel or GitHub Pages.
 
+**Live:**
+
+- GitHub Pages: <https://teguhrianto.github.io/Groceries-Organic-Store/>
+- Vercel: <https://groceries-organic-store-teguh-riantos-projects.vercel.app>
+
 ## Local preview
 
 ```bash
