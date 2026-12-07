@@ -30,6 +30,14 @@ const version = JSON.parse(
 const [major, minor, patch] = version.split(".").map(Number);
 const nextVersion = `${major}.${minor}.${patch + 1}`;
 
+if (!process.stdin.isTTY || !process.stdout.isTTY) {
+  console.error(
+    "npm publish/trust need an interactive terminal for 2FA.\n" +
+      "Open Terminal.app/iTerm, cd to the repo, and run `pnpm publish:first`.",
+  );
+  process.exit(1);
+}
+
 function run(command, args) {
   execFileSync(command, args, { stdio: "inherit", env: process.env });
 }

@@ -34,6 +34,9 @@ It builds, tests, packs all five tarballs, publishes them in dependency order
 (with npm prompting for your 2FA/OTP), then attaches the trusted publisher for
 each package. It skips any version that already exists, so it is safe to re-run.
 It must run in an interactive terminal because npm needs a real 2FA prompt.
+"Interactive" means Terminal.app, iTerm or a real shell — not an IDE "Run" pane,
+a CI job, or an agent shell. If npm prints `EOTP`, press Enter to open the
+browser, then approve the challenge; if it prints `E400`, see Troubleshooting.
 
 The full manual sequence is below if you prefer to do it step by step.
 
@@ -245,7 +248,7 @@ and download an attestation from the package version page on npm.
 | `npm notice ... bypass 2FA ...` during trust | Your `_authToken` is a bypass-2FA GAT. Remove it and use an interactive web login; do not create a new bypass token for trust. |
 | `E403` scope not found | You are not an owner of the org |
 | `npm trust` 404 | The package has not been published yet; do step 2 first |
-| `EOTP` during `npm trust` | Expected: sensitive package management requires interactive 2FA. Run it in a real terminal and complete the browser/OTP prompt. |
+| `EOTP` during `npm trust` | Expected: sensitive package management requires interactive 2FA. Run it in Terminal.app/iTerm, press Enter to open the browser, and approve. An IDE "Run" pane or agent shell is usually not a TTY. |
 | `npm token list` is empty | Granular access tokens are not listed there; it does not mean you are logged out. Check `npm whoami`. |
 | 2FA prompt during `npm trust` | Expected; this is a sensitive action under the new policy |
 | OIDC publish fails | Check repo, `release.yml` filename and package trust list |
