@@ -440,7 +440,8 @@ component has a shared SSR fallback (`productCardFallback`,
 │   ├── vue/                 # Vue bindings
 │   └── astro/               # Astro components
 ├── examples/
-│   ├── next/                # Next.js 16 complete storefront
+│   ├── next/                # Next.js 16 complete storefront (live demo)
+│   │   ├── vercel.json      # Next deployment (root: examples/next)
 │   │   ├── app/account/     # dashboard, orders, tracking, settings
 │   │   ├── app/blog/        # journal list + article
 │   │   ├── app/api/         # demo REST commerce stub
@@ -452,6 +453,7 @@ component has a shared SSR fallback (`productCardFallback`,
 │   ├── index.html
 │   ├── styles.css
 │   ├── main.js
+│   ├── vercel.json          # static landing deployment (root: landing)
 │   └── assets/
 ├── scripts/sync-assets.mjs  # copy shared images into example public dirs
 ├── docs/deployment.md       # Vercel + GitHub Pages runbook
@@ -459,7 +461,6 @@ component has a shared SSR fallback (`productCardFallback`,
 │   ├── ci.yml
 │   ├── pages.yml            # deploy landing/ to GitHub Pages
 │   └── release.yml          # tag-driven npm staging (OIDC)
-├── vercel.json              # serve landing/ without a monorepo build
 ├── pnpm-workspace.yaml
 └── package.json
 ```

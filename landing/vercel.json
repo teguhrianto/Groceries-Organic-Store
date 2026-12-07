@@ -2,6 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "installCommand": "echo \"Freshcery landing is static; no install step required\"",
   "buildCommand": "echo \"Freshcery landing is static; no build step required\"",
-  "outputDirectory": "landing",
-  "cleanUrls": true
+  "outputDirectory": "."
 }

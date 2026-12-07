@@ -19,29 +19,22 @@ python3 -m http.server 3000 --directory landing
 
 ## Vercel
 
-The repository root has a [`vercel.json`](../vercel.json) that stops Vercel from
-trying to build the whole monorepo:
+There are two Vercel projects pointing at the same repository, each with its own
+Root Directory and `vercel.json`:
 
-```json
-{
-  "installCommand": "echo \"Freshcery landing is static; no install step required\"",
-  "buildCommand": "echo \"Freshcery landing is static; no build step required\"",
-  "outputDirectory": "landing"
-}
-```
+| Project | Root Directory | Purpose |
+| --- | --- | --- |
+| `groceries-organic-store` | `landing` | Static landing page at `freshcery.teguhrianto.com` |
+| `freshcery-demo` | `examples/next` | Full Next.js storefront at `freshcery-demo.teguhrianto.com` |
 
-The old project failed because it ran the full monorepo build and then expected a
-`public` directory. The static landing now produces `landing/index.html`.
+`landing/vercel.json` skips install/build and serves the static files.
+`examples/next/vercel.json` runs the real Next build.
 
-If the Vercel project still has dashboard overrides, clear them:
+The original single project failed because it ran the full monorepo build and
+then expected a `public` directory. Splitting the Root Directory is the
+supported monorepo setup: each project only builds the app it serves.
 
-- **Root Directory:** repository root
-- **Framework Preset:** Other
-- **Build Command:** empty (or let `vercel.json` control it)
-- **Output Directory:** empty (or `landing`)
-
-The GitHub integration deploys a production build on `master` and a preview for
-pull requests.
+Both integrations deploy production on `master` and previews for pull requests.
 
 ## GitHub Pages
 
@@ -69,5 +62,8 @@ Both should return `200` and the page title
 - The landing is intentionally static: no framework build, no package install,
   and no dependency on the monorepo build. This keeps previews fast and removes
   the old “No Output Directory named public” failure.
-- Demo storefronts under `examples/` are source examples, not separate public
-  deployments.
+- The demo is the real `examples/next` app, including its `/api` routes and demo
+  localStorage account. It is a demo environment: orders live in memory and
+  authentication is not production-grade.
+- The landing and demo must stay on separate Vercel projects because they have
+  different Root Directories and build outputs.
