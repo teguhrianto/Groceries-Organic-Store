@@ -1,6 +1,6 @@
 {
   "name": "freshcery",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "private": true,
   "type": "module",
   "description": "Freshcery \u2014 a framework-agnostic organic commerce UI kit. One storefront, every framework.",

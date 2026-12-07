@@ -1,6 +1,6 @@
 {
   "name": "@freshcery/react",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "React bindings for the Freshcery commerce UI kit.",
   "type": "module",
   "license": "MIT",

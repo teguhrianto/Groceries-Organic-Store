@@ -1,6 +1,6 @@
 {
   "name": "@freshcery/vue",
-  "version": "2.0.1",
+  "version": "2.0.2",
   "description": "Vue 3 bindings for the Freshcery commerce UI kit.",
   "type": "module",
   "license": "MIT",

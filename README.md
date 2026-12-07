@@ -556,8 +556,8 @@ mapping, removed dependencies, asset mapping, and the porting checklist.
 
 ## Status
 
-- **Unreleased** — toast feedback, loading shimmer, interaction motion, shop
-  pagination and a 48-test core suite.
+- **v2.0.2** — toast feedback, loading shimmer, interaction motion, shop
+  pagination, shared UI primitives and a 48-test core suite.
 - **v2.0.1** — first staged OIDC release; all five packages live on npm.
 - **v2.0.0** — framework-agnostic core, React/Vue/Astro adapters, four demos,
   tokens, local-first cart, dark mode, a11y, 44 tests.
