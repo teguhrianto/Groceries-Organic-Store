@@ -2,5 +2,5 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "framework": "nextjs",
   "installCommand": "pnpm install --frozen-lockfile",
-  "buildCommand": "pnpm build"
+  "buildCommand": "pnpm --filter @freshcery/tokens build && pnpm --filter @freshcery/core build && pnpm --filter @freshcery/react build && pnpm build"
 }

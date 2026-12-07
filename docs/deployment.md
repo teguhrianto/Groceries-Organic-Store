@@ -28,7 +28,9 @@ Root Directory and `vercel.json`:
 | `freshcery-demo` | `examples/next` | Full Next.js storefront at `freshcery-demo.teguhrianto.com` |
 
 `landing/vercel.json` skips install/build and serves the static files.
-`examples/next/vercel.json` runs the real Next build.
+`examples/next/vercel.json` builds the workspace packages the Next app imports
+(`tokens`, `core`, `react`) and then runs the real Next build. `dist/` is
+gitignored, so the demo cannot skip that step.
 
 The original single project failed because it ran the full monorepo build and
 then expected a `public` directory. Splitting the Root Directory is the
