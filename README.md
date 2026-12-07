@@ -16,7 +16,9 @@
 
 ![Freshcery storefront](docs/images/storefront.jpg)
 
-**Live landing page:** [freshcery.teguhrianto.com](https://freshcery.teguhrianto.com/) — source in [`landing/`](landing). Mirror: [GitHub Pages](https://teguhrianto.github.io/Groceries-Organic-Store/).
+**Live landing page:** [freshcery.teguhrianto.com](https://freshcery.teguhrianto.com/) — source in [`landing/`](landing).  
+**Live demo:** [freshcery-demo.teguhrianto.com](https://freshcery-demo.teguhrianto.com/) — the complete Next.js storefront.  
+**Mirror:** [GitHub Pages](https://teguhrianto.github.io/Groceries-Organic-Store/).
 
 ---
 
@@ -123,7 +125,7 @@ different hosting models:
 
 | Example | Stack | What it demonstrates |
 | --- | --- | --- |
-| [`examples/next`](examples/next) | Next.js 16, React 19, App Router | **Complete reference**: storefront, account, orders + tracking, journal, legal, REST checkout |
+| [`examples/next`](examples/next) | Next.js 16, React 19, App Router | **Complete reference**: storefront, account, orders + tracking, journal, legal, REST checkout — [live demo](https://freshcery-demo.teguhrianto.com/) |
 | [`examples/astro`](examples/astro) | Astro 7, Tailwind v4 | Static marketing site + shop, zero-framework islands |
 | [`examples/vue`](examples/vue) | Vue 3.5, Vite 8 | `useCart`, `v-model` stepper, SPA flow |
 | [`examples/vanilla`](examples/vanilla) | HTML + TypeScript, Vite 8 | No framework at all; native `<dialog>` checkout |
@@ -554,7 +556,7 @@ mapping, removed dependencies, asset mapping, and the porting checklist.
   tokens, local-first cart, dark mode, a11y, 44 tests.
 - **Complete Next.js surface** — account dashboard, transactions, order detail
   with live delivery tracking, settings, login/register, journal, legal, contact
-  and a working checkout through the generic REST adapter.
+  and a working checkout through the generic REST adapter. [Live demo](https://freshcery-demo.teguhrianto.com/).
 - **Publishing** — `@freshcery/*@2.0.1` live on npm; trusted publisher validated;
   future releases stage via OIDC and require maintainer 2FA approval.
 - Next: add a Shopify Storefront API or Medusa adapter, a `create-freshcery`
