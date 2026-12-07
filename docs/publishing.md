@@ -229,6 +229,19 @@ git tag v2.0.1
 git push origin v2.0.1
 ```
 
+Before pushing, verify the tag points at the commit that contains the 2.0.1
+bump and the stage workflow:
+
+```bash
+git show v2.0.1:packages/core/package.json | grep '"version"'
+git show v2.0.1:.github/workflows/release.yml | grep "npm stage publish"
+```
+
+Both should say `2.0.1` and `npm stage publish`. A tag pointing at a pre-bump
+commit makes the workflow publish the old version and fail with
+`You cannot publish over the previously published versions`. Delete and
+recreate the tag at the release commit.
+
 GitHub Actions exchanges its OIDC identity for a short-lived **stage-only**
 credential. The packages are not live yet; they are in npm's staging queue. No
 `NPM_TOKEN` secret is required. If you previously created one, delete it.
