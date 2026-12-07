@@ -1,0 +1,64 @@
+---
+import { themeInitScript } from "@freshcery/core";
+import CartDrawer from "@freshcery/astro/CartDrawer.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import "../styles/global.css";
+
+export interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = "Freshcery — Groceries that remember the soil",
+  description = "Farm-direct organic groceries, harvested within 24 hours and delivered to your door.",
+} = Astro.props;
+
+const canonical = Astro.site ? new URL(Astro.url.pathname, Astro.site) : Astro.url;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/brand/logo-mark.svg" type="image/svg+xml" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/editorial/hero-produce.jpg" />
+    <meta name="theme-color" content="#fbf8f1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline set:html={themeInitScript} />
+  </head>
+  <body>
+    <a
+      href="#main"
+      class="fixed left-3 top-3 z-[200] -translate-y-32 rounded-full bg-brand px-4 py-2.5 text-[13px] font-semibold text-brand-contrast transition focus:translate-y-0"
+      style="background: var(--fc-brand); color: var(--fc-brand-contrast)"
+    >
+      Skip to content
+    </a>
+
+    <Header />
+    <main id="main">
+      <slot />
+    </main>
+    <Footer />
+    <CartDrawer checkoutUrl="/cart" shopUrl="/shop" />
+
+    <script>
+      import { defineFreshcery } from "@freshcery/core";
+      defineFreshcery();
+    </script>
+  </body>
+</html>

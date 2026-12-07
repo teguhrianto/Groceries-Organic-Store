@@ -1,0 +1,43 @@
+{
+  "name": "@freshcery/tokens",
+  "version": "2.0.0",
+  "description": "Freshcery design tokens \u2014 one source of truth for CSS, Tailwind v4, and TypeScript.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Teguh Rianto",
+  "sideEffects": [
+    "*.css"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./tokens.css": "./dist/tokens.css",
+    "./tailwind.css": "./dist/tailwind.css",
+    "./tokens.json": "./tokens.json",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "tokens.json"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "node --check build.mjs",
+    "prepack": "node build.mjs",
+    "prepublishOnly": "pnpm build"
+  },
+  "homepage": "https://github.com/teguhrianto/Groceries-Organic-Store",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/teguhrianto/Groceries-Organic-Store.git",
+    "directory": "packages/tokens"
+  },
+  "bugs": {
+    "url": "https://github.com/teguhrianto/Groceries-Organic-Store/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

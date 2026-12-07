@@ -1,0 +1,60 @@
+---
+import CartBadge from "@freshcery/astro/CartBadge.astro";
+import ThemeToggle from "@freshcery/astro/ThemeToggle.astro";
+
+const links = [
+  { href: "/shop", label: "Shop" },
+  { href: "/blog", label: "Journal" },
+  { href: "/about", label: "Our farms" },
+  { href: "/faq", label: "FAQ" },
+  { href: "/about#contact", label: "Contact" },
+];
+---
+
+<header class="sticky top-0 z-40">
+  <div class="bg-forest-900 text-sand-50">
+    <div class="mx-auto flex min-h-[34px] max-w-[1240px] items-center justify-between gap-4 px-6 text-[11.5px]">
+      <p class="flex items-center gap-2">
+        <span class="h-1.5 w-1.5 rounded-full bg-citrus-400"></span>
+        Harvested this morning · free delivery over $60
+      </p>
+      <p class="hidden text-forest-200 opacity-80 sm:block">38 local growers. Zero middlemen.</p>
+    </div>
+  </div>
+
+  <div class="border-b border-line bg-page/90 backdrop-blur-xl">
+    <div class="mx-auto flex min-h-[70px] max-w-[1240px] items-center gap-9 px-6">
+      <a href="/" class="flex flex-none items-center gap-2.5" aria-label="Freshcery home">
+        <img src="/brand/logo-mark.svg" width="34" height="34" alt="" />
+        <span class="font-display text-2xl font-bold tracking-[-0.045em] text-ink">
+          freshcery<span class="text-clay-500">.</span>
+        </span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-[13px] font-medium text-ink-soft md:flex" aria-label="Primary">
+        {links.map((link) => (
+          <a class="transition hover:text-ink" href={link.href}>{link.label}</a>
+        ))}
+      </nav>
+
+      <div class="ml-auto flex items-center gap-1">
+        <ThemeToggle />
+        <CartBadge label="Basket" />
+
+        <details class="relative md:hidden">
+          <summary class="grid h-10 w-10 list-none place-items-center rounded-full hover:bg-bg-subtle" aria-label="Open menu">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+              <path d="M4 7h16M4 12h16M4 17h16"></path>
+            </svg>
+          </summary>
+          <div class="absolute right-0 top-[calc(100%+12px)] z-10 grid w-[min(280px,calc(100vw-36px))] gap-1 rounded-2xl border border-line bg-panel p-3.5 shadow-lg">
+            {links.map((link) => (
+              <a class="rounded-lg px-3 py-2.5 text-sm font-medium hover:bg-bg-subtle" href={link.href}>{link.label}</a>
+            ))}
+            <a class="fc-btn mt-1.5 w-full" href="/shop">Shop the harvest</a>
+          </div>
+        </details>
+      </div>
+    </div>
+  </div>
+</header>

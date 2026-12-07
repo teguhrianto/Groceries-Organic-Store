@@ -1,0 +1,130 @@
+---
+import Base from "../layouts/Base.astro";
+import { icon } from "@freshcery/core";
+
+const growers = [
+  { name: "Cedar Grove Farm", crops: "Tomatoes, apples, basil", since: "2019" },
+  { name: "Moss & Meadow", crops: "Eggs, greens, milk", since: "2020" },
+  { name: "Solana Grove", crops: "Avocados, lemons", since: "2018" },
+  { name: "Hollow Creek", crops: "Berries, cheddar", since: "2021" },
+  { name: "Ember & Grain", crops: "Bread, flour", since: "2019" },
+  { name: "Sunfield Collective", crops: "Roots, melons", since: "2022" },
+];
+---
+
+<Base title="Our farms · Freshcery" description="Meet the 38 growers behind Freshcery, how we pay them, and why we built a shorter food chain.">
+  <section class="mx-auto grid max-w-[1240px] items-center gap-12 px-6 py-14 lg:grid-cols-[1.05fr_.95fr] lg:py-20">
+    <div>
+      <p class="fc-eyebrow">Our story</p>
+      <h1 class="mt-3 text-balance font-display text-[clamp(2.8rem,5.4vw,4.8rem)] font-semibold leading-[0.98] tracking-[-0.05em]">
+        A shorter path from <em class="text-clay-500">soil</em> to supper.
+      </h1>
+      <p class="fc-lede mt-5">
+        Freshcery started with a spreadsheet, a borrowed van and one uncomfortable question: why
+        does food travel further than most people do? We are rebuilding the route between the farm
+        and your kitchen, one crate at a time.
+      </p>
+      <div class="mt-7 flex flex-wrap gap-2.5">
+        <a class="fc-btn fc-btn--lg" href="/shop">Shop the harvest</a>
+        <a class="fc-btn fc-btn--lg fc-btn--outline" href="#contact">Talk to us</a>
+      </div>
+    </div>
+    <div class="arch aspect-[4/5] overflow-hidden bg-bg-subtle shadow-[var(--fc-shadow-md)]">
+      <img class="h-full w-full object-cover" src="/editorial/farm-rows.jpg" alt="Rows of crops on a hillside farm" width="1600" height="2400" fetchpriority="high" />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-[1240px] px-6 pb-20">
+    <dl class="grid overflow-hidden rounded-2xl border border-line bg-panel sm:grid-cols-2 lg:grid-cols-4">
+      <div class="border-b border-line p-6 sm:border-r lg:border-b-0">
+        <dt class="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">Local growers</dt>
+        <dd class="mt-1 font-display text-[2rem] font-semibold leading-none tracking-[-0.03em]">38</dd>
+      </div>
+      <div class="border-b border-line p-6 lg:border-b-0 lg:border-r">
+        <dt class="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">Average farm distance</dt>
+        <dd class="mt-1 font-display text-[2rem] font-semibold leading-none tracking-[-0.03em]">41km</dd>
+      </div>
+      <div class="border-b border-line p-6 sm:border-b-0 sm:border-r">
+        <dt class="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">Paid to growers</dt>
+        <dd class="mt-1 font-display text-[2rem] font-semibold leading-none tracking-[-0.03em]">72%</dd>
+      </div>
+      <div class="p-6">
+        <dt class="text-[10px] font-semibold uppercase tracking-[0.08em] text-muted">Food waste last year</dt>
+        <dd class="mt-1 font-display text-[2rem] font-semibold leading-none tracking-[-0.03em]">1.8%</dd>
+      </div>
+    </dl>
+  </section>
+
+  <section id="story" class="mx-auto grid max-w-[1240px] items-center gap-12 px-6 pb-20 lg:grid-cols-[1.05fr_.95fr] lg:pb-28">
+    <div>
+      <p class="fc-eyebrow">Why we exist</p>
+      <h2 class="fc-title mt-2">The supermarket is a marvel. It is also a very long way round.</h2>
+      <div class="mt-5 grid gap-4 text-[14.5px] leading-[1.75] text-ink-soft">
+        <p>A head of lettuce can change hands five times before it reaches a shelf. Every hand adds a day, a chill, a markup and a little less flavour. Growers get squeezed; eaters get produce that looks perfect and tastes like the inside of a fridge.</p>
+        <p>We do it differently. Orders go to growers the night before. They pick in the morning. We collect, pack in returnable crates, and deliver the same day. No warehouse. No distribution centre. No mystery.</p>
+        <p>It is not the easiest way to run a grocery business. It is the only way we have found that makes the food taste like it should — and pays the people who grow it properly.</p>
+      </div>
+    </div>
+    <div class="relative">
+      <img class="aspect-[5/4] w-full rounded-[28px] object-cover" src="/editorial/harvest-box.jpg" alt="A colourful box of freshly harvested vegetables" width="1600" height="1103" loading="lazy" />
+      <div class="absolute inset-x-4 bottom-4 flex items-center gap-2.5 rounded-xl bg-panel px-3.5 py-3 text-[11px] shadow-[var(--fc-shadow-sm)]">
+        <span class="text-brand" set:html={icon("sprout", 17)} />
+        <p>Every crate is packed by the people who picked it.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-bg-subtle">
+    <div class="mx-auto max-w-[1240px] px-6 py-20 lg:py-28">
+      <p class="fc-eyebrow">The people</p>
+      <h2 class="fc-title mt-2">Who grows your food</h2>
+      <div class="mt-9 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {growers.map((grower) => (
+          <article class="rounded-2xl border border-line bg-panel p-6">
+            <span class="mb-4 grid h-9 w-9 place-items-center rounded-full bg-forest-50 text-brand" set:html={icon("leaf", 18)} />
+            <h3 class="font-display text-[1.2rem] font-semibold tracking-[-0.015em]">{grower.name}</h3>
+            <p class="mt-0.5 text-[12.5px] text-muted">{grower.crops}</p>
+            <span class="mt-3.5 block text-[10px] uppercase tracking-[0.05em] text-muted">Growing with us since {grower.since}</span>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="mx-auto grid max-w-[1240px] items-start gap-12 px-6 py-20 lg:grid-cols-2 lg:py-28">
+    <div>
+      <p class="fc-eyebrow">Say hello</p>
+      <h2 class="fc-title mt-2">Real people, a real inbox.</h2>
+      <p class="fc-lede mt-4">
+        Questions about an order, a farm, or what to do with three kilos of tomatoes? We usually
+        reply within a few hours.
+      </p>
+      <ul class="mt-7 grid gap-3.5 text-[13.5px] text-ink-soft">
+        <li class="flex items-center gap-2.5"><span class="text-brand" set:html={icon("leaf", 18)} /><a class="hover:text-brand" href="mailto:hello@freshcery.example">hello@freshcery.example</a></li>
+        <li class="flex items-center gap-2.5"><span class="text-brand" set:html={icon("truck", 18)} /><span>Unit 4, Old Market Yard, Bristol BS2</span></li>
+        <li class="flex items-center gap-2.5"><span class="text-brand" set:html={icon("sun", 18)} /><span>Tuesday to Saturday, 8am – 6pm</span></li>
+      </ul>
+    </div>
+    <div class="rounded-2xl bg-forest-800 p-8 text-sand-100 sm:p-10">
+      <p class="text-[10.5px] font-semibold uppercase tracking-[0.12em] text-citrus-300">Field notes</p>
+      <h3 class="mt-2 font-display text-[1.8rem] font-semibold leading-tight tracking-[-0.03em] text-sand-50">One email, most Fridays.</h3>
+      <p class="mt-3 text-[13px] leading-relaxed text-sand-100/70">What is growing, what to cook with it, and the odd strong opinion about tomatoes.</p>
+      <form id="about-newsletter" class="mt-5 flex flex-col gap-2">
+        <label class="sr-only" for="about-email">Email address</label>
+        <input id="about-email" class="min-h-11 rounded-full border border-sand-100/25 bg-sand-100/10 px-5 text-sm text-sand-50 placeholder:text-sand-100/50 focus:outline-none" type="email" placeholder="you@example.com" required />
+        <button class="fc-btn w-full" type="submit">Join the list</button>
+      </form>
+      <p id="about-newsletter-status" class="mt-3 text-[10.5px] text-citrus-200" role="status"></p>
+    </div>
+  </section>
+
+  <script>
+    const form = document.getElementById("about-newsletter") as HTMLFormElement | null;
+    const status = document.getElementById("about-newsletter-status");
+    form?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (status) status.textContent = "You're on the list. Look out for the next field note.";
+      form.reset();
+    });
+  </script>
+</Base>

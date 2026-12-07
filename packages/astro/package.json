@@ -1,0 +1,37 @@
+{
+  "name": "@freshcery/astro",
+  "version": "2.0.0",
+  "description": "Astro components for the Freshcery commerce UI kit.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Teguh Rianto",
+  "exports": {
+    "./ProductCard.astro": "./src/ProductCard.astro",
+    "./QuantityStepper.astro": "./src/QuantityStepper.astro",
+    "./CartBadge.astro": "./src/CartBadge.astro",
+    "./CartDrawer.astro": "./src/CartDrawer.astro",
+    "./ThemeToggle.astro": "./src/ThemeToggle.astro",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src"
+  ],
+  "dependencies": {
+    "@freshcery/core": "workspace:^"
+  },
+  "peerDependencies": {
+    "astro": ">=6.0.0"
+  },
+  "homepage": "https://github.com/teguhrianto/Groceries-Organic-Store",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/teguhrianto/Groceries-Organic-Store.git",
+    "directory": "packages/astro"
+  },
+  "bugs": {
+    "url": "https://github.com/teguhrianto/Groceries-Organic-Store/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

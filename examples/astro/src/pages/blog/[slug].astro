@@ -1,0 +1,148 @@
+---
+import Base from "../../layouts/Base.astro";
+import { formatPostDate, getPost, getRelatedPosts, posts } from "../../data/blog";
+import { icon } from "@freshcery/core";
+
+export function getStaticPaths() {
+  return posts.map((post) => ({ params: { slug: post.slug } }));
+}
+
+const { slug } = Astro.params;
+const post = getPost(slug ?? "");
+if (!post) return Astro.redirect("/404");
+const related = getRelatedPosts(post);
+
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: post.title,
+  description: post.excerpt,
+  image: post.image,
+  datePublished: post.date,
+  author: { "@type": "Person", name: post.author.name },
+  publisher: { "@type": "Organization", name: "Freshcery" },
+};
+---
+
+<Base title={`${post.title} · Freshcery Journal`} description={post.excerpt}>
+  <article>
+    <div class="mx-auto max-w-[1240px] px-6 pb-16 pt-8">
+      <nav class="mb-6 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-ink" href="/">Home</a>
+        <span>/</span>
+        <a class="hover:text-ink" href="/blog">Journal</a>
+        <span>/</span>
+        <span class="normal-case tracking-normal text-ink-soft">{post.category}</span>
+      </nav>
+
+      <header class="mx-auto max-w-[860px] text-center">
+        <div class="flex flex-wrap items-center justify-center gap-2 text-[9.5px] uppercase tracking-wider text-muted">
+          <span class="rounded-full bg-forest-50 px-2 py-1 font-semibold text-brand">{post.category}</span>
+          <span>{formatPostDate(post.date)}</span>
+          <span>{post.readTime} min read</span>
+        </div>
+        <h1 class="mt-4 font-display text-[clamp(2.5rem,5vw,4.3rem)] font-semibold leading-[0.99] tracking-[-0.05em] text-balance">{post.title}</h1>
+        <p class="mx-auto mt-4 max-w-[58ch] text-[clamp(1rem,1.3vw,1.125rem)] leading-[1.65] text-ink-soft">{post.excerpt}</p>
+        <div class="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+          <span class="grid h-[46px] w-[46px] place-items-center rounded-full bg-forest-800 text-[11px] font-bold text-sand-50">
+            {post.author.name.split(" ").map((part) => part[0]).join("")}
+          </span>
+          <span class="text-left">
+            <strong class="block text-[11.5px]">{post.author.name}</strong>
+            <small class="text-[9.5px] text-muted">{post.author.role}</small>
+          </span>
+          <button id="copy-link" class="ml-2 rounded-full border border-line px-3 py-1.5 text-[10px] font-medium text-muted hover:bg-bg-subtle" type="button">
+            Copy link
+          </button>
+        </div>
+      </header>
+
+      <figure class="mx-auto mt-10 aspect-[16/8.5] max-w-[1120px] overflow-hidden rounded-[28px] bg-bg-subtle">
+        <img class="h-full w-full object-cover" src={post.image} alt={post.imageAlt} width="1600" height="1067" fetchpriority="high" />
+      </figure>
+
+      <div class="mx-auto mt-12 grid max-w-[980px] items-start gap-10 lg:grid-cols-[1fr_250px] lg:gap-16">
+        <div class="max-w-[66ch]">
+          {post.sections.map((section) => {
+            if (section.type === "h2") {
+              return <h2 class="mb-3 mt-8 font-display text-[clamp(1.5rem,2.4vw,1.9rem)] font-semibold tracking-[-0.03em]">{section.text}</h2>;
+            }
+            if (section.type === "quote") {
+              return (
+                <blockquote class="my-7 border-l-[3px] border-citrus-400 py-4 pl-5 font-display text-[clamp(1.3rem,2.2vw,1.65rem)] italic leading-[1.35] tracking-[-0.02em]">
+                  {section.text}
+                  {section.cite ? <cite class="mt-2 block font-sans text-[10px] not-italic uppercase tracking-wider text-muted">{section.cite}</cite> : null}
+                </blockquote>
+              );
+            }
+            if (section.type === "list") {
+              return (
+                <ul class="my-4 grid list-disc gap-2 pl-4 text-[14.5px] leading-relaxed text-ink-soft">
+                  {section.items?.map((item) => <li>{item}</li>)}
+                </ul>
+              );
+            }
+            return <p class="mb-4 text-[15.5px] leading-[1.8] text-ink-soft">{section.text}</p>;
+          })}
+        </div>
+
+        <aside class="lg:sticky lg:top-[128px]">
+          <div class="rounded-2xl border border-line bg-panel p-5">
+            <span class="grid h-11 w-11 place-items-center rounded-full bg-forest-800 text-[11px] font-bold text-sand-50">
+              {post.author.name.split(" ").map((part) => part[0]).join("")}
+            </span>
+            <p class="fc-eyebrow mt-3">Written by</p>
+            <h3 class="mt-1 font-display text-[1.15rem] font-semibold">{post.author.name}</h3>
+            <p class="mt-1 text-[10.5px] leading-relaxed text-muted">{post.author.role}</p>
+          </div>
+          <div class="mt-3 rounded-2xl border border-line bg-panel p-5">
+            <p class="fc-eyebrow">Filed under</p>
+            <div class="mt-2 flex flex-wrap gap-1.5">
+              {post.tags.map((tag) => <span class="rounded-full bg-bg-subtle px-2 py-1 text-[9.5px] text-muted">#{tag}</span>)}
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </article>
+
+  <section class="mx-auto max-w-[1240px] border-t border-line px-6 py-14">
+    <div class="mb-6 flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <p class="fc-eyebrow">Keep reading</p>
+        <h2 class="fc-title mt-2">More from the field</h2>
+      </div>
+      <a class="inline-flex items-center gap-2 text-[13px] font-semibold text-brand" href="/blog">All stories <span set:html={icon("arrow-right", 16)} /></a>
+    </div>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {related.map((item) => (
+        <article class="overflow-hidden rounded-2xl border border-line bg-panel">
+          <a class="block aspect-[16/10] overflow-hidden bg-bg-subtle" href={`/blog/${item.slug}`} aria-hidden="true" tabindex="-1">
+            <img class="h-full w-full object-cover" src={item.image} alt={item.imageAlt} width="1600" height="1067" loading="lazy" />
+          </a>
+          <div class="p-4">
+            <div class="flex items-center gap-2 text-[9px] uppercase tracking-wider text-muted">
+              <span class="rounded-full bg-forest-50 px-2 py-0.5 font-semibold text-brand">{item.category}</span>
+              <span>{item.readTime} min</span>
+            </div>
+            <h3 class="mt-2 font-display text-[1.15rem] font-semibold leading-tight"><a class="hover:text-brand" href={`/blog/${item.slug}`}>{item.title}</a></h3>
+            <p class="mt-2 line-clamp-2 text-[11.5px] leading-relaxed text-muted">{item.excerpt}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline type="application/ld+json" set:html={JSON.stringify(jsonLd)}></script>
+  <script>
+    const button = document.getElementById("copy-link");
+    button?.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        button.textContent = "Link copied";
+      } catch {
+        button.textContent = "Copy failed";
+      }
+    });
+  </script>
+</Base>

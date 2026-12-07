@@ -1,0 +1,233 @@
+# Publishing `@freshcery/*` to npm
+
+This repo publishes with **npm trusted publishing (OIDC)** from GitHub Actions.
+There is no long-lived `NPM_TOKEN` and no 2FA-bypass token in the release path.
+
+That matters more than usual: npm granular access tokens configured to bypass 2FA
+lost sensitive account/org/package permissions on **31 July 2026**, and they are
+scheduled to lose direct publish in **January 2027**. See the
+[GitHub changelog](https://blog.github.com/changelog/2026-07-31-restricting-npm-bypass-2fa-granular-access-tokens/)
+and npm's [trusted publishing docs](https://docs.npmjs.com/trusted-publishers/).
+
+The setup has three one-time steps:
+
+1. Create the `@freshcery` npm scope.
+2. Publish version `2.0.0` once manually with interactive 2FA.
+3. Attach GitHub Actions as a trusted publisher for each package.
+
+After that, tagging `v*` publishes tokenlessly through
+[`.github/workflows/release.yml`](../.github/workflows/release.yml).
+
+Steps 2 and 3 can be run as one command in your terminal:
+
+```bash
+export NPM_CONFIG_CACHE="$PWD/.npm-cache"   # optional, avoids EPERM here
+pnpm publish:first
+```
+
+It builds, tests, packs all five tarballs, publishes them in dependency order
+(with npm prompting for your 2FA/OTP), then attaches the trusted publisher for
+each package. It skips any version that already exists, so it is safe to re-run.
+It must run in an interactive terminal because npm needs a real 2FA prompt.
+
+The full manual sequence is below if you prefer to do it step by step.
+
+## Why the first publish is manual
+
+npm trusted publishing attaches a trust relationship to an **existing package**.
+You cannot configure OIDC for a package that has never been published. The first
+version needs an interactive publish (2FA/OTP), or npm's
+[staged publishing](https://docs.npmjs.com/staged-publishing/) flow with a
+maintainer approval. Every later release can be tokenless OIDC.
+
+## Step 1 — Create the `@freshcery` scope
+
+Npm orgs are created on the web; the CLI only manages members of an existing org.
+The current account (`teguhrianto`) does **not** own a `freshcery` scope
+(`npm org ls freshcery` returns 404).
+
+1. Go to <https://www.npmjs.com/org/create>.
+2. Create the organization **`freshcery`** on the free public plan.
+3. Confirm you are the owner:
+   ```bash
+   npm org ls freshcery
+   ```
+4. Make sure the packages exist before trusting them:
+   ```bash
+   npm view @freshcery/core version
+   ```
+
+If the name is unavailable, rename the scope (for example `@teguhrianto`) and
+update the package names, imports and docs with:
+
+```bash
+rg "@freshcery" --files-with-matches
+```
+
+## Step 2 — First publish with 2FA
+
+Log in interactively:
+
+```bash
+npm login
+npm whoami
+```
+
+On this machine the default npm cache (`~/.npm`) has root-owned files and npm may
+throw `EPERM`. A project-local cache avoids that:
+
+```bash
+export NPM_CONFIG_CACHE="$PWD/.npm-cache"
+npm whoami
+```
+
+Build, verify and pack the exact tarballs (pnpm rewrites `workspace:^` ranges):
+
+```bash
+pnpm build:packages
+pnpm test
+pnpm typecheck
+
+mkdir -p /tmp/freshcery-packs
+for pkg in tokens core react vue astro; do
+  pnpm --filter "@freshcery/$pkg" pack --pack-destination /tmp/freshcery-packs
+done
+```
+
+Publish in dependency order with an OTP from your authenticator:
+
+```bash
+for pkg in tokens core react vue astro; do
+  tarball=$(ls /tmp/freshcery-packs/freshcery-$pkg-*.tgz)
+  npm publish "$tarball" --access public --otp=123456
+done
+```
+
+Use a fresh OTP if the code expires between packages. If you prefer, publish each
+tarball separately. The first publish is the only one that needs this.
+
+Verify:
+
+```bash
+npm view @freshcery/tokens version
+npm view @freshcery/core version
+npm view @freshcery/astro version
+```
+
+## Step 3 — Attach GitHub Actions as a trusted publisher
+
+This is a sensitive package-management action, so npm requires an interactive
+2FA challenge. The CLI equivalent is `npm trust` (npm ≥ 11.5.1):
+
+```bash
+npm trust github @freshcery/tokens --file release.yml \
+  --repo teguhrianto/Groceries-Organic-Store -y
+```
+
+Or simply run `pnpm publish:first`, which does steps 2 and 3 together.
+
+Repeat for `core`, `react`, `vue` and `astro`, or use the helper:
+
+```bash
+pnpm trust:github
+```
+
+The helper loops all five packages, inherits your terminal for the 2FA prompt,
+and supports:
+
+```bash
+NPM_TRUST_REPO=owner/repo NPM_TRUST_WORKFLOW=release.yml pnpm trust:github
+pnpm trust:github --dry-run
+```
+
+Verify:
+
+```bash
+npm trust list @freshcery/core
+```
+
+In the npm web UI this is **Package → Settings → Trusted Publishing → GitHub
+Actions**, with:
+
+- Repository: `teguhrianto/Groceries-Organic-Store`
+- Workflow filename: `release.yml`
+- Environment: leave blank (the workflow does not use a GitHub environment)
+
+Do this for every package. npm currently supports one trusted publisher
+configuration per package.
+
+## Step 4 — First OIDC release (new version)
+
+Version `2.0.0` was published manually in step 2 and already exists on npm.
+Do **not** tag `v2.0.0` — the workflow would try to publish an existing version
+and fail.
+
+For the first tokenless release, bump all five packages to the next version
+(for example `2.0.1`), commit, then tag **that** version:
+
+The workflow is already configured:
+
+- `permissions.id-token: write`
+- `actions/setup-node` with `registry-url: https://registry.npmjs.org`
+- `pnpm build:packages`, `pnpm typecheck`, `pnpm test`
+- `pnpm pack` for each package (rewrites workspace ranges)
+- `npm publish <tarball> --access public --provenance` with **no auth token**
+
+```bash
+git tag v2.0.1
+git push origin v2.0.1
+```
+
+GitHub Actions exchanges its OIDC identity for a short-lived npm publish
+credential. No `NPM_TOKEN` secret is required. If you previously created one,
+delete it from the repository secrets.
+
+Why `npm publish` and not `pnpm publish`? pnpm 12.4.2 predates OIDC support in
+`pnpm publish`; npm CLI has supported trusted publishing since 11.5.1. We still
+use pnpm to pack, which is what safely rewrites `workspace:^` ranges.
+
+## Verify the release
+
+```bash
+npm view @freshcery/core version dist-tags repository.url
+npm audit signatures
+```
+
+Check the workflow run at
+<https://github.com/teguhrianto/Groceries-Organic-Store/actions/workflows/release.yml>
+and download an attestation from the package version page on npm.
+
+## Operating rules
+
+- Never store a long-lived npm token in GitHub secrets.
+- Do not create 2FA-bypass tokens for org/package administration. npm now forces
+  an interactive challenge for those actions.
+- Keep the workflow filename and repository in the trust config in sync. Renaming
+  the file breaks publishing until the trust config is updated.
+- Protect `v*` tags with a GitHub ruleset so only maintainers can trigger a
+  release.
+- Bump all five package versions together, publish `tokens` and `core` before
+  dependants, and tag the exact commit that was published.
+- The manual first release has its own version; the first OIDC release is the
+  next version (for example `2.0.1`), never the already-published `2.0.0`.
+- Use `npm deprecate` rather than unpublishing a version consumers may depend on.
+
+## Troubleshooting
+
+| Error | Fix |
+| --- | --- |
+| `ENEEDAUTH` | `npm login`, or in CI ensure `id-token: write` and a trusted publisher exists |
+| `E404` on `@freshcery/*` | Create the `freshcery` org, or rename the scope |
+| `E403` scope not found | You are not an owner of the org |
+| `npm trust` 404 | The package has not been published yet; do step 2 first |
+| 2FA prompt during `npm trust` | Expected; this is a sensitive action under the new policy |
+| OIDC publish fails | Check repo, `release.yml` filename and package trust list |
+| `EPERM` on `~/.npm` | Set `NPM_CONFIG_CACHE="$PWD/.npm-cache"` or fix cache ownership |
+| Provenance error | The repo must be public; workflow needs `id-token: write` |
+
+## What is intentionally not published
+
+- `examples/*` — private demos.
+- `scripts/` — repo-only asset and publishing helpers.
+- Demo images and brand assets — repo-only.
+- The local `/api` order stub — it lives in the Next example, not in a package.

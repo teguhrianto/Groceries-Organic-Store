@@ -1,0 +1,61 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+# Tokenless npm publishing via OIDC trusted publishing.
+# No NPM_TOKEN secret is used or required.
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.4.2
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+
+      - name: Install
+        run: pnpm install --frozen-lockfile
+
+      - name: Build packages
+        run: pnpm build:packages
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Test
+        run: pnpm test
+
+      - name: Pack publishable tarballs
+        run: |
+          set -euo pipefail
+          PACK_DIR="${RUNNER_TEMP}/freshcery-packs"
+          rm -rf "$PACK_DIR"
+          mkdir -p "$PACK_DIR"
+          for pkg in tokens core react vue astro; do
+            pnpm --filter "@freshcery/$pkg" pack --pack-destination "$PACK_DIR"
+          done
+
+      - name: Publish via npm OIDC trusted publishing
+        run: |
+          set -euo pipefail
+          PACK_DIR="${RUNNER_TEMP}/freshcery-packs"
+          # Dependency order matters: tokens, core, then dependants.
+          for pkg in tokens core react vue astro; do
+            tarball=$(find "$PACK_DIR" -maxdepth 1 -name "freshcery-${pkg}-*.tgz" -print -quit)
+            echo "Publishing $tarball"
+            npm publish "$tarball" --access public --provenance
+          done

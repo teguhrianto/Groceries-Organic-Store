@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Freshcery — Vanilla HTML demo</title>
+    <meta
+      name="description"
+      content="The Freshcery commerce UI kit in plain HTML, CSS and TypeScript. No framework, no runtime dependencies."
+    />
+    <link rel="icon" href="/brand/logo-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <header class="site-header">
+      <div class="announce">
+        <div class="shell announce__inner">
+          <p><span class="announce__dot"></span> Plain HTML · zero runtime dependencies · no framework</p>
+          <p class="announce__aside">Harvested this morning · free delivery over $60</p>
+        </div>
+      </div>
+      <div class="bar">
+        <div class="shell bar__inner">
+          <a class="brand" href="#top" aria-label="Freshcery home">
+            <img src="/brand/logo-mark.svg" width="34" height="34" alt="" />
+            <span>freshcery<span class="brand__dot">.</span></span>
+          </a>
+          <nav class="nav" aria-label="Primary">
+            <a href="#products">Shop</a>
+            <a href="#story">Our farms</a>
+          </nav>
+          <div class="actions">
+            <fc-theme-toggle></fc-theme-toggle>
+            <fc-cart-badge label="Basket"></fc-cart-badge>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="hero shell" id="top">
+        <div class="hero__copy">
+          <p class="hero__eyebrow"><span></span> Zero framework · zero runtime dependencies</p>
+          <h1>Groceries that <em>remember</em> the soil.</h1>
+          <p class="hero__lede">
+            The same product card, cart store and accessible drawer you get in the React, Vue and
+            Astro examples — dropped into plain HTML. No hydra, no wrapper, no rebuild.
+          </p>
+          <div class="hero__actions">
+            <a class="fc-btn fc-btn--lg" href="#products">Shop the harvest</a>
+            <a class="fc-btn fc-btn--lg fc-btn--outline" href="#story">Meet the growers</a>
+          </div>
+          <dl class="hero__stats">
+            <div><dt>Runtime deps</dt><dd>0</dd></div>
+            <div><dt>Custom elements</dt><dd>5</dd></div>
+            <div><dt>Bundle (gzip)</dt><dd>~12kb</dd></div>
+          </dl>
+        </div>
+        <div class="hero__media">
+          <div class="hero__frame">
+            <img src="/editorial/hero-produce.jpg" alt="A wooden table covered with freshly harvested vegetables" width="1600" height="1067" />
+          </div>
+          <div class="hero__sticker">
+            <span class="hero__sticker-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2"/></svg>
+            </span>
+            <span><strong>No framework</strong><small>Still fully interactive</small></span>
+          </div>
+        </div>
+      </section>
+
+      <div class="marquee" aria-hidden="true">
+        <div class="marquee__track">
+          <span>Farm direct <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19c0-8 6-14 15-15-1 9-7 15-15 15Z"/></svg></span>
+          <span>Web Components <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19c0-8 6-14 15-15-1 9-7 15-15 15Z"/></svg></span>
+          <span>No middlemen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19c0-8 6-14 15-15-1 9-7 15-15 15Z"/></svg></span>
+          <span>Plastic-free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19c0-8 6-14 15-15-1 9-7 15-15 15Z"/></svg></span>
+          <span>Seasonal only <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19c0-8 6-14 15-15-1 9-7 15-15 15Z"/></svg></span>
+          <span>Farm direct <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19c0-8 6-14 15-15-1 9-7 15-15 15Z"/></svg></span>
+          <span>Web Components <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19c0-8 6-14 15-15-1 9-7 15-15 15Z"/></svg></span>
+          <span>No middlemen <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19c0-8 6-14 15-15-1 9-7 15-15 15Z"/></svg></span>
+          <span>Plastic-free <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19c0-8 6-14 15-15-1 9-7 15-15 15Z"/></svg></span>
+          <span>Seasonal only <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 19c0-8 6-14 15-15-1 9-7 15-15 15Z"/></svg></span>
+        </div>
+      </div>
+
+      <section class="products shell" id="products">
+        <div class="section-head">
+          <div>
+            <p class="fc-eyebrow">One catalogue, every framework</p>
+            <h2 class="fc-title">The weekly harvest</h2>
+          </div>
+          <p class="section-count"><span id="product-count">18</span> things</p>
+        </div>
+
+        <div class="chips" id="chips" role="group" aria-label="Filter by category">
+          <button class="fc-chip is-active" data-category="all" type="button">All</button>
+          <button class="fc-chip" data-category="vegetables" type="button">Vegetables</button>
+          <button class="fc-chip" data-category="fruits" type="button">Fruits</button>
+          <button class="fc-chip" data-category="greens" type="button">Greens</button>
+          <button class="fc-chip" data-category="bakery" type="button">Bakery</button>
+          <button class="fc-chip" data-category="dairy-eggs" type="button">Dairy &amp; eggs</button>
+          <button class="fc-chip" data-category="pantry" type="button">Pantry</button>
+        </div>
+
+        <div class="product-grid" id="product-grid"></div>
+      </section>
+
+      <section class="story shell" id="story">
+        <div class="story__media">
+          <img src="/editorial/farmer-portrait.jpg" alt="Mateo Ríos, a grower at Solana Grove" width="1600" height="1600" loading="lazy" />
+        </div>
+        <div>
+          <p class="fc-eyebrow">Meet your grower</p>
+          <blockquote>“If it doesn't taste like the place it grew, what are we even doing?”</blockquote>
+          <p class="story__name">Mateo Ríos</p>
+          <p class="story__role">Avocados, lemons and a very opinionated compost heap.</p>
+          <p class="story__body">
+            This whole demo is plain HTML and about 100 lines of TypeScript. The cart, the drawer,
+            the badges and the theme toggle are the same Web Components used by the Next.js, Astro
+            and Vue examples.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="shell footer__inner">
+        <div>
+          <a class="brand brand--light" href="#top">
+            <img src="/brand/logo-mark.svg" width="38" height="38" alt="" />
+            <span>freshcery<span class="brand__dot">.</span></span>
+          </a>
+          <p>A framework-agnostic organic commerce UI kit. Vanilla HTML demo.</p>
+        </div>
+        <div class="footer__links">
+          <a href="#products">Shop</a>
+          <a href="#story">Our farms</a>
+          <a href="https://github.com/teguhrianto/Groceries-Organic-Store">Source</a>
+        </div>
+        <p class="footer__note">© <span id="year"></span> Freshcery. MIT licensed.</p>
+      </div>
+    </footer>
+
+    <fc-cart-drawer checkout-url="#demo-checkout" shop-url="#products"></fc-cart-drawer>
+
+    <dialog id="demo-checkout" class="checkout-dialog">
+      <div id="checkout-root"></div>
+    </dialog>
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

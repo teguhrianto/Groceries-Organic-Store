@@ -1,0 +1,91 @@
+---
+import Base from "../layouts/Base.astro";
+import { icon } from "@freshcery/core";
+
+const sections = [
+  {
+    id: "delivery",
+    title: "Delivery",
+    items: [
+      ["When will my order arrive?", "Orders placed before 8pm are harvested the next morning and delivered the same day between 8am and 8pm. You choose a window at checkout and get a text when the driver is 20 minutes away."],
+      ["Where do you deliver?", "Within 25km of our Bristol depot. Enter your postcode at checkout and we will tell you immediately if you are inside the loop."],
+      ["How much is delivery?", "Free over $60. Below that it is a flat $5.90 — which is roughly what it costs us, not a hidden margin."],
+      ["Can I leave instructions?", "Yes. Add a note at checkout for a gate code, a safe place, or a neighbour. Our drivers read them, we promise."],
+    ],
+  },
+  {
+    id: "returns",
+    title: "Returns & freshness",
+    items: [
+      ["What if something is not fresh?", "Tell us within 24 hours and we will refund or replace it. No photos, no forms, no interrogation. Produce is alive; sometimes it has a bad day."],
+      ["Can I change or cancel an order?", "Until 8pm the evening before delivery. After that the growers have already picked for you, so changes get tricky."],
+      ["Do you substitute items?", "Never without asking. If something runs out, we email you with options before picking."],
+    ],
+  },
+  {
+    id: "packaging",
+    title: "Packaging",
+    items: [
+      ["What do you pack in?", "Returnable plastic crates, paper bags and compostable wrap where needed. Leave your empty crates out on your next delivery and we will collect them."],
+      ["Is it really plastic-free?", "Almost. Some delicate greens need a light compostable film. We are working on it, and we would rather tell you than pretend."],
+    ],
+  },
+  {
+    id: "account",
+    title: "Accounts & payment",
+    items: [
+      ["Do I need an account?", "No. Checkout as a guest. If you order often, an account saves your addresses and lets you reorder in two clicks."],
+      ["Which payments do you take?", "All major cards, Apple Pay and Google Pay. You can also pay cash on delivery within the city."],
+      ["Is my data safe?", "We store the minimum needed to deliver your order and never sell data. This demo storefront stores your basket in localStorage only."],
+    ],
+  },
+];
+---
+
+<Base title="FAQ · Freshcery" description="Delivery, returns, packaging and account questions, answered plainly.">
+  <section class="border-b border-line bg-bg-subtle">
+    <div class="mx-auto max-w-[1240px] px-6 py-10 lg:py-14">
+      <nav class="mb-5 flex flex-wrap items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted" aria-label="Breadcrumb">
+        <a class="hover:text-ink" href="/">Home</a>
+        <span>/</span>
+        <span class="normal-case tracking-normal text-ink-soft">FAQ</span>
+      </nav>
+      <p class="fc-eyebrow">Good questions</p>
+      <h1 class="mt-2 font-display text-[clamp(2.6rem,5vw,4.2rem)] font-semibold leading-[0.98] tracking-[-0.045em]">Everything else.</h1>
+      <p class="fc-lede mt-3">Delivery, freshness, packaging and the small print — in plain language. Still stuck? Write to us; a human replies.</p>
+    </div>
+  </section>
+
+  <section class="mx-auto grid max-w-[1240px] gap-10 px-6 py-14 lg:grid-cols-[200px_1fr] lg:gap-16 lg:py-20">
+    <nav class="flex flex-wrap gap-4 text-[12.5px] font-medium text-muted lg:sticky lg:top-[128px] lg:block lg:space-y-2.5" aria-label="FAQ sections">
+      {sections.map((section) => <a class="block hover:text-ink" href={`#${section.id}`}>{section.title}</a>)}
+    </nav>
+
+    <div>
+      {sections.map((section) => (
+        <section id={section.id} class="mb-11 scroll-mt-[130px]">
+          <h2 class="mb-3 font-display text-[1.8rem] font-semibold tracking-[-0.025em]">{section.title}</h2>
+          {section.items.map(([question, answer]) => (
+            <details class="group border-t border-line last:border-b">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-4 text-[13.5px] font-semibold">
+                {question}
+                <span class="text-lg font-normal text-muted group-open:hidden">+</span>
+                <span class="hidden text-lg font-normal text-muted group-open:inline">−</span>
+              </summary>
+              <p class="max-w-[68ch] pb-4 text-[13px] leading-[1.7] text-muted">{answer}</p>
+            </details>
+          ))}
+        </section>
+      ))}
+
+      <div class="mt-5 flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-panel p-6">
+        <span class="grid h-[46px] w-[46px] place-items-center rounded-full bg-forest-50 text-brand" set:html={icon("leaf", 24)} />
+        <div class="min-w-0 flex-1">
+          <h2 class="font-display text-[1.2rem] font-semibold">Still have a question?</h2>
+          <p class="text-xs text-muted">Email hello@freshcery.example or catch us at the Saturday market.</p>
+        </div>
+        <a class="fc-btn" href="mailto:hello@freshcery.example">Email us</a>
+      </div>
+    </div>
+  </section>
+</Base>

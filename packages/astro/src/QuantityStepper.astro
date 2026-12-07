@@ -1,0 +1,40 @@
+---
+import { quantityStepperFallback } from "@freshcery/core";
+
+export interface Props {
+  value?: number;
+  min?: number;
+  max?: number;
+  step?: number;
+  label?: string;
+  size?: "sm" | "md";
+  class?: string;
+}
+
+const {
+  value = 1,
+  min = 1,
+  max = 99,
+  step = 1,
+  label = "Quantity",
+  size,
+  class: className,
+} = Astro.props;
+---
+
+<fc-quantity-stepper
+  value={String(value)}
+  min={String(min)}
+  max={String(max)}
+  step={String(step)}
+  label={label}
+  size={size}
+  class={className}
+>
+  <Fragment set:html={quantityStepperFallback(value, label)} />
+</fc-quantity-stepper>
+
+<script>
+  import { defineFreshcery } from "@freshcery/core";
+  defineFreshcery();
+</script>

@@ -1,0 +1,27 @@
+---
+import { productCardFallback } from "@freshcery/core";
+import type { Product } from "@freshcery/core";
+
+export interface Props {
+  product: Product;
+  baseUrl?: string;
+  priority?: boolean;
+  class?: string;
+}
+
+const { product, baseUrl = "/products", priority = false, class: className } = Astro.props;
+---
+
+<fc-product-card
+  product-data={JSON.stringify(product)}
+  base-url={baseUrl}
+  priority={priority ? "" : undefined}
+  class={className}
+>
+  <Fragment set:html={productCardFallback(product, { baseUrl, priority })} />
+</fc-product-card>
+
+<script>
+  import { defineFreshcery } from "@freshcery/core";
+  defineFreshcery();
+</script>

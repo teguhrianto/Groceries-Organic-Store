@@ -1,0 +1,83 @@
+@import "tailwindcss";
+@import "@freshcery/tokens/tokens.css";
+@import "@freshcery/tokens/tailwind.css";
+@import "@freshcery/core/styles.css";
+
+@theme {
+  --font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+}
+
+:root {
+  --fc-font-display: "Fraunces", "Iowan Old Style", Georgia, serif;
+  --fc-font-sans: "Inter", "Helvetica Neue", Arial, sans-serif;
+  --header-height: 72px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 130px;
+}
+
+body {
+  background: var(--fc-bg);
+  color: var(--fc-ink);
+  font-family: var(--fc-font-sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--fc-citrus-300);
+  color: var(--fc-forest-950);
+}
+
+/* a little sugar for the Astro/Tailwind demo */
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 36s linear infinite;
+}
+
+.marquee-row {
+  display: flex;
+  flex: none;
+}
+
+.marquee-row span {
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  padding-right: 22px;
+  white-space: nowrap;
+  font-family: var(--fc-font-display);
+  font-size: 0.85rem;
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.arch {
+  border-radius: 220px 220px 26px 26px;
+}
+
+@media (max-width: 520px) {
+  .arch {
+    border-radius: 180px 180px 22px 22px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .marquee-track {
+    animation: none;
+  }
+}
