@@ -30,10 +30,10 @@ Next demo includes a local REST stub for the complete checkout flow.
 ## The problem
 
 Grocery and organic-store templates are a commodity. A search for "organic
-grocery HTML template" returns hundreds of Bootstrap themes with the same
-sections, the same stock photography and the same jQuery carousels. Most were
-built before Core Web Vitals, before design tokens, and before teams routinely
-moved between React, Vue and Astro.
+grocery HTML template" returns hundreds of themes with the same sections, the
+same stock photography and the same page-level thinking. Most were built before
+Core Web Vitals, before design tokens, and before teams routinely moved between
+React, Vue and Astro.
 
 The real pain is not "I need a hero section". It is:
 

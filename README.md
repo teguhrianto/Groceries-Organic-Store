@@ -22,11 +22,13 @@
 
 ## Why another grocery template?
 
-Most grocery templates are a pile of Bootstrap pages with duplicated navbars and
-a jQuery carousel. The design, the cart and the components are trapped in one
-stack. When the team moves to Next.js, Vue or Astro, the storefront gets rebuilt.
+Most storefronts don’t get rebuilt because the brand changed. They get rebuilt
+because the design, the cart and the component logic are welded to one frontend
+stack. The nav is copied across three layouts, the cart lives inside a framework’s
+state model, and moving to Next.js, Astro or Vue turns into a migration project
+instead of a change of renderer.
 
-Freshcery UI flips that around:
+Freshcery UI separates the storefront from the runtime:
 
 - **One UI implementation, five runtimes.** The same `<fc-product-card>`,
   quantity stepper, cart badge and drawer work in vanilla HTML, React/Next.js,
