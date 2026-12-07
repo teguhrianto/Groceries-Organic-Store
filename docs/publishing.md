@@ -9,6 +9,11 @@ scheduled to lose direct publish in **January 2027**. See the
 [GitHub changelog](https://blog.github.com/changelog/2026-07-31-restricting-npm-bypass-2fa-granular-access-tokens/)
 and npm's [trusted publishing docs](https://docs.npmjs.com/trusted-publishers/).
 
+**Current status (8 December 2026):** `@freshcery/*@2.0.0` is published. The
+trusted-publisher configuration is not attached yet; run `pnpm trust:github` in
+an interactive terminal and complete the 2FA challenge. Do not tag `v2.0.0` — it
+already exists. Use a new version such as `2.0.1` for the first OIDC release.
+
 The setup has three one-time steps:
 
 1. Create the `@freshcery` npm scope.

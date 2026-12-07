@@ -99,11 +99,11 @@ different hosting models:
 | [`examples/vue`](examples/vue) | Vue 3.5, Vite 8 | `useCart`, `v-model` stepper, SPA flow |
 | [`examples/vanilla`](examples/vanilla) | HTML + TypeScript, Vite 8 | No framework at all; native `<dialog>` checkout |
 
-> **Publishing note:** the packages are configured for public npm publication
-> with **OIDC trusted publishing** (no `NPM_TOKEN` in CI) and a tag-driven release
-> workflow with provenance. The `@freshcery` npm org must be created and the first
-> version published once manually with 2FA; after that `pnpm trust:github`
-> attaches the workflow and tags publish tokenlessly. See
+> **Publishing note:** `@freshcery/*@2.0.0` is published to npm. The release
+> workflow uses **OIDC trusted publishing** (no `NPM_TOKEN`). One step remains:
+> run `pnpm trust:github` in an interactive terminal and approve the 2FA prompt
+> to attach the workflow. Then bump to `2.0.1` for the first tokenless release.
+> Do not tag `v2.0.0`; that version already exists. See
 > [docs/publishing.md](docs/publishing.md).
 
 ![Account, tracking, journal and legal pages](docs/images/complete-pages.jpg)
@@ -468,25 +468,23 @@ the January 2027 removal of their direct-publish ability. See the
 [GitHub changelog](https://blog.github.com/changelog/2026-07-31-restricting-npm-bypass-2fa-granular-access-tokens/)
 and [docs/publishing.md](docs/publishing.md).
 
-The one-time sequence is:
+`@freshcery/*@2.0.0` is now live, so the remaining sequence is:
 
-1. **Create the `@freshcery` npm org** (web-only): <https://www.npmjs.com/org/create>.
-   It does not exist yet; `npm org ls freshcery` currently returns 404.
-2. **Publish `2.0.0` once manually with an OTP** so the packages exist. Trusted
-   publishing can only be attached to existing packages.
-3. **Attach the workflow as a trusted publisher.** Steps 2 and 3 are available
-   as one interactive command:
+1. **Attach the trusted publisher** in an interactive terminal (2FA required):
    ```bash
-   pnpm publish:first
+   pnpm trust:github
    ```
-   Or run `pnpm trust:github` after a manual publish.
-4. **First OIDC release is a new version.** `2.0.0` now exists from the manual
-   publish, so bump the packages (for example `2.0.1`), then tag and push that:
+   This configures `release.yml` as the trusted publisher for all five packages.
+2. **First OIDC release is a new version.** `2.0.0` already exists from the
+   manual publish, so bump the packages (for example `2.0.1`), then tag and push:
    ```bash
    git tag v2.0.1
    git push origin v2.0.1
    ```
    Do not tag `v2.0.0`; npm will reject the existing version.
+
+For a fresh fork or a new scope, [docs/publishing.md](docs/publishing.md) covers
+creating the org and the one-time `pnpm publish:first` flow.
 
 Step 2 and step 3 are the remaining external actions. The repo is prepared;
 publishing cannot succeed until the scope exists and the first OTP publish is
@@ -510,8 +508,8 @@ mapping, removed dependencies, asset mapping, and the porting checklist.
 - **Complete Next.js surface** — account dashboard, transactions, order detail
   with live delivery tracking, settings, login/register, journal, legal, contact
   and a working checkout through the generic REST adapter.
-- **Publishing** — public `publishConfig`, tag-driven release workflow with
-  provenance and a publishing runbook.
+- **Publishing** — `@freshcery/*@2.0.0` published to npm; OIDC trusted publishing
+  workflow and runbook ready. One interactive `pnpm trust:github` step remains.
 - Next: publish the packages (needs npm scope credentials), add a Shopify
   Storefront API or Medusa adapter, a `create-freshcery` starter, and a Svelte
   adapter.
