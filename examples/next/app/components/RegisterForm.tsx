@@ -3,13 +3,14 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { icon } from "@freshcery/core";
+import { icon, showToast } from "@freshcery/core";
 import { useAccount } from "./AccountProvider";
 
 export function RegisterForm({ nextPath = "/account" }: { nextPath?: string }) {
   const { register, status, user } = useAccount();
   const router = useRouter();
   const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
 
   if (status === "authenticated" && user) {
     return (
@@ -36,25 +37,34 @@ export function RegisterForm({ nextPath = "/account" }: { nextPath?: string }) {
       className="auth-form"
       onSubmit={(event) => {
         event.preventDefault();
+        if (pending) return;
         setError(null);
         const form = new FormData(event.currentTarget);
         const password = String(form.get("password") ?? "");
         const confirm = String(form.get("confirm") ?? "");
         if (password !== confirm) {
           setError("Those passwords do not match.");
+          showToast("Those passwords do not match.", { tone: "error" });
           return;
         }
-        const result = register({
-          name: String(form.get("name") ?? ""),
-          email: String(form.get("email") ?? ""),
-          phone: String(form.get("phone") ?? ""),
-          password,
-        });
-        if (!result.ok) {
-          setError(result.error ?? "Unable to create your account.");
-          return;
-        }
-        router.push(nextPath);
+        setPending(true);
+        window.setTimeout(() => {
+          const result = register({
+            name: String(form.get("name") ?? ""),
+            email: String(form.get("email") ?? ""),
+            phone: String(form.get("phone") ?? ""),
+            password,
+          });
+          if (!result.ok) {
+            const message = result.error ?? "Unable to create your account.";
+            setError(message);
+            showToast(message, { tone: "error" });
+            setPending(false);
+            return;
+          }
+          showToast("Account created. Welcome to Freshcery.");
+          router.push(nextPath);
+        }, 380);
       }}
     >
       <div className="auth-steps">
@@ -106,8 +116,22 @@ export function RegisterForm({ nextPath = "/account" }: { nextPath?: string }) {
         </p>
       ) : null}
 
-      <button className="fc-btn fc-btn--lg fc-btn--block" type="submit">
-        Create account <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />
+      <button
+        className={`fc-btn fc-btn--lg fc-btn--block${pending ? " is-loading" : ""}`}
+        type="submit"
+        disabled={pending}
+        aria-busy={pending}
+      >
+        {pending ? (
+          <>
+            <span className="fc-spinner" aria-hidden="true" />
+            Creating account…
+          </>
+        ) : (
+          <>
+            Create account <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />
+          </>
+        )}
       </button>
 
       <p className="auth-note">

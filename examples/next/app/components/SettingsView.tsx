@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { applyTheme, icon } from "@freshcery/core";
+import { applyTheme, icon, showToast } from "@freshcery/core";
 import { useCart } from "@freshcery/react";
 import { useAccount } from "./AccountProvider";
 import type { AccountPreferences } from "../../lib/account";
@@ -28,6 +28,7 @@ export function SettingsView() {
   );
   const [theme, setTheme] = useState<ThemeChoice>("system");
   const [status, setStatus] = useState<string | null>(null);
+  const [saving, setSaving] = useState(false);
 
   useEffect(() => {
     const stored = (() => {
@@ -58,14 +59,20 @@ export function SettingsView() {
 
   function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    updateProfile({
-      name: name.trim(),
-      phone: phone.trim(),
-      address,
-      preferences,
-    });
-    setStatus("Your details have been saved.");
-    window.setTimeout(() => setStatus(null), 3000);
+    if (saving) return;
+    setSaving(true);
+    window.setTimeout(() => {
+      updateProfile({
+        name: name.trim(),
+        phone: phone.trim(),
+        address,
+        preferences,
+      });
+      setSaving(false);
+      setStatus("Your details have been saved.");
+      showToast("Settings saved.");
+      window.setTimeout(() => setStatus(null), 3000);
+    }, 360);
   }
 
   function reset() {
@@ -78,6 +85,7 @@ export function SettingsView() {
     }
     resetDemoData();
     cart.clear();
+    showToast("Demo data cleared.", { tone: "info" });
     router.push("/login");
   }
 
@@ -230,8 +238,20 @@ export function SettingsView() {
         </div>
 
         <div className="settings-card__actions">
-          <button className="fc-btn" type="submit">
-            Save changes
+          <button
+            className={`fc-btn${saving ? " is-loading" : ""}`}
+            type="submit"
+            disabled={saving}
+            aria-busy={saving}
+          >
+            {saving ? (
+              <>
+                <span className="fc-spinner" aria-hidden="true" />
+                Saving…
+              </>
+            ) : (
+              "Save changes"
+            )}
           </button>
           {status ? (
             <span className="settings-status" role="status">
@@ -262,6 +282,7 @@ export function SettingsView() {
             type="button"
             onClick={() => {
               logout();
+              showToast("Signed out.");
               router.push("/");
             }}
           >

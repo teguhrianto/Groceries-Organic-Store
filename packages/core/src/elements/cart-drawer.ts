@@ -1,4 +1,5 @@
 import { getDefaultCart } from "../cart.js";
+import { showToast } from "../toast.js";
 import { cartDrawerMarkup } from "../markup.js";
 import type { CartState } from "../types.js";
 import { HTMLElementBase } from "./base.js";
@@ -196,9 +197,12 @@ export class FcCartDrawer extends HTMLElementBase {
       case "dec":
         cart.increment(productId, -1);
         break;
-      case "remove":
+      case "remove": {
+        const line = cart.getState().lines.find((item) => item.product.id === productId);
         cart.remove(productId);
+        if (line) showToast(`${line.product.name} removed from your basket.`, { tone: "info" });
         break;
+      }
     }
   };
 

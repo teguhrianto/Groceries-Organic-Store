@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { formatMoney, icon, type Product } from "@freshcery/core";
+import { formatMoney, icon, showToast, type Product } from "@freshcery/core";
 import { QuantityStepper, useCart } from "@freshcery/react";
 
 export function ProductPurchase({ product }: { product: Product }) {
@@ -26,11 +26,12 @@ export function ProductPurchase({ product }: { product: Product }) {
           className="purchase__stepper"
         />
         <button
-          className="fc-btn fc-btn--lg purchase__add"
+          className={`fc-btn fc-btn--lg purchase__add${added ? " is-added" : ""}`}
           type="button"
           disabled={soldOut}
           onClick={() => {
             add(product, quantity);
+            showToast(`${quantity} × ${product.name} added to your basket.`);
             setAdded(true);
             clearTimeout(timer.current);
             timer.current = setTimeout(() => setAdded(false), 2200);

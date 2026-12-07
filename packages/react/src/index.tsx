@@ -11,6 +11,9 @@ import {
 } from "@freshcery/core";
 import type { CartState, CartStore, Product } from "@freshcery/core";
 
+export { showToast } from "@freshcery/core";
+export type { ToastOptions, ToastTone } from "@freshcery/core";
+
 const CartContext = React.createContext<CartStore | null>(null);
 
 export interface CartProviderProps {

@@ -1,10 +1,11 @@
 "use client";
 
 import { useState } from "react";
-import { icon } from "@freshcery/core";
+import { icon, showToast } from "@freshcery/core";
 
 export function ContactForm() {
   const [sent, setSent] = useState(false);
+  const [sending, setSending] = useState(false);
 
   if (sent) {
     return (
@@ -27,7 +28,13 @@ export function ContactForm() {
       className="contact-form"
       onSubmit={(event) => {
         event.preventDefault();
-        setSent(true);
+        if (sending) return;
+        setSending(true);
+        window.setTimeout(() => {
+          setSending(false);
+          setSent(true);
+          showToast("Message received — demo only.");
+        }, 550);
       }}
     >
       <div className="form-grid">
@@ -60,8 +67,22 @@ export function ContactForm() {
           />
         </label>
       </div>
-      <button className="fc-btn fc-btn--lg" type="submit">
-        Send message <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 16) }} />
+      <button
+        className={`fc-btn fc-btn--lg${sending ? " is-loading" : ""}`}
+        type="submit"
+        disabled={sending}
+        aria-busy={sending}
+      >
+        {sending ? (
+          <>
+            <span className="fc-spinner" aria-hidden="true" />
+            Sending…
+          </>
+        ) : (
+          <>
+            Send message <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 16) }} />
+          </>
+        )}
       </button>
       <p className="contact-form__note">We usually reply within a few hours, Tuesday to Saturday.</p>
     </form>

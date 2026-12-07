@@ -414,6 +414,7 @@ fc-cart-drawer[open] {
 
 .fc-card__badges {
   position: absolute;
+  z-index: 2;
   top: 12px;
   left: 12px;
   display: flex;
@@ -1097,5 +1098,207 @@ html.fc-scroll-lock {
 
   .fc-card:hover .fc-card__media img {
     transform: none;
+  }
+}
+
+/* --------------------------------------------------------------- feedback */
+
+.fc-card__media::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--fc-surface, #fff) 52%, transparent) 42%,
+    transparent 64%
+  );
+  background-size: 220% 100%;
+  animation: fc-shimmer 1.5s infinite linear;
+  pointer-events: none;
+}
+
+.fc-card__media img {
+  position: relative;
+  z-index: 1;
+}
+
+.fc-toasts {
+  position: fixed;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  z-index: var(--fc-z-toast, 140);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: min(380px, calc(100vw - 32px));
+  pointer-events: none;
+}
+
+.fc-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 12px 12px 13px;
+  border: 1px solid color-mix(in srgb, currentColor 16%, transparent);
+  border-radius: 14px;
+  background: var(--fc-toast-bg, var(--fc-ink, #102e21));
+  color: var(--fc-toast-fg, var(--fc-brand-contrast, #fbf8f1));
+  box-shadow: 0 18px 40px rgb(8 26 18 / 0.28);
+  font-family: var(--fc-font-sans, "Inter", sans-serif);
+  font-size: 0.8125rem;
+  line-height: 1.45;
+  opacity: 0;
+  pointer-events: auto;
+  transform: translateY(10px) scale(0.98);
+  transition:
+    opacity 220ms var(--fc-ease-out, ease),
+    transform 220ms var(--fc-ease-out, ease);
+}
+
+.fc-toast.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.fc-toast--error {
+  --fc-toast-bg: #6e241b;
+  --fc-toast-fg: #fff8f2;
+}
+
+.fc-toast--info {
+  --fc-toast-bg: var(--fc-brand, #1f5c3f);
+  --fc-toast-fg: var(--fc-brand-contrast, #fbf8f1);
+}
+
+.fc-toast__marker {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: color-mix(in srgb, currentColor 16%, transparent);
+  color: inherit;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.fc-toast__copy {
+  flex: 1;
+  padding-top: 2px;
+}
+
+.fc-toast__close {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: inherit;
+  opacity: 0.65;
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.fc-toast__close:hover,
+.fc-toast__close:focus-visible {
+  background: color-mix(in srgb, currentColor 14%, transparent);
+  opacity: 1;
+}
+
+.fc-skeleton {
+  position: relative;
+  overflow: hidden;
+  background: var(--fc-bg-subtle, #f4eddf);
+}
+
+.fc-skeleton::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    100deg,
+    transparent 20%,
+    color-mix(in srgb, var(--fc-surface, #fff) 62%, transparent) 42%,
+    transparent 64%
+  );
+  background-size: 220% 100%;
+  animation: fc-shimmer 1.5s infinite linear;
+}
+
+.fc-spinner {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  border: 2px solid color-mix(in srgb, currentColor 26%, transparent);
+  border-top-color: currentColor;
+  border-radius: 50%;
+  animation: fc-spin 680ms linear infinite;
+}
+
+.fc-btn.is-loading,
+.fc-btn[aria-busy="true"] {
+  cursor: wait;
+  pointer-events: none;
+}
+
+.fc-add.is-added {
+  animation: fc-pop 360ms var(--fc-ease-spring, cubic-bezier(0.2, 1.45, 0.45, 1));
+}
+
+.fc-cart-badge__count.is-bumped {
+  animation: fc-bump 420ms var(--fc-ease-spring, cubic-bezier(0.2, 1.45, 0.45, 1));
+}
+
+@keyframes fc-pop {
+  0% { transform: scale(1); }
+  38% { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fc-bump {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.35); }
+  70% { transform: scale(0.94); }
+  100% { transform: scale(1); }
+}
+
+@keyframes fc-shimmer {
+  from { background-position: 180% 0; }
+  to { background-position: -80% 0; }
+}
+
+@keyframes fc-spin {
+  to { transform: rotate(360deg); }
+}
+
+@media (max-width: 520px) {
+  .fc-toasts {
+    right: 12px;
+    bottom: 12px;
+    width: calc(100vw - 24px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-toast,
+  .fc-toast.is-visible,
+  .fc-add.is-added,
+  .fc-cart-badge__count.is-bumped {
+    animation: none !important;
+    transition: none !important;
+  }
+
+  .fc-card__media::before,
+  .fc-skeleton::after,
+  .fc-spinner {
+    animation: none !important;
   }
 }

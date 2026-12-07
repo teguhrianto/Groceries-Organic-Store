@@ -12,6 +12,8 @@ export class FcCartBadge extends HTMLElementBase {
   private unsubscribe?: () => void;
   private controller?: AbortController;
   private rendered = false;
+  private previousCount: number | undefined;
+  private bumpTimer?: ReturnType<typeof setTimeout>;
 
   connectedCallback(): void {
     this.controller?.abort();
@@ -28,6 +30,7 @@ export class FcCartBadge extends HTMLElementBase {
   disconnectedCallback(): void {
     this.unsubscribe?.();
     this.controller?.abort();
+    if (this.bumpTimer) clearTimeout(this.bumpTimer);
   }
 
   attributeChangedCallback(): void {
@@ -40,9 +43,18 @@ export class FcCartBadge extends HTMLElementBase {
     const button = this.querySelector<HTMLButtonElement>(".fc-cart-badge");
     if (label) label.textContent = this.getAttribute("label") ?? "Basket";
     if (count) {
+      const increased = this.previousCount !== undefined && state.count > this.previousCount;
       count.textContent = String(state.count);
       count.dataset.empty = String(state.count === 0);
+      if (increased) {
+        count.classList.remove("is-bumped");
+        void count.offsetWidth;
+        count.classList.add("is-bumped");
+        if (this.bumpTimer) clearTimeout(this.bumpTimer);
+        this.bumpTimer = setTimeout(() => count.classList.remove("is-bumped"), 420);
+      }
     }
+    this.previousCount = state.count;
     if (button) {
       button.setAttribute(
         "aria-label",

@@ -43,6 +43,8 @@ Freshcery UI separates the storefront from the runtime:
   APIs. The vanilla demo ships **~12 KB gzip of JS** and **~7 KB gzip of CSS**.
 - **A real design system.** One `tokens.json` generates CSS variables, a Tailwind
   v4 theme and TypeScript helpers. Light and dark mode included.
+- **Feedback built in.** Toast notifications, shimmer loading states and small
+  add-to-cart, badge and drawer motions — all reduced-motion aware.
 - **A headless, local-first cart.** Typed store with persistence, stock clamping,
   free-delivery progress and cross-tab sync. Swap in Shopify, Medusa or your own
   API when you are ready.

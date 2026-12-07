@@ -2,6 +2,17 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Added
+
+- Framework-agnostic toast notifications with success/error/info tones,
+  auto-dismiss and accessible live regions.
+- Loading states and shimmer skeletons for route changes, account, checkout,
+  forms and image surfaces.
+- Reduced-motion-aware micro-interactions for add-to-cart, cart badge updates
+  and drawer actions.
+
 ## [2.0.1] — 2026-12-08
 
 ### Changed

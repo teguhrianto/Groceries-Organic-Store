@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import { icon } from "@freshcery/core";
+import { icon, showToast } from "@freshcery/core";
 import { useAccount } from "./AccountProvider";
 import { DEMO_EMAIL, DEMO_PASSWORD } from "../../lib/account";
 
@@ -13,6 +13,7 @@ export function LoginForm({ nextPath = "/account" }: { nextPath?: string }) {
   const [email, setEmail] = useState(DEMO_EMAIL);
   const [password, setPassword] = useState(DEMO_PASSWORD);
   const [error, setError] = useState<string | null>(null);
+  const [pending, setPending] = useState(false);
 
   if (status === "authenticated" && user) {
     return (
@@ -39,13 +40,21 @@ export function LoginForm({ nextPath = "/account" }: { nextPath?: string }) {
       className="auth-form"
       onSubmit={(event) => {
         event.preventDefault();
+        if (pending) return;
         setError(null);
-        const result = login(email, password);
-        if (!result.ok) {
-          setError(result.error ?? "Unable to sign in.");
-          return;
-        }
-        router.push(nextPath);
+        setPending(true);
+        window.setTimeout(() => {
+          const result = login(email, password);
+          if (!result.ok) {
+            const message = result.error ?? "Unable to sign in.";
+            setError(message);
+            showToast(message, { tone: "error" });
+            setPending(false);
+            return;
+          }
+          showToast("Signed in. Welcome back.");
+          router.push(nextPath);
+        }, 320);
       }}
     >
       <div className="auth-demo">
@@ -111,8 +120,22 @@ export function LoginForm({ nextPath = "/account" }: { nextPath?: string }) {
         </p>
       ) : null}
 
-      <button className="fc-btn fc-btn--lg fc-btn--block" type="submit">
-        Sign in <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />
+      <button
+        className={`fc-btn fc-btn--lg fc-btn--block${pending ? " is-loading" : ""}`}
+        type="submit"
+        disabled={pending}
+        aria-busy={pending}
+      >
+        {pending ? (
+          <>
+            <span className="fc-spinner" aria-hidden="true" />
+            Signing in…
+          </>
+        ) : (
+          <>
+            Sign in <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />
+          </>
+        )}
       </button>
 
       <p className="auth-note">

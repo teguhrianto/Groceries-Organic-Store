@@ -1,4 +1,5 @@
 import { getDefaultCart } from "../cart.js";
+import { showToast } from "../toast.js";
 import { icon } from "../icons.js";
 import { productCardMarkup } from "../markup.js";
 import type { Product } from "../types.js";
@@ -82,6 +83,7 @@ export class FcProductCard extends HTMLElementBase {
 
     const product = this.productValue;
     getDefaultCart().add(product, 1);
+    showToast(`Added ${product.name} to your basket.`);
 
     const label = button.querySelector<HTMLElement>(".fc-add__text");
     const iconSlot = button.querySelector<HTMLElement>(".fc-add__icon");

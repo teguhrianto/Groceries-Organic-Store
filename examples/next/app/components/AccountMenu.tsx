@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { icon } from "@freshcery/core";
+import { icon, showToast } from "@freshcery/core";
 import { useAccount } from "./AccountProvider";
 
 export function AccountMenu() {
@@ -63,6 +63,7 @@ export function AccountMenu() {
           type="button"
           onClick={() => {
             logout();
+            showToast("Signed out.");
             router.push("/");
           }}
         >

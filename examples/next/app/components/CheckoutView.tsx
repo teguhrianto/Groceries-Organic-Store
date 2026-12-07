@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { formatMoney, icon, type Order } from "@freshcery/core";
+import { formatMoney, icon, showToast, type Order } from "@freshcery/core";
 import { useCart } from "@freshcery/react";
 import { useAccount } from "./AccountProvider";
 import { commerce } from "../../lib/commerce";
@@ -143,13 +143,15 @@ export function CheckoutView() {
           if (user) recordOrder(order);
           setConfirmation({ order, name });
           cart.clear();
+          showToast(`Order ${order.number} is confirmed.`);
           window.scrollTo({ top: 0, behavior: "smooth" });
         } catch (caught) {
-          setError(
+          const message =
             caught instanceof Error
               ? caught.message
-              : "We could not place the order. Please try again.",
-          );
+              : "We could not place the order. Please try again.";
+          setError(message);
+          showToast(message, { tone: "error" });
         } finally {
           setSubmitting(false);
         }
@@ -319,9 +321,17 @@ export function CheckoutView() {
             </p>
           ) : null}
 
-          <button className="fc-btn fc-btn--lg fc-btn--block" type="submit" disabled={submitting}>
+          <button
+            className={`fc-btn fc-btn--lg fc-btn--block${submitting ? " is-loading" : ""}`}
+            type="submit"
+            disabled={submitting}
+            aria-busy={submitting}
+          >
             {submitting ? (
-              "Placing order…"
+              <>
+                <span className="fc-spinner" aria-hidden="true" />
+                Placing order…
+              </>
             ) : (
               <>
                 Place order <span dangerouslySetInnerHTML={{ __html: icon("arrow-right", 17) }} />

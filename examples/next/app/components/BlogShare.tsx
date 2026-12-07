@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { icon } from "@freshcery/core";
+import { icon, showToast } from "@freshcery/core";
 
 export function BlogShare({ title }: { title: string }) {
   const [copied, setCopied] = useState(false);
@@ -10,9 +10,11 @@ export function BlogShare({ title }: { title: string }) {
     try {
       await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
+      showToast("Article link copied.");
       window.setTimeout(() => setCopied(false), 2200);
     } catch {
       setCopied(false);
+      showToast("Could not copy the link. You can copy it from the address bar.", { tone: "error" });
     }
   }
 
@@ -20,6 +22,7 @@ export function BlogShare({ title }: { title: string }) {
     if (navigator.share) {
       try {
         await navigator.share({ title, url: window.location.href });
+        showToast("Article shared.");
       } catch {
         // dismissed
       }
