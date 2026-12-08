@@ -38,7 +38,7 @@ export function DashboardView() {
           <span className="dash-stat__icon" dangerouslySetInnerHTML={{ __html: icon("leaf", 19) }} />
           <div>
             <span>Lifetime spend</span>
-            <strong>{formatMoney(spent, "USD")}</strong>
+            <strong>{formatMoney(spent, "GBP")}</strong>
           </div>
         </article>
         <article className="dash-stat">

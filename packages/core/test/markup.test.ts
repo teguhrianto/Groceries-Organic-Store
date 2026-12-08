@@ -15,7 +15,7 @@ describe("product card markup", () => {
     const html = productCardMarkup(tomato);
     expect(html).toContain("Heirloom Tomatoes");
     expect(html).toContain("Cedar Grove Farm");
-    expect(html).toContain("$6.50");
+    expect(html).toContain("£6.50");
     expect(html).toContain("data-fc-add");
     expect(html).toContain("/products/heirloom-tomatoes");
   });
@@ -52,9 +52,9 @@ describe("cart drawer markup", () => {
     cart.add(tomato, 2);
     const html = cartDrawerMarkup(cart.getState());
     expect(html).toContain("Heirloom Tomatoes");
-    expect(html).toContain("$13.00");
+    expect(html).toContain("£13.00");
     expect(html).toContain('data-fc-action="inc"');
-    expect(html).toContain("$47.00");
+    expect(html).toContain("£47.00");
     expect(html).toContain("Add");
   });
 });

@@ -231,9 +231,9 @@ export function cartDrawerMarkup(state: CartState, options: CartDrawerOptions = 
 
 export function quantityStepperFallback(value = 1, label = "Quantity"): string {
   return `<div class="fc-stepper" role="group" aria-label="${escapeHtml(label)}">
-    <button type="button" aria-label="Decrease quantity" disabled>${icon("minus", 16)}</button>
-    <input type="number" value="${value}" min="1" readonly aria-label="${escapeHtml(label)}">
-    <button type="button" aria-label="Increase quantity">${icon("plus", 16)}</button>
+    <button type="button" data-fc-step="-1" aria-label="Decrease quantity" disabled>${icon("minus", 16)}</button>
+    <input type="number" value="${value}" min="1" max="99" readonly aria-label="${escapeHtml(label)}">
+    <button type="button" data-fc-step="1" aria-label="Increase quantity">${icon("plus", 16)}</button>
   </div>`;
 }
 

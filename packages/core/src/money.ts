@@ -2,7 +2,7 @@
  * Format a price expressed in minor units (cents) using the platform's
  * Intl.NumberFormat. Works on the server and in the browser.
  */
-export function formatMoney(cents: number, currency = "USD", locale = "en-US"): string {
+export function formatMoney(cents: number, currency = "GBP", locale = "en-GB"): string {
   if (!Number.isFinite(cents)) return "";
   try {
     const formatter = new Intl.NumberFormat(locale, {

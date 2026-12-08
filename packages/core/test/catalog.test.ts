@@ -19,7 +19,7 @@ describe("catalog", () => {
     const categoryIds = new Set(categories.map((category) => category.id));
     for (const product of products) {
       expect(product.priceCents).toBeGreaterThan(0);
-      expect(product.currency).toBe("USD");
+      expect(product.currency).toBe("GBP");
       expect(product.stock).toBeGreaterThanOrEqual(0);
       expect(categoryIds.has(product.category)).toBe(true);
       expect(product.image.startsWith("/")).toBe(true);

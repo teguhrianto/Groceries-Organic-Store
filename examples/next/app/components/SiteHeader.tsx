@@ -18,7 +18,7 @@ export function SiteHeader() {
         <div className="fc-container announce__inner">
           <p>
             <span className="announce__pulse" aria-hidden="true" />
-            Harvested this morning · free delivery over $60
+            Harvested this morning · free delivery over £60
           </p>
           <p className="announce__aside">38 local growers. Zero middlemen.</p>
         </div>

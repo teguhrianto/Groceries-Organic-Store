@@ -2,6 +2,32 @@
 
 All notable changes to this project are documented here.
 
+## Unreleased
+
+### Changed
+
+- Replaced the editorial landing with the Workbench direction: the product card
+  and runtime switch lead, the page closes on the live demo and install, and the
+  page uses the shared token system without eyebrow labels or italic display
+  accents.
+- Added a static documentation page at `/docs/`: quick start, packages,
+  components, cart, commerce adapter, tokens and deployment.
+- Reference storefront now uses GBP/UK pricing consistently, shows the
+  free-delivery threshold and delivery memory in checkout, and presents a full
+  confirmation receipt with items, address, window, payment, total due and
+  tracking.
+- Checkout and product fields now show required labels; the product stepper has
+  a visible focus ring; add-to-basket and cart removal expose `View basket` and
+  `Undo` toast actions.
+- Added a branded route error boundary.
+- Product-card and quantity-stepper SSR fallbacks now hydrate in place, removing
+  the product-route hydration warning.
+
+### Note
+
+- These package changes are after the staged `2.0.3` tarballs and need a
+  subsequent package release before they are installable from npm.
+
 ## [2.0.3] — 2026-12-08
 
 ### Fixed

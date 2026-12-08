@@ -6,6 +6,7 @@ build step and no runtime dependencies, so it deploys cleanly from Vercel.
 **Live:**
 
 - Landing: <https://freshcery.teguhrianto.com/>
+- Docs: <https://freshcery.teguhrianto.com/docs/>
 - Demo (separate Vercel project): <https://freshcery-demo.teguhrianto.com/>
 
 ## Local preview
@@ -45,7 +46,8 @@ curl -I https://freshcery-demo.teguhrianto.com/
 ```
 
 Both should return `200`; the landing title is
-`Freshcery UI — One storefront. Every framework.`.
+`Freshcery UI — Change the framework. Keep the storefront.`. The docs page lives at
+`/docs/` inside the same static Vercel project.
 
 ## Notes
 

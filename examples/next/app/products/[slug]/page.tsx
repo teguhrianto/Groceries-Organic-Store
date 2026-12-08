@@ -188,7 +188,7 @@ export default async function ProductPage({ params }: { params: Params }) {
                 <details>
                   <summary>Delivery & returns</summary>
                   <p>
-                    Free delivery over $60, otherwise $5.90. If anything arrives less than perfect,
+                    Free delivery over £60, otherwise £5.90. If anything arrives less than perfect,
                     tell us within 24 hours and we will refund or replace it — no photos required.
                   </p>
                 </details>

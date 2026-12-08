@@ -200,7 +200,15 @@ export class FcCartDrawer extends HTMLElementBase {
       case "remove": {
         const line = cart.getState().lines.find((item) => item.product.id === productId);
         cart.remove(productId);
-        if (line) showToast(`${line.product.name} removed from your basket.`, { tone: "info" });
+        if (line) {
+          showToast(`${line.product.name} removed from your basket.`, {
+            tone: "info",
+            action: {
+              label: "Undo",
+              onClick: () => cart.add(line.product, line.quantity),
+            },
+          });
+        }
         break;
       }
     }

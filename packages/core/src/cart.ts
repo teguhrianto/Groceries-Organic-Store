@@ -72,8 +72,8 @@ function buildState(
  * storage implementation is available and synchronised across tabs.
  */
 export function createCart(options: CartOptions = {}): CartStore {
-  const currency = options.currency ?? "USD";
-  const locale = options.locale ?? "en-US";
+  const currency = options.currency ?? "GBP";
+  const locale = options.locale ?? "en-GB";
   const storageKey = options.storageKey ?? DEFAULT_STORAGE_KEY;
   const maxQuantity = options.maxQuantity ?? DEFAULT_MAX_QUANTITY;
   const freeShippingThresholdCents =

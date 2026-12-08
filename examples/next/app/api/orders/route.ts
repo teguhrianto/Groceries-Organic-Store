@@ -125,7 +125,7 @@ export async function POST(request: Request) {
     id,
     number,
     status,
-    currency: "USD",
+    currency: input.currency ?? "GBP",
     items,
     subtotalCents,
     deliveryCents,

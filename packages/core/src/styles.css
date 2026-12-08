@@ -610,6 +610,12 @@ fc-cart-drawer[open] {
   outline: none;
 }
 
+.fc-stepper input:focus-visible {
+  outline: 2px solid var(--fc-brand, #1f5c3f);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 .fc-stepper:focus-within {
   border-color: var(--fc-brand, #1f5c3f);
   box-shadow: 0 0 0 3px color-mix(in srgb, var(--fc-brand, #1f5c3f) 15%, transparent);
@@ -1189,6 +1195,26 @@ html.fc-scroll-lock {
 .fc-toast__copy {
   flex: 1;
   padding-top: 2px;
+}
+
+.fc-toast__action {
+  flex: none;
+  align-self: center;
+  padding: 3px 8px;
+  border: 1px solid color-mix(in srgb, currentColor 24%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 0.7rem;
+  font-weight: 600;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+.fc-toast__action:hover,
+.fc-toast__action:focus-visible {
+  background: color-mix(in srgb, currentColor 14%, transparent);
 }
 
 .fc-toast__close {

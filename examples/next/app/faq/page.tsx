@@ -22,7 +22,7 @@ const sections = [
       },
       {
         q: "How much is delivery?",
-        a: "Free over $60. Below that it is a flat $5.90 — which is roughly what it costs us, not a hidden margin.",
+        a: "Free over £60. Below that it is a flat £5.90 — which is roughly what it costs us, not a hidden margin.",
       },
       {
         q: "Can I leave instructions?",

@@ -48,7 +48,7 @@ export const products: Product[] = [
       "Deep-red, thin-skinned and almost absurdly juicy. Grown in unheated glasshouses where the vines are allowed to ripen slowly, then picked by hand the morning they reach you.",
     priceCents: 650,
     compareAtCents: 780,
-    currency: "USD",
+    currency: "GBP",
     unit: "per lb",
     category: "vegetables",
     farmer: "Cedar Grove Farm",
@@ -68,7 +68,7 @@ export const products: Product[] = [
     description:
       "A mixed bunch of purple, gold and classic orange carrots with their tops still on. Earthy, snappy and just sweet enough to roast whole.",
     priceCents: 380,
-    currency: "USD",
+    currency: "GBP",
     unit: "per bunch",
     category: "vegetables",
     farmer: "Sunfield Collective",
@@ -87,7 +87,7 @@ export const products: Product[] = [
     description:
       "Buttery Hass avocados from a family grove on the coast. Delivered firm so they ripen on your counter over two or three days.",
     priceCents: 420,
-    currency: "USD",
+    currency: "GBP",
     unit: "each",
     category: "fruits",
     farmer: "Solana Grove",
@@ -107,7 +107,7 @@ export const products: Product[] = [
     description:
       "Young, tender leaves washed in spring water and spun dry. Sweet enough to eat raw, sturdy enough to wilt into pasta at the last minute.",
     priceCents: 400,
-    currency: "USD",
+    currency: "GBP",
     unit: "5 oz bag",
     category: "greens",
     farmer: "Moss & Meadow",
@@ -127,7 +127,7 @@ export const products: Product[] = [
       "Small, scarlet and intensely fragrant. Picked when fully ripe, which is why they only last a few days — and why they taste like June.",
     priceCents: 680,
     compareAtCents: 820,
-    currency: "USD",
+    currency: "GBP",
     unit: "per pint",
     category: "fruits",
     farmer: "Hollow Creek",
@@ -147,7 +147,7 @@ export const products: Product[] = [
     description:
       "The one with the impossibly loud crunch. Cold-stored from the autumn harvest by a grower who refuses to wax a single apple.",
     priceCents: 720,
-    currency: "USD",
+    currency: "GBP",
     unit: "4 pack",
     category: "fruits",
     farmer: "Cedar Grove Farm",
@@ -166,7 +166,7 @@ export const products: Product[] = [
     description:
       "A 24-hour ferment with stone-ground flour, a crackly mahogany crust and an open, custardy crumb. Baked in a wood-fired oven each morning.",
     priceCents: 800,
-    currency: "USD",
+    currency: "GBP",
     unit: "per loaf",
     category: "bakery",
     farmer: "Ember & Grain",
@@ -186,7 +186,7 @@ export const products: Product[] = [
     description:
       "From hens that spend their days on rotating pasture. Deep golden yolks, thick whites and a flavour that makes supermarket eggs taste like nothing.",
     priceCents: 750,
-    currency: "USD",
+    currency: "GBP",
     unit: "per dozen",
     category: "dairy-eggs",
     farmer: "Moss & Meadow",
@@ -205,7 +205,7 @@ export const products: Product[] = [
     description:
       "Firm, tart-sweet berries with a dusty bloom still on the skin. Perfect for breakfast bowls, galettes and eating by the handful.",
     priceCents: 590,
-    currency: "USD",
+    currency: "GBP",
     unit: "per pint",
     category: "fruits",
     farmer: "Hollow Creek",
@@ -224,7 +224,7 @@ export const products: Product[] = [
     description:
       "A mixed selection of shiitake, oyster and chestnut mushrooms grown on hardwood logs. Meaty, savoury and wonderful with butter and thyme.",
     priceCents: 620,
-    currency: "USD",
+    currency: "GBP",
     unit: "8 oz",
     category: "vegetables",
     farmer: "Moss & Meadow",
@@ -243,7 +243,7 @@ export const products: Product[] = [
     description:
       "Tiny orange cherry tomatoes with a tropical, almost mango-like sweetness. The snack we keep by the till and accidentally eat all of.",
     priceCents: 550,
-    currency: "USD",
+    currency: "GBP",
     unit: "per pint",
     category: "vegetables",
     farmer: "Cedar Grove Farm",
@@ -263,7 +263,7 @@ export const products: Product[] = [
     description:
       "Thin-skinned, floral and less acidic than a classic lemon. Their zest is the secret to a very good roast chicken.",
     priceCents: 460,
-    currency: "USD",
+    currency: "GBP",
     unit: "3 pack",
     category: "fruits",
     farmer: "Solana Grove",
@@ -282,7 +282,7 @@ export const products: Product[] = [
     description:
       "A generous bunch of Genovese basil grown in living soil. Keep it in a glass of water on the counter and pinch the leaves as you need them.",
     priceCents: 280,
-    currency: "USD",
+    currency: "GBP",
     unit: "per bunch",
     category: "greens",
     farmer: "Moss & Meadow",
@@ -301,7 +301,7 @@ export const products: Product[] = [
     description:
       "A cloth-bound cheddar aged twelve months in a cool stone cellar. Crumbly, sharp and full of caramel notes. Cut to order.",
     priceCents: 950,
-    currency: "USD",
+    currency: "GBP",
     unit: "8 oz wedge",
     category: "dairy-eggs",
     farmer: "Hollow Creek",
@@ -320,7 +320,7 @@ export const products: Product[] = [
     description:
       "Non-homogenised milk from a single herd, bottled in returnable glass. Shake the cream back in and taste what milk used to be.",
     priceCents: 420,
-    currency: "USD",
+    currency: "GBP",
     unit: "per quart",
     category: "dairy-eggs",
     farmer: "Moss & Meadow",
@@ -339,7 +339,7 @@ export const products: Product[] = [
     description:
       "Whole-grain wheat flour milled slowly on a granite stone, keeping the germ and bran in the bag. Nutty, warm and made for sourdough.",
     priceCents: 640,
-    currency: "USD",
+    currency: "GBP",
     unit: "2 lb bag",
     category: "pantry",
     farmer: "Ember & Grain",
@@ -358,7 +358,7 @@ export const products: Product[] = [
     description:
       "A small, deep-green watermelon with a thin rind and crisp, honey-sweet flesh. Seedless enough for a picnic, sweet enough for dessert.",
     priceCents: 580,
-    currency: "USD",
+    currency: "GBP",
     unit: "each",
     category: "fruits",
     farmer: "Sunfield Collective",
@@ -377,7 +377,7 @@ export const products: Product[] = [
     description:
       "A long, narrow loaf with a blistered crust and a light, airy crumb. Baked twice a day and best eaten within hours.",
     priceCents: 480,
-    currency: "USD",
+    currency: "GBP",
     unit: "each",
     category: "bakery",
     farmer: "Ember & Grain",

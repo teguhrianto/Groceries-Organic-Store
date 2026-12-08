@@ -27,7 +27,7 @@ export interface Product {
   slug: string;
   name: string;
   description: string;
-  /** Price in minor units (cents). 650 = $6.50. */
+  /** Price in minor units (cents). 650 = £6.50. */
   priceCents: number;
   /** Original price in minor units, when on sale. */
   compareAtCents?: number;

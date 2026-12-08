@@ -6,6 +6,7 @@ import {
   defineFreshcery,
   getDefaultCart,
   productCardFallback,
+  quantityStepperFallback,
   setDefaultCart,
   themeToggleFallback,
 } from "@freshcery/core";
@@ -131,6 +132,7 @@ export const ProductCard = React.forwardRef<HTMLElement, ProductCardProps>(funct
 
   return React.createElement("fc-product-card", {
     ref: setRef,
+    suppressHydrationWarning: true,
     "product-data": JSON.stringify(product),
     "base-url": baseUrl,
     className,
@@ -223,12 +225,18 @@ export function QuantityStepper({
 
   return React.createElement("fc-quantity-stepper", {
     ref: elementRef,
+    suppressHydrationWarning: true,
     value: String(value),
     min: String(min),
     max: String(max),
     label,
     size,
     className,
+    // Keep the server mark-up identical to the custom element's initial
+    // fallback; the element hydrates it in place instead of replacing it.
+    dangerouslySetInnerHTML: {
+      __html: quantityStepperFallback(1, label),
+    },
   });
 }
 

@@ -17,8 +17,10 @@
     <a href="https://freshcery.teguhrianto.com/"><strong>Live landing</strong></a>
     &nbsp;·&nbsp;
     <a href="https://freshcery-demo.teguhrianto.com/"><strong>Live demo</strong></a>
+    &nbsp;·&nbsp;
+    <a href="https://freshcery.teguhrianto.com/docs/"><strong>Docs</strong></a>
     <br />
-    <sub>Landing source in <code>landing/</code> · demo is the complete Next.js storefront</sub>
+    <sub>Landing source in <code>landing/</code> · docs at <code>landing/docs/</code> · demo is the complete Next.js storefront</sub>
   </p>
 </div>
 

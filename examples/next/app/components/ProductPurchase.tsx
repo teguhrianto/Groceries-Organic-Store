@@ -31,7 +31,7 @@ export function ProductPurchase({ product }: { product: Product }) {
           disabled={soldOut}
           onClick={() => {
             add(product, quantity);
-            showToast(`${quantity} × ${product.name} added to your basket.`);
+            showToast(`${quantity} × ${product.name} added to your basket.`, { action: { label: "View basket", onClick: () => document.dispatchEvent(new CustomEvent("fc:cart-open")) } });
             setAdded(true);
             clearTimeout(timer.current);
             timer.current = setTimeout(() => setAdded(false), 2200);

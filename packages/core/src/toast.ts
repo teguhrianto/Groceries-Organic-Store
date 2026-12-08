@@ -1,9 +1,15 @@
 export type ToastTone = "success" | "error" | "info";
 
+export interface ToastAction {
+  label: string;
+  onClick: () => void;
+}
+
 export interface ToastOptions {
   tone?: ToastTone;
   /** Time before auto-dismiss, in ms. Defaults to 3200. */
   duration?: number;
+  action?: ToastAction;
 }
 
 let host: HTMLElement | null = null;
@@ -47,13 +53,24 @@ export function showToast(message: string, options: ToastOptions = {}): void {
   copy.className = "fc-toast__copy";
   copy.textContent = message;
 
+  const action = options.action
+    ? document.createElement("button")
+    : null;
+  if (action && options.action) {
+    action.className = "fc-toast__action";
+    action.type = "button";
+    action.textContent = options.action.label;
+  }
+
   const close = document.createElement("button");
   close.className = "fc-toast__close";
   close.type = "button";
   close.setAttribute("aria-label", "Dismiss notification");
   close.textContent = "×";
 
-  toast.append(marker, copy, close);
+  toast.append(marker, copy);
+  if (action) toast.append(action);
+  toast.append(close);
   region.append(toast);
   const reveal = () => toast.classList.add("is-visible");
   if (typeof requestAnimationFrame === "function") requestAnimationFrame(reveal);
@@ -76,6 +93,10 @@ export function showToast(message: string, options: ToastOptions = {}): void {
   };
 
   close.addEventListener("click", dismiss);
+  action?.addEventListener("click", () => {
+    options.action?.onClick();
+    dismiss();
+  });
   toast.addEventListener("mouseenter", () => {
     if (timer) clearTimeout(timer);
   });

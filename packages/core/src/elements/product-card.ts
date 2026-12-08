@@ -47,7 +47,16 @@ export class FcProductCard extends HTMLElementBase {
     this.controller?.abort();
     this.controller = new AbortController();
     this.addEventListener("click", this.handleClick, { signal: this.controller.signal });
-    this.render();
+    // React SSR ships a non-interactive fallback card. Do not replace it
+    // synchronously: the custom element may upgrade before React hydrates.
+    // Hydrate in place, then swap to the interactive card on the next frame.
+    if (this.querySelector("[data-fc-product-card]")) {
+      requestAnimationFrame(() => {
+        if (this.isConnected) this.render();
+      });
+    } else {
+      this.render();
+    }
   }
 
   disconnectedCallback(): void {
@@ -83,7 +92,12 @@ export class FcProductCard extends HTMLElementBase {
 
     const product = this.productValue;
     getDefaultCart().add(product, 1);
-    showToast(`Added ${product.name} to your basket.`);
+    showToast(`Added ${product.name} to your basket.`, {
+      action: {
+        label: "View basket",
+        onClick: () => document.dispatchEvent(new CustomEvent("fc:cart-open")),
+      },
+    });
 
     const label = button.querySelector<HTMLElement>(".fc-add__text");
     const iconSlot = button.querySelector<HTMLElement>(".fc-add__icon");

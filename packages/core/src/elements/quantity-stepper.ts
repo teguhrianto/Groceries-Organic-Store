@@ -62,7 +62,14 @@ export class FcQuantityStepper extends HTMLElementBase {
     }
     this.controller?.abort();
     this.controller = new AbortController();
-    this.render();
+    const serverMarkup = this.querySelector(".fc-stepper");
+    if (serverMarkup) {
+      // The React adapter ships this fallback in SSR. Hydrate it in place so
+      // custom-element upgrade does not replace DOM before React hydration.
+      this.rendered = true;
+    } else {
+      this.render();
+    }
     this.addEventListener("click", this.handleClick, { signal: this.controller.signal });
     this.addEventListener("change", this.handleInput, { signal: this.controller.signal });
   }

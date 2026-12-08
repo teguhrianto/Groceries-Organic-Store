@@ -1,0 +1,259 @@
+/* Docs layout layered on the landing token system. */
+
+.docs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 76px;
+  border-bottom: 1px solid var(--line);
+}
+
+.docs-header nav {
+  display: flex;
+  gap: 20px;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.docs-header nav a {
+  color: var(--muted);
+  text-decoration: none;
+}
+
+.docs-header nav a:hover {
+  color: var(--forest);
+}
+
+.docs-layout {
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 88px);
+  padding-block: clamp(48px, 7vw, 88px);
+}
+
+.docs-sidebar {
+  align-self: start;
+  position: sticky;
+  top: 32px;
+}
+
+.docs-sidebar > p {
+  margin-bottom: 14px;
+  color: var(--ink);
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.docs-sidebar nav {
+  display: grid;
+  gap: 2px;
+}
+
+.docs-sidebar nav a {
+  padding: 7px 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  text-decoration: none;
+}
+
+.docs-sidebar nav a[aria-current="page"],
+.docs-sidebar nav a:hover {
+  color: var(--forest);
+}
+
+.docs-main {
+  min-width: 0;
+}
+
+.docs-intro {
+  padding-bottom: 44px;
+  border-bottom: 1px solid var(--line);
+}
+
+.docs-intro h1 {
+  max-width: 760px;
+  margin: 0;
+  font-size: clamp(2.8rem, 5.4vw, 4.8rem);
+}
+
+.docs-intro p {
+  max-width: 62ch;
+  margin-top: 20px;
+  font-size: 1.04rem;
+}
+
+.docs-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  margin-top: 28px;
+}
+
+.docs-main section {
+  padding-block: 48px;
+  border-bottom: 1px solid var(--line);
+  scroll-margin-top: 24px;
+}
+
+.docs-main h2 {
+  margin-bottom: 16px;
+  font-size: clamp(1.9rem, 3vw, 2.7rem);
+}
+
+.docs-main p,
+.docs-main li {
+  max-width: 68ch;
+  color: var(--muted);
+  font-size: 0.95rem;
+  line-height: 1.7;
+}
+
+.docs-main p + p {
+  margin-top: 14px;
+}
+
+.docs-main a {
+  color: var(--forest);
+}
+
+.docs-main .button {
+  color: var(--surface);
+}
+
+.docs-main pre {
+  margin: 20px 0;
+  padding: 20px;
+  overflow-x: auto;
+  border-radius: 12px;
+  background: var(--forest-deep);
+  color: var(--surface);
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  line-height: 1.7;
+}
+
+.docs-main code {
+  font-family: var(--mono);
+  font-size: 0.88em;
+}
+
+.docs-main p code,
+.docs-main li code {
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.docs-main ul {
+  display: grid;
+  gap: 8px;
+  margin: 18px 0 0;
+  padding-left: 20px;
+}
+
+.docs-table {
+  margin-top: 20px;
+  border-top: 1px solid var(--line);
+}
+
+.docs-table > div,
+.docs-endpoints > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: 20px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.docs-table code,
+.docs-endpoints code {
+  color: var(--ink);
+  font-size: 0.78rem;
+}
+
+.docs-table span,
+.docs-endpoints span {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.docs-endpoints {
+  margin: 20px 0;
+  border-top: 1px solid var(--line);
+}
+
+.docs-next {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-top: 32px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.docs-next a {
+  color: var(--forest);
+}
+
+.docs-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  padding-block: 28px;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.docs-footer a {
+  color: var(--muted);
+}
+
+@media (max-width: 900px) {
+  .docs-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .docs-sidebar {
+    position: static;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .docs-sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 18px;
+  }
+}
+
+@media (max-width: 640px) {
+  .docs-header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 12px;
+    padding-block: 20px;
+  }
+
+  .docs-header nav {
+    flex-wrap: wrap;
+  }
+
+  .docs-layout {
+    padding-top: 32px;
+  }
+
+  .docs-table > div,
+  .docs-endpoints > div {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .docs-next,
+  .docs-footer {
+    flex-direction: column;
+  }
+}
