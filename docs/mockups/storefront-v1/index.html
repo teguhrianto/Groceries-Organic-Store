@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Freshcery storefront — P2 direction comp</title>
+    <meta name="description" content="Proposed fixes for the Freshcery storefront high-trust flow." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="masthead">
+      <div class="wrap masthead__inner">
+        <img src="../../../landing/assets/logo.svg" alt="Freshcery" width="180" height="36" />
+        <p>Storefront P2 direction · not production</p>
+      </div>
+    </header>
+
+    <main>
+      <section class="intro wrap">
+        <h1>Fix the high-trust moments.</h1>
+        <p>The storefront does not need a new visual world. It needs the basket, checkout and confirmation to keep the promises the rest of the site makes.</p>
+        <div class="intro__facts">
+          <span>No P0 found</span>
+          <span>P1s were landing-specific</span>
+          <span>Four P2 flows fixed here</span>
+        </div>
+      </section>
+
+      <section class="flow wrap" aria-labelledby="product-title">
+        <div class="flow__head">
+          <span>01</span>
+          <div>
+            <h2 id="product-title">Make the added state useful.</h2>
+            <p>Confirm what happened, then give the next action. The toast is a bridge to the basket, not a dead end.</p>
+          </div>
+        </div>
+        <div class="flow__body flow__body--product">
+          <article class="product">
+            <img src="../../../assets/products/heirloom-tomatoes.jpg" alt="Heirloom tomatoes on the vine" width="900" height="900" />
+            <div class="product__copy">
+              <p class="farm">Cedar Grove Farm</p>
+              <h3>Heirloom Tomatoes</h3>
+              <p class="price">£6.50 <span>per lb</span></p>
+              <div class="product__row">
+                <span class="qty">−&nbsp;&nbsp;2&nbsp;&nbsp;+</span>
+                <button class="button" type="button">Add to basket</button>
+              </div>
+            </div>
+          </article>
+          <aside class="toast" aria-label="Added notification">
+            <div>
+              <strong>Heirloom Tomatoes added</strong>
+              <p>2 × £6.50 · £13.00</p>
+            </div>
+            <a href="#checkout">View basket</a>
+            <button type="button" aria-label="Dismiss">×</button>
+          </aside>
+        </div>
+        <ul class="notes">
+          <li>Quantity gets a visible focus ring on the input, not only the group border.</li>
+          <li>Toast offers “View basket”; the basket badge is not the only next step.</li>
+          <li>Use the same “Added” state for core cards and the product page.</li>
+        </ul>
+      </section>
+
+      <section class="flow wrap" id="checkout" aria-labelledby="checkout-title">
+        <div class="flow__head">
+          <span>02</span>
+          <div>
+            <h2 id="checkout-title">Keep the decision in view.</h2>
+            <p>The checkout should not ask people to remember the delivery address, payment method or free-delivery threshold from an earlier screen.</p>
+          </div>
+        </div>
+        <div class="flow__body flow__body--checkout">
+          <div class="checkout">
+            <div class="checkout__section">
+              <p class="step"><span>01</span> Contact</p>
+              <div class="fields">
+                <label>Full name <span>Required</span><input value="Maya Chen" /></label>
+                <label>Email <span>Required</span><input value="maya@example.com" /></label>
+                <label class="wide">Phone <span>Optional</span><input placeholder="For the driver" /></label>
+              </div>
+            </div>
+            <div class="checkout__section">
+              <p class="step"><span>02</span> Delivery address</p>
+              <div class="fields">
+                <label class="wide">Street address <span>Required</span><input value="14 Orchard Lane" /></label>
+                <label>City <span>Required</span><input value="Bristol" /></label>
+                <label>Postcode <span>Required</span><input value="BS1 4QA" /></label>
+              </div>
+            </div>
+            <div class="checkout__section">
+              <p class="step"><span>03</span> Delivery window</p>
+              <div class="radio-row">
+                <span class="radio radio--active">Tomorrow, 8am – 12pm</span>
+                <span class="radio">Tomorrow, 12pm – 4pm</span>
+              </div>
+            </div>
+          </div>
+
+          <aside class="summary">
+            <h3>Your order</h3>
+            <div class="summary__line"><span>2 × Heirloom Tomatoes</span><strong>£13.00</strong></div>
+            <div class="summary__line"><span>Subtotal</span><strong>£13.00</strong></div>
+            <div class="summary__line"><span>Delivery</span><strong>£5.90</strong></div>
+            <div class="summary__line summary__line--total"><span>Total</span><strong>£18.90</strong></div>
+            <div class="memory">
+              <p><strong>Delivering to</strong><br />14 Orchard Lane, Bristol BS1 4QA</p>
+              <p><strong>Window</strong><br />Tomorrow, 8am – 12pm</p>
+              <p><strong>Payment</strong><br />Pay on delivery</p>
+            </div>
+            <p class="due">Due on delivery: <strong>£18.90</strong></p>
+            <button class="button button--wide" type="button">Place order</button>
+            <p class="summary__note">Demo checkout. No payment is taken.</p>
+          </aside>
+        </div>
+        <ul class="notes">
+          <li>Required is written, not left to the browser popup.</li>
+          <li>Free-delivery progress stays visible beside the order, not only in the drawer.</li>
+          <li>The summary repeats address, window and payment before the final action.</li>
+        </ul>
+      </section>
+
+      <section class="flow wrap" aria-labelledby="confirm-title">
+        <div class="flow__head">
+          <span>03</span>
+          <div>
+            <h2 id="confirm-title">Make the receipt prove the order.</h2>
+            <p>Confirmation is the emotional peak. It should answer what was bought, where it goes, how it was paid and what happens next.</p>
+          </div>
+        </div>
+        <article class="receipt">
+          <div class="receipt__top">
+            <span class="receipt__mark">✓</span>
+            <p class="receipt__eyebrow">Order confirmed</p>
+            <h3>Thank you, Maya.</h3>
+            <p>Order FR-4821 is with the growers. We will let you know when it leaves the farm.</p>
+          </div>
+          <div class="receipt__grid">
+            <div><span>Delivering to</span><strong>14 Orchard Lane<br />Bristol BS1 4QA</strong></div>
+            <div><span>Delivery</span><strong>Tomorrow, 8am – 12pm</strong></div>
+            <div><span>Payment</span><strong>Pay on delivery</strong></div>
+            <div><span>Total due</span><strong>£34.40</strong></div>
+          </div>
+          <div class="receipt__items">
+            <div><span>2 × Heirloom Tomatoes</span><strong>£13.00</strong></div>
+            <div><span>1 × Country Sourdough</span><strong>£8.00</strong></div>
+            <div><span>1 × Pasture-Raised Eggs</span><strong>£7.50</strong></div>
+            <div class="receipt__total"><span>Delivery</span><strong>£5.90</strong></div>
+          </div>
+          <div class="receipt__actions">
+            <button class="button" type="button">Track this order</button>
+            <a href="#product-title">Keep shopping</a>
+          </div>
+          <p class="receipt__note">Demo order · no payment taken · tracking is local to this browser.</p>
+        </article>
+      </section>
+
+      <section class="flow wrap" aria-labelledby="error-title">
+        <div class="flow__head">
+          <span>04</span>
+          <div>
+            <h2 id="error-title">Keep the brand when something breaks.</h2>
+            <p>A framework error screen is not a recovery plan. The error state should offer the same exits as a good 404.</p>
+          </div>
+        </div>
+        <div class="error">
+          <p class="error__mark">!</p>
+          <h3>This crate took a wrong turn.</h3>
+          <p>We could not load this page. Your basket and account are still here.</p>
+          <div class="error__actions">
+            <button class="button" type="button">Try again</button>
+            <a href="#product-title">Back to the shop</a>
+          </div>
+        </div>
+        <ul class="notes">
+          <li>Add a branded error.tsx for route errors; keep global-error as the outermost fallback.</li>
+          <li>Do not blame the user. Say what is safe: basket and account remain.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="footer wrap">
+      <img src="../../../landing/assets/logo.svg" alt="Freshcery" width="160" height="32" />
+      <p>P2 storefront direction · £/UK pricing proposed · no production changes</p>
+    </footer>
+  </body>
+</html>
