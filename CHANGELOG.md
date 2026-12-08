@@ -2,7 +2,7 @@
 
 All notable changes to this project are documented here.
 
-## Unreleased
+## [2.0.4] — 2026-12-08
 
 ### Changed
 
@@ -25,8 +25,8 @@ All notable changes to this project are documented here.
 
 ### Note
 
-- These package changes are after the staged `2.0.3` tarballs and need a
-  subsequent package release before they are installable from npm.
+- `2.0.4` supersedes the earlier `2.0.3` stage so the published tarballs include
+  these package-level changes. The `2.0.3` stage can be discarded.
 
 ## [2.0.3] — 2026-12-08
 
