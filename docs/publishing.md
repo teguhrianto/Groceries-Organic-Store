@@ -10,9 +10,11 @@ scheduled to lose direct publish in **January 2027**. See the
 and npm's [trusted publishing docs](https://docs.npmjs.com/trusted-publishers/).
 
 **Current status (8 December 2026):** `@freshcery/*@2.0.0`, `2.0.1` and `2.0.2`
-are live; `2.0.3` is staged. The trusted publisher is attached with the **`npm stage publish`**
-permission and has been validated by the 2.0.1 staged release. Future releases
-follow the same flow: bump, tag, stage via OIDC, approve with 2FA.
+are live. `2.0.4` is staged and awaiting 2FA approval; the earlier `2.0.3` stage is
+superseded and can be discarded. The trusted publisher is attached with the
+**`npm stage publish`** permission and has been validated by the 2.0.1 staged
+release. Future releases follow the same flow: bump, tag, stage via OIDC, approve
+with 2FA.
 
 The setup has three one-time steps:
 
@@ -246,6 +248,17 @@ credential. The packages are not live yet; they are in npm's staging queue. No
 `NPM_TOKEN` secret is required. If you previously created one, delete it.
 
 ### Approve the staged packages
+
+`2.0.4` stage IDs from run
+[47960889920](https://github.com/teguhrianto/Groceries-Organic-Store/actions/runs/47960889920):
+
+| Package | Stage ID |
+| --- | --- |
+| `@freshcery/tokens` | `e2d81a6b-766f-4424-b2d3-7770a531a0a1` |
+| `@freshcery/core` | `5a27117c-2206-4282-8985-5fabcabc0e45` |
+| `@freshcery/react` | `0483276f-d7f6-4c9c-aa24-35a257333982` |
+| `@freshcery/vue` | `bc2614ba-daa7-44a9-953d-99f95736de48` |
+| `@freshcery/astro` | `2b2ecf86-3cb4-4ed9-b331-632e50688684` |
 
 This is the proof-of-presence step and requires your 2FA:
 
