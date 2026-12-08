@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Freshcery UI — direction comp v3</title>
+    <meta name="description" content="A direction comp for the Freshcery UI landing page: one storefront, any framework." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="main.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="nav">
+      <a class="wordmark" href="#top" aria-label="Freshcery UI">
+        <img src="../../../landing/assets/logo.svg" alt="" width="240" height="48" />
+      </a>
+      <nav aria-label="Main">
+        <a href="#why">Why</a>
+        <a href="#runtimes">Runtimes</a>
+        <a href="#packages">Packages</a>
+      </nav>
+      <a class="button button--small" href="https://freshcery-demo.teguhrianto.com/">Live demo</a>
+    </header>
+
+    <main id="main">
+      <section class="hero wrap" id="top">
+        <div class="hero-copy">
+          <h1>One storefront.<br />Any framework.</h1>
+          <p class="lede">A commerce UI kit for teams that refuse to rebuild the storefront.</p>
+          <div class="actions">
+            <a class="button" href="https://freshcery-demo.teguhrianto.com/">Open live demo</a>
+            <a class="text-link" href="#packages">Install the kit</a>
+          </div>
+          <dl class="proof" aria-label="Project facts">
+            <div><dt>Packages</dt><dd>5</dd></div>
+            <div><dt>Runtime deps</dt><dd>0</dd></div>
+            <div><dt>Core tests</dt><dd>49</dd></div>
+            <div><dt>License</dt><dd>MIT</dd></div>
+          </dl>
+        </div>
+
+        <div class="workbench" id="runtimes">
+          <div class="workbench__head">
+            <p>Same product card, four runtimes</p>
+            <div class="tabs" role="tablist" aria-label="Runtime">
+              <button role="tab" aria-selected="true" aria-controls="code-html" id="tab-html" tabindex="0">HTML</button>
+              <button role="tab" aria-selected="false" aria-controls="code-react" id="tab-react" tabindex="-1">React</button>
+              <button role="tab" aria-selected="false" aria-controls="code-vue" id="tab-vue" tabindex="-1">Vue</button>
+              <button role="tab" aria-selected="false" aria-controls="code-astro" id="tab-astro" tabindex="-1">Astro</button>
+            </div>
+          </div>
+
+          <div class="sample">
+            <img src="../../../assets/products/heirloom-tomatoes.jpg" alt="Heirloom tomatoes on the vine" width="900" height="900" />
+            <div class="sample__copy">
+              <p class="sample__farm">Cedar Grove Farm</p>
+              <h2>Heirloom Tomatoes</h2>
+              <p class="sample__price">$6.50 <span>per lb</span></p>
+              <div class="sample__bottom">
+                <span class="qty" aria-label="Quantity">−&nbsp;&nbsp;1&nbsp;&nbsp;+</span>
+                <button class="add" type="button">Add to basket</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="code">
+            <div class="code__top"><span>product-card</span><span class="code__hint">same tokens</span></div>
+            <div class="panel is-active" id="code-html" role="tabpanel" aria-labelledby="tab-html">
+              <pre><code>&lt;fc-product-card product-data='{"id":"heirloom-tomatoes"}'
+  &gt;&lt;/fc-product-card&gt;
+
+&lt;script type="module"&gt;
+  import "@freshcery/core";
+&lt;/script&gt;</code></pre>
+            </div>
+            <div class="panel" id="code-react" role="tabpanel" aria-labelledby="tab-react" hidden>
+              <pre><code>import { ProductCard } from "@freshcery/react";
+
+&lt;ProductCard product={product} /&gt;</code></pre>
+            </div>
+            <div class="panel" id="code-vue" role="tabpanel" aria-labelledby="tab-vue" hidden>
+              <pre><code>&lt;script setup&gt;
+import { ProductCard } from "@freshcery/vue";
+&lt;/script&gt;
+
+&lt;ProductCard :product="product" /&gt;</code></pre>
+            </div>
+            <div class="panel" id="code-astro" role="tabpanel" aria-labelledby="tab-astro" hidden>
+              <pre><code>---
+import ProductCard from "@freshcery/astro/ProductCard.astro";
+---
+
+&lt;ProductCard product={product} /&gt;</code></pre>
+            </div>
+          </div>
+          <p class="workbench__foot">One accessible component. No second design system.</p>
+        </div>
+      </section>
+
+      <section class="statement wrap" id="why">
+        <p class="statement__number">01</p>
+        <h2>The design system should be the thing that survives.</h2>
+        <p>Frameworks change. The product card, cart, checkout and tokens should not need a migration project every time they do.</p>
+      </section>
+
+      <section class="demo wrap" aria-labelledby="demo-title">
+        <div class="demo__intro">
+          <p class="label">Reference storefront</p>
+          <h2 id="demo-title">The kit is the demo.</h2>
+          <p>Browse, basket, checkout, account, tracking, journal and legal pages. The Next.js app ships with the kit, so the proof is the product.</p>
+          <a class="text-link" href="https://freshcery-demo.teguhrianto.com/">Open the live storefront</a>
+        </div>
+        <figure class="demo__shot">
+          <img src="../../../landing/assets/storefront.jpg" alt="Freshcery storefront with produce hero and weekly harvest" width="1200" height="900" />
+          <figcaption>Next.js reference · freshcery-demo.teguhrianto.com</figcaption>
+        </figure>
+      </section>
+
+      <section class="backend wrap" aria-labelledby="backend-title">
+        <div>
+          <p class="label">Bring your own backend</p>
+          <h2 id="backend-title">Your data.<br />A small contract.</h2>
+          <p>Products, orders and delivery tracking sit behind one typed interface. REST today; Shopify or Medusa when you need them.</p>
+        </div>
+        <div class="endpoints" role="table" aria-label="Commerce adapter endpoints">
+          <div role="row"><span role="cell">Products</span><code>GET /products</code></div>
+          <div role="row"><span role="cell">Orders</span><code>GET /orders</code></div>
+          <div role="row"><span role="cell">Order</span><code>GET /orders/:id</code></div>
+          <div role="row"><span role="cell">Checkout</span><code>POST /orders</code></div>
+        </div>
+      </section>
+
+      <section class="install wrap" id="packages" aria-labelledby="install-title">
+        <div>
+          <p class="label">Install</p>
+          <h2 id="install-title">Start with one component.</h2>
+          <p>Tokens and core first. Add the adapter for the framework you are shipping this week.</p>
+        </div>
+        <div class="terminal">
+          <div class="terminal__bar"><span>terminal</span><span>pnpm</span></div>
+          <pre><code>pnpm add @freshcery/tokens @freshcery/core
+pnpm add @freshcery/react</code></pre>
+        </div>
+      </section>
+
+      <section class="close wrap">
+        <h2>Keep the craft.<br />Drop the lock-in.</h2>
+        <div class="close__actions">
+          <a class="button" href="https://freshcery-demo.teguhrianto.com/">Open live demo</a>
+          <a class="text-link" href="https://github.com/teguhrianto/Groceries-Organic-Store">Read the source</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer wrap">
+      <div>
+        <img src="../../../landing/assets/logo.svg" alt="Freshcery UI" width="180" height="36" />
+        <p>A framework-agnostic commerce UI kit for farm-direct brands.</p>
+      </div>
+      <div class="footer__links">
+        <a href="https://www.npmjs.com/org/freshcery">npm</a>
+        <a href="https://github.com/teguhrianto/Groceries-Organic-Store">GitHub</a>
+        <a href="https://github.com/teguhrianto/Groceries-Organic-Store#readme">README</a>
+      </div>
+    </footer>
+  </body>
+</html>
