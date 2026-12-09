@@ -134,14 +134,12 @@ export interface CommerceCapabilities {
 }
 
 /**
- * The contract between the storefront and a commerce backend. Implement it with
- * the generic REST adapter, Shopify, Medusa, or your own API.
- *
- * Only `listProducts` is required. Backends that cannot create or list orders
- * (hosted-checkout platforms) omit the order methods and set `capabilities`;
- * use `supports()` before calling an optional method.
+ * The widest adapter shape: only `listProducts` is required. Backends that
+ * cannot create or list orders (hosted-checkout platforms such as Shopify)
+ * implement this, omit the order methods and set `capabilities`. Use
+ * `supports()` before calling an optional method.
  */
-export interface CommerceAdapter {
+export interface CommerceAdapterBase {
   readonly capabilities?: CommerceCapabilities;
   listProducts(): Promise<Product[]>;
   getProduct?(slug: string): Promise<Product | null>;
@@ -151,23 +149,35 @@ export interface CommerceAdapter {
   listOrders?(): Promise<Order[]>;
 }
 
-export type OrderCapableAdapter = CommerceAdapter &
-  Required<Pick<CommerceAdapter, "createOrder" | "getOrder" | "listOrders">>;
+/**
+ * The contract between the storefront and a commerce backend that owns orders.
+ * Implement it with the generic REST adapter or your own API. The order
+ * methods are required, exactly as before; the optional additions
+ * (`capabilities`, `getProduct`, `createCheckout`) come from
+ * `CommerceAdapterBase`.
+ */
+export interface CommerceAdapter extends CommerceAdapterBase {
+  createOrder(input: CreateOrderInput): Promise<Order>;
+  getOrder(id: string): Promise<Order | null>;
+  listOrders(): Promise<Order[]>;
+}
 
-export type CheckoutCapableAdapter = CommerceAdapter &
-  Required<Pick<CommerceAdapter, "createCheckout">>;
+export type OrderCapableAdapter = CommerceAdapter;
+
+export type CheckoutCapableAdapter = CommerceAdapterBase &
+  Required<Pick<CommerceAdapterBase, "createCheckout">>;
 
 /**
  * Narrow an adapter to one that can do `feature`. An adapter without
  * `capabilities` is treated as the legacy full-order contract.
  */
-export function supports(adapter: CommerceAdapter, feature: "orders"): adapter is OrderCapableAdapter;
+export function supports(adapter: CommerceAdapterBase, feature: "orders"): adapter is CommerceAdapter;
 export function supports(
-  adapter: CommerceAdapter,
+  adapter: CommerceAdapterBase,
   feature: "hostedCheckout",
 ): adapter is CheckoutCapableAdapter;
 export function supports(
-  adapter: CommerceAdapter,
+  adapter: CommerceAdapterBase,
   feature: keyof CommerceCapabilities,
 ): boolean {
   if (feature === "orders") {

@@ -1,4 +1,4 @@
-import { createRestCommerceAdapter, type CommerceAdapter } from "@freshcery/core";
+import { createRestCommerceAdapter, type CommerceAdapterBase } from "@freshcery/core";
 import { createShopifyAdapter } from "@freshcery/shopify";
 
 /**
@@ -13,7 +13,7 @@ import { createShopifyAdapter } from "@freshcery/shopify";
  */
 export const isShopify = process.env.NEXT_PUBLIC_COMMERCE_PROVIDER === "shopify";
 
-function createCommerce(): CommerceAdapter {
+function createCommerce(): CommerceAdapterBase {
   if (!isShopify) {
     return createRestCommerceAdapter({
       baseUrl: process.env.NEXT_PUBLIC_COMMERCE_API_URL ?? "/api",
@@ -39,4 +39,4 @@ function createCommerce(): CommerceAdapter {
   });
 }
 
-export const commerce: CommerceAdapter = createCommerce();
+export const commerce: CommerceAdapterBase = createCommerce();

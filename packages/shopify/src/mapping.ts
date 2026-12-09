@@ -142,9 +142,13 @@ export function mapProduct(node: ShopifyProductNode, context: MapContext): Produ
     : 0;
   const onSale = compareAt > priceCents;
 
+  // An available variant reporting quantityAvailable <= 0 is "continue selling when
+  // out of stock" (preorder, bakery): treat it like unknown stock, not sold out.
   const stock =
-    context.readInventory && typeof chosen.quantityAvailable === "number"
-      ? Math.max(0, chosen.quantityAvailable)
+    context.readInventory &&
+    typeof chosen.quantityAvailable === "number" &&
+    chosen.quantityAvailable > 0
+      ? chosen.quantityAvailable
       : chosen.availableForSale
         ? context.maxStock
         : 0;

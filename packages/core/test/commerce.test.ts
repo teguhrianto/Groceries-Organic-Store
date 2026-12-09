@@ -6,6 +6,7 @@ import {
   orderStatusLabels,
   supports,
   type CommerceAdapter,
+  type CommerceAdapterBase,
   type CreateOrderInput,
 } from "../src/commerce.js";
 import { products } from "../src/catalog.js";
@@ -161,7 +162,7 @@ describe("supports", () => {
   });
 
   it("returns false when the capability flag is true but the method is missing", () => {
-    const adapter: CommerceAdapter = {
+    const adapter: CommerceAdapterBase = {
       listProducts: async () => [],
       capabilities: { orders: true, hostedCheckout: true },
     };
@@ -170,7 +171,7 @@ describe("supports", () => {
   });
 
   it("returns true for hostedCheckout when flagged and createCheckout exists", () => {
-    const adapter: CommerceAdapter = {
+    const adapter: CommerceAdapterBase = {
       listProducts: async () => [],
       capabilities: { orders: false, hostedCheckout: true },
       createCheckout: async () => ({ url: "https://example.com/checkout" }),
@@ -186,5 +187,27 @@ describe("supports", () => {
     });
     const order = await adapter.createOrder(baseInput);
     expect(order).toEqual({ id: "o1" });
+  });
+});
+
+describe("CommerceAdapter source compatibility", () => {
+  it("keeps the order methods required on CommerceAdapter", async () => {
+    // Existing code typed against CommerceAdapter must compile unchanged.
+    const adapter: CommerceAdapter = createRestCommerceAdapter({
+      baseUrl: "/api",
+      fetchImpl: vi.fn(async () => jsonResponse([])) as unknown as typeof fetch,
+    });
+    const placeOrder = (a: CommerceAdapter) => a.createOrder(baseInput);
+    expect(typeof placeOrder).toBe("function");
+    await expect(adapter.listOrders()).resolves.toEqual([]);
+  });
+
+  it("lets checkout-only adapters omit the order methods via CommerceAdapterBase", () => {
+    const adapter: CommerceAdapterBase = {
+      listProducts: async () => [],
+      capabilities: { orders: false, hostedCheckout: true },
+      createCheckout: async () => ({ url: "https://example.com/c" }),
+    };
+    expect(supports(adapter, "hostedCheckout")).toBe(true);
   });
 });

@@ -160,6 +160,17 @@ describe("mapProduct", () => {
       expect(mapProduct(unavailable, ctx())!.stock).toBe(0);
     });
 
+    it("treats an available variant with quantityAvailable <= 0 as continue-selling (maxStock)", () => {
+      for (const quantityAvailable of [0, -3]) {
+        const product = mapProduct(
+          node({ variants: { nodes: [variant({ quantityAvailable, availableForSale: true })] } }),
+          ctx({ readInventory: true, maxStock: 24 }),
+        )!;
+        expect(product.stock).toBe(24);
+        expect(product.badges).not.toContain("low-stock");
+      }
+    });
+
     it("adds the low-stock badge when readInventory and 0 < stock <= 5", () => {
       const low = mapProduct(
         node({ variants: { nodes: [variant({ quantityAvailable: 3 })] } }),

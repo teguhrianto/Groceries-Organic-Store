@@ -3,7 +3,7 @@ import {
   type CheckoutLine,
   type CheckoutOptions,
   type CheckoutSession,
-  type CommerceAdapter,
+  type CommerceAdapterBase,
   type Product,
 } from "@freshcery/core";
 import { createStorefrontClient, type StorefrontClientOptions } from "./client.js";
@@ -32,8 +32,8 @@ export interface ShopifyAdapterOptions extends StorefrontClientOptions {
   maxProducts?: number;
 }
 
-export type ShopifyCommerceAdapter = CommerceAdapter &
-  Required<Pick<CommerceAdapter, "getProduct" | "createCheckout">> & {
+export type ShopifyCommerceAdapter = CommerceAdapterBase &
+  Required<Pick<CommerceAdapterBase, "getProduct" | "createCheckout">> & {
     readonly capabilities: { orders: false; hostedCheckout: true };
   };
 
@@ -46,6 +46,14 @@ interface CartCreateResult {
     userErrors: { field: string[] | null; message: string }[];
   };
 }
+
+interface VariantNode {
+  id?: string;
+  availableForSale?: boolean;
+  quantityAvailable?: number | null;
+}
+
+const isVariantGid = (id: string): boolean => /^gid:\/\/shopify\/ProductVariant\/\d+$/.test(id);
 
 interface ProductsPage {
   products: {
@@ -103,28 +111,42 @@ export function createShopifyAdapter(options: ShopifyAdapterOptions): ShopifyCom
     ): Promise<CheckoutSession> {
       if (lines.length === 0) throw new CommerceError("Your basket is empty.", 400);
 
-      const data = await client.query<{
-        nodes: ({ id?: string; availableForSale?: boolean; quantityAvailable?: number | null } | null)[];
-      }>(variantsQuery, { ids: lines.map((line) => line.productId) });
+      // Shopify rejects the whole `nodes` query on a malformed id, so ids that are not
+      // variant GIDs (for example ids left in a local cart by the REST demo) are
+      // dropped here and never sent.
+      const validIds = lines.map((line) => line.productId).filter(isVariantGid);
+      const found = new Map<string, VariantNode>();
+      if (validIds.length > 0) {
+        const data = await client.query<{ nodes: (VariantNode | null)[] }>(variantsQuery, {
+          ids: validIds,
+        });
+        validIds.forEach((id, index) => {
+          const node = data.nodes[index];
+          if (node?.id) found.set(id, node);
+        });
+      }
 
       const removedProductIds: string[] = [];
       const cartLines: { merchandiseId: string; quantity: number }[] = [];
-      lines.forEach((line, index) => {
-        const variant = data.nodes[index];
-        if (!variant?.id || variant.availableForSale === false) {
+      for (const line of lines) {
+        const variant = found.get(line.productId);
+        if (!variant || variant.availableForSale === false) {
           removedProductIds.push(line.productId);
-          return;
+          continue;
         }
+        // quantityAvailable <= 0 on an available variant means "continue selling".
         const quantity =
-          readInventory && typeof variant.quantityAvailable === "number"
+          readInventory &&
+          typeof variant.quantityAvailable === "number" &&
+          variant.quantityAvailable > 0
             ? Math.min(line.quantity, variant.quantityAvailable)
             : line.quantity;
         if (quantity < 1) {
           removedProductIds.push(line.productId);
-          return;
+          continue;
         }
         cartLines.push({ merchandiseId: line.productId, quantity });
-      });
+      }
 
       if (cartLines.length === 0) {
         throw new CommerceError("None of the items in your basket are available.", 409, {
