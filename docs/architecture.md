@@ -85,7 +85,8 @@ custom currency, storage key or storage implementation. Multiple instances of
 commerce backend:
 
 ```ts
-interface CommerceAdapter {
+// Widest shape: only listProducts is required.
+interface CommerceAdapterBase {
   readonly capabilities?: { orders: boolean; hostedCheckout: boolean };
   listProducts(): Promise<Product[]>;
   getProduct?(slug: string): Promise<Product | null>;
@@ -94,13 +95,19 @@ interface CommerceAdapter {
   getOrder?(id: string): Promise<Order | null>;
   listOrders?(): Promise<Order[]>;
 }
+
+// Backends that own orders. Unchanged from before except for the optional extras.
+interface CommerceAdapter extends CommerceAdapterBase {
+  createOrder(input: CreateOrderInput): Promise<Order>;
+  getOrder(id: string): Promise<Order | null>;
+  listOrders(): Promise<Order[]>;
+}
 ```
 
-Only `listProducts` is required. A backend with its own order API (the REST
-adapter) implements the order methods; a hosted-checkout platform (Shopify)
+A backend with its own order API (the REST adapter) implements `CommerceAdapter`; a hosted-checkout platform (Shopify)
 implements `createCheckout`, which returns a URL to redirect to, and leaves the
-order methods out. `supports(adapter, "orders" | "hostedCheckout")` narrows the
-type, and the Next example hides order and tracking UI when orders are not
+order methods out, typing itself as `CommerceAdapterBase`.
+`supports(adapter, "orders" | "hostedCheckout")` narrows a `CommerceAdapterBase`, and the Next example hides order and tracking UI when orders are not
 supported.
 
 `createRestCommerceAdapter({ baseUrl, getToken, headers, fetchImpl })` implements

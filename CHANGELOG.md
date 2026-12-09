@@ -10,16 +10,20 @@ All notable changes to this project are documented here.
   queries (`listProducts`, `getProduct`), configurable product mapping, and a
   hosted-checkout handoff (`createCheckout`) that re-validates the basket against
   the store before redirecting. See `docs/shopify.md`.
-- Core: `CheckoutLine`, `CheckoutOptions`, `CheckoutSession`,
-  `CommerceCapabilities` and `supports()`. The order methods on `CommerceAdapter`
-  are now optional; `createRestCommerceAdapter()` keeps its fully-typed order
-  methods, so existing callers compile unchanged.
+- Core: `CommerceAdapterBase` (only `listProducts` required), `CheckoutLine`,
+  `CheckoutOptions`, `CheckoutSession`, `CommerceCapabilities` and `supports()`.
+  `CommerceAdapter` keeps its required order methods, so code typed against it
+  compiles unchanged; hosted-checkout adapters type themselves as
+  `CommerceAdapterBase`.
 - Next example: `NEXT_PUBLIC_COMMERCE_PROVIDER=shopify` serves the shop, product,
   home and sitemap from Shopify, with a hosted-checkout page and no orders or
   tracking UI.
 
 ### Changed
 
+- The cart's `currency` is now the currency of the products in it (the
+  configured currency applies to an empty basket), so a basket priced in another
+  currency formats its subtotal correctly.
 - Product cards, product pages and JSON-LD no longer show a rating (`0.0 (0)`)
   for products with no reviews.
 

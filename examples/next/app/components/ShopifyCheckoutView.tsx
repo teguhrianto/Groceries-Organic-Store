@@ -12,6 +12,7 @@ import {
 } from "@freshcery/core";
 import { Button, useCart } from "@freshcery/react";
 import { commerce } from "../../lib/commerce";
+import { basketSignature, removedIdsFromError } from "../../lib/checkout-flow";
 
 /**
  * Checkout for hosted-checkout backends (Shopify). The basket is validated
@@ -24,14 +25,22 @@ export function ShopifyCheckoutView() {
   const [mounted, setMounted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [notice, setNotice] = useState<string | null>(null);
-  const [session, setSession] = useState<CheckoutSession | null>(null);
+  // The session and notice belong to the basket they were made for: if the basket
+  // changes afterwards (drawer, another tab) they are stale and are ignored.
+  const [pending, setPending] = useState<{
+    session: CheckoutSession;
+    notice: string;
+    signature: string;
+  } | null>(null);
   useEffect(() => setMounted(true), []);
+
+  const signature = basketSignature(cart.lines);
+  const active = pending && pending.signature === signature ? pending : null;
 
   async function onContinue() {
     if (submitting) return;
-    if (session) {
-      window.location.assign(session.url);
+    if (active) {
+      window.location.assign(active.session.url);
       return;
     }
     if (!supports(commerce, "hostedCheckout")) return;
@@ -73,13 +82,18 @@ export function ShopifyCheckoutView() {
             )}.`,
           );
         }
-        setNotice(parts.join(" "));
-        setSession(next);
+        setPending({
+          session: next,
+          notice: parts.join(" "),
+          signature: basketSignature(lines.filter((line) => !removed.has(line.product.id))),
+        });
         return;
       }
 
       window.location.assign(next.url);
     } catch (caught) {
+      // Nothing was available: drop those lines so the basket matches the store.
+      removedIdsFromError(caught).forEach((id) => cart.remove(id));
       const message =
         caught instanceof CommerceError || caught instanceof Error
           ? caught.message
@@ -148,9 +162,9 @@ export function ShopifyCheckoutView() {
                   </div>
                 </dl>
 
-                {notice ? (
+                {active ? (
                   <p className="checkout-error" role="status">
-                    {notice}
+                    {active.notice}
                   </p>
                 ) : null}
                 {error ? (
@@ -167,7 +181,7 @@ export function ShopifyCheckoutView() {
                   loadingLabel="Preparing secure checkout…"
                   onClick={onContinue}
                 >
-                  {session ? "Continue" : "Continue to secure checkout"}
+                  {active ? "Continue" : "Continue to secure checkout"}
                 </Button>
                 <p className="checkout-summary__note">
                   Delivery, taxes and payment are completed on the store&apos;s secure checkout page.

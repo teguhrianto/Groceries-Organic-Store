@@ -1,6 +1,6 @@
 # Shopify Storefront API adapter
 
-`@freshcery/shopify` implements Freshcery's `CommerceAdapter` over the Shopify
+`@freshcery/shopify` implements Freshcery's `CommerceAdapterBase` over the Shopify
 Storefront API. Give it a store domain and a public Storefront token and you get
 the product catalog, product pages, the local-first cart, and a hand-off to
 Shopify's hosted checkout. No server, no login flow, no custom API.
@@ -108,10 +108,13 @@ back to `pantry`.
 
 `createCheckout(lines, { note?, attributes? })`:
 
-1. Looks the variant ids up on Shopify. Variants that no longer exist or are not
-   for sale (including ids left in a local cart from the REST demo) are dropped
-   and returned in `removedProductIds`. With `readInventory`, quantities are
-   clamped to what is in stock.
+1. Looks the variant ids up on Shopify. Ids that are not variant GIDs (for
+   example ids left in a local cart by the REST demo) are never sent, because
+   Shopify rejects the whole lookup on a malformed id. Variants that no longer
+   exist or are not for sale are dropped too, and all dropped ids are returned in
+   `removedProductIds`. With `readInventory`, quantities are clamped to what is
+   in stock; a variant that is for sale but reports zero stock is treated as
+   "continue selling" and kept.
 2. Throws a `409` `CommerceError` if nothing is left (no cart is created).
 3. Creates a Shopify cart and returns `{ url, subtotalCents, currency, removedProductIds? }`.
 
@@ -124,16 +127,16 @@ waits for a second click.
 ```bash
 cp examples/next/.env.example examples/next/.env.local
 # set NEXT_PUBLIC_COMMERCE_PROVIDER=shopify, NEXT_PUBLIC_SHOPIFY_DOMAIN,
-# NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN, and the basket currency
-# NEXT_PUBLIC_STORE_CURRENCY / NEXT_PUBLIC_STORE_LOCALE
+# NEXT_PUBLIC_SHOPIFY_STOREFRONT_TOKEN, and optionally
+# NEXT_PUBLIC_STORE_CURRENCY / NEXT_PUBLIC_STORE_LOCALE (empty-basket display)
 pnpm dev:next
 ```
 
 In Shopify mode the shop, product, home and sitemap pages load from Shopify
 (revalidated every 5 minutes), `/checkout` becomes the hosted-checkout hand-off,
-and the orders, tracking and "picked for you" sections are hidden. The basket's
-currency comes from `NEXT_PUBLIC_STORE_CURRENCY`; set it to your store's
-currency, since the cart is created before any product is loaded.
+and the orders, tracking and "picked for you" sections are hidden. The basket
+formats totals in the currency of the products in it; `NEXT_PUBLIC_STORE_CURRENCY`
+only sets the currency shown for an empty basket.
 
 ## Limitations
 
@@ -142,6 +145,7 @@ currency, since the cart is created before any product is loaded.
 - No search method; filter the loaded list.
 - Catalogs are capped at `maxProducts` (default 500).
 - Closed category union; unmapped products become `pantry`.
+- Mixed-currency baskets are not supported.
 - Delivery windows are informational (cart attributes), not enforced.
 - Local carts are not synced to Shopify between visits; a new Shopify cart is
   created per checkout attempt.

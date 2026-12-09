@@ -10,6 +10,7 @@ import {
 } from "@freshcery/core";
 import { ProductCard } from "@freshcery/react";
 import { loadProduct, loadProducts, loadRelated } from "../../../lib/catalog";
+import { absoluteUrl } from "../../../lib/urls";
 import { ProductPurchase } from "../../components/ProductPurchase";
 
 type Params = Promise<{ slug: string }>;
@@ -49,7 +50,7 @@ export default async function ProductPage({ params }: { params: Params }) {
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: `${siteUrl}${product.image}`,
+    ...(product.image ? { image: absoluteUrl(siteUrl, product.image) } : {}),
     brand: { "@type": "Brand", name: "Freshcery" },
     ...(product.reviewCount > 0
       ? {

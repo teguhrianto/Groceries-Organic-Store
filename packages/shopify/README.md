@@ -1,7 +1,7 @@
 # @freshcery/shopify
 
 Shopify Storefront API adapter for [Freshcery UI](https://github.com/teguhrianto/Groceries-Organic-Store).
-It implements the `CommerceAdapter` contract from `@freshcery/core`: product
+It implements the `CommerceAdapterBase` contract from `@freshcery/core`: product
 catalog, product lookup by handle, and a hand-off to Shopify's hosted checkout.
 Zero runtime dependencies beyond `@freshcery/core`.
 

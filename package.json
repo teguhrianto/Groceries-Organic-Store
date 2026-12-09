@@ -25,7 +25,7 @@
     "dev:vanilla": "pnpm sync:assets && pnpm build:packages && pnpm --filter @freshcery/vanilla-example dev",
     "build": "pnpm sync:assets && pnpm -r build",
     "build:packages": "pnpm --filter './packages/**' build",
-    "test": "pnpm --filter @freshcery/core --filter @freshcery/shopify test",
+    "test": "pnpm --filter @freshcery/core --filter @freshcery/shopify --filter @freshcery/next test",
     "typecheck": "pnpm -r typecheck",
     "preview:next": "pnpm --filter @freshcery/next start",
     "preview:astro": "pnpm --filter @freshcery/astro-example preview",
