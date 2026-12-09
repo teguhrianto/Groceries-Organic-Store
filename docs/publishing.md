@@ -113,7 +113,7 @@ pnpm test
 pnpm typecheck
 
 mkdir -p /tmp/freshcery-packs
-for pkg in tokens core react vue astro; do
+for pkg in tokens core react vue astro shopify; do
   pnpm --filter "@freshcery/$pkg" pack --pack-destination /tmp/freshcery-packs
 done
 ```
@@ -121,7 +121,7 @@ done
 Publish in dependency order with an OTP from your authenticator:
 
 ```bash
-for pkg in tokens core react vue astro; do
+for pkg in tokens core react vue astro shopify; do
   tarball=$(ls /tmp/freshcery-packs/freshcery-$pkg-*.tgz)
   npm publish "$tarball" --access public --otp=123456
 done
@@ -167,13 +167,13 @@ The web UI equivalent is **Package → Settings → Trusted Publisher → GitHub
 Actions**, with permission **`npm stage publish`**. The trust config shows
 `Pending validation` until the first OIDC release is staged and approved.
 
-Repeat for `core`, `react`, `vue` and `astro`, or use the helper:
+Repeat for `core`, `react`, `vue`, `astro` and `shopify`, or use the helper:
 
 ```bash
 pnpm trust:github
 ```
 
-The helper loops all five packages, inherits your terminal for the 2FA prompt,
+The helper loops every package (including `shopify`), inherits your terminal for the 2FA prompt,
 and supports (requires npm 11.15+ for the stage permission flag):
 
 ```bash

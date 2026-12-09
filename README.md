@@ -127,6 +127,7 @@ pnpm typecheck     # all packages and examples
 | [`@freshcery/react`](packages/react) | `CartProvider`, `useCart`, `ProductCard`, `CartBadge`, `CartDrawer`, `QuantityStepper`, `ThemeToggle`, `Button`, `Field`, `Input`, `Select`, `Textarea` | React peer |
 | [`@freshcery/vue`](packages/vue) | `FreshceryPlugin`, `useCart`, the same component set | Vue peer |
 | [`@freshcery/astro`](packages/astro) | `.astro` wrappers with SSR fallback + client script | Astro peer |
+| [`@freshcery/shopify`](packages/shopify) | Shopify Storefront API `CommerceAdapter`: catalog, hosted-checkout handoff, configurable product mapping (not yet published to npm) | 0 (`@freshcery/core`) |
 
 The examples are intentionally different so you can see the same kit in
 different hosting models:
@@ -591,11 +592,13 @@ use case asks for them.
 - [x] Generic REST `CommerceAdapter` with typed orders and tracking
 - [x] Static landing page with framework examples and package docs
 - [x] URL-driven shop pagination backed by a reusable core `paginate()` helper
+- [x] Shopify Storefront API adapter (`@freshcery/shopify`) — catalog and
+  hosted-checkout handoff; see [docs/shopify.md](docs/shopify.md)
 
 ### Next
 
-- [ ] **Shopify Storefront API adapter** — products, cart and checkout handoff
-  behind the existing `CommerceAdapter`
+- [ ] **Shopify orders and tracking** — Customer Account API (OAuth) so the
+  Shopify adapter can serve order history and delivery tracking
 - [ ] **Medusa adapter** — same contract, region-aware pricing and cart
 - [ ] **`create-freshcery` starter** — scaffold Next.js, Astro, Vue or vanilla
   with the right tokens and adapter

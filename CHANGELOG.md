@@ -2,6 +2,27 @@
 
 All notable changes to this project are documented here.
 
+## [Unreleased]
+
+### Added
+
+- `@freshcery/shopify`: a Shopify Storefront API `CommerceAdapter` with catalog
+  queries (`listProducts`, `getProduct`), configurable product mapping, and a
+  hosted-checkout handoff (`createCheckout`) that re-validates the basket against
+  the store before redirecting. See `docs/shopify.md`.
+- Core: `CheckoutLine`, `CheckoutOptions`, `CheckoutSession`,
+  `CommerceCapabilities` and `supports()`. The order methods on `CommerceAdapter`
+  are now optional; `createRestCommerceAdapter()` keeps its fully-typed order
+  methods, so existing callers compile unchanged.
+- Next example: `NEXT_PUBLIC_COMMERCE_PROVIDER=shopify` serves the shop, product,
+  home and sitemap from Shopify, with a hosted-checkout page and no orders or
+  tracking UI.
+
+### Changed
+
+- Product cards, product pages and JSON-LD no longer show a rating (`0.0 (0)`)
+  for products with no reviews.
+
 ## [2.0.4] — 2026-12-08
 
 ### Changed

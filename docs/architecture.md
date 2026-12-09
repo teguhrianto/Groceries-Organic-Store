@@ -86,12 +86,22 @@ commerce backend:
 
 ```ts
 interface CommerceAdapter {
+  readonly capabilities?: { orders: boolean; hostedCheckout: boolean };
   listProducts(): Promise<Product[]>;
-  createOrder(input: CreateOrderInput): Promise<Order>;
-  getOrder(id: string): Promise<Order | null>;
-  listOrders(): Promise<Order[]>;
+  getProduct?(slug: string): Promise<Product | null>;
+  createCheckout?(lines: CheckoutLine[], options?: CheckoutOptions): Promise<CheckoutSession>;
+  createOrder?(input: CreateOrderInput): Promise<Order>;
+  getOrder?(id: string): Promise<Order | null>;
+  listOrders?(): Promise<Order[]>;
 }
 ```
+
+Only `listProducts` is required. A backend with its own order API (the REST
+adapter) implements the order methods; a hosted-checkout platform (Shopify)
+implements `createCheckout`, which returns a URL to redirect to, and leaves the
+order methods out. `supports(adapter, "orders" | "hostedCheckout")` narrows the
+type, and the Next example hides order and tracking UI when orders are not
+supported.
 
 `createRestCommerceAdapter({ baseUrl, getToken, headers, fetchImpl })` implements
 the contract against four conventional endpoints:
@@ -112,9 +122,10 @@ stops.
 The Next example has a demo backend at `app/api/products` and `app/api/orders`.
 It stores orders in memory (a global map) and is wired through
 `examples/next/lib/commerce.ts`. Set `NEXT_PUBLIC_COMMERCE_API_URL` to point at a
-real service without touching the UI. Shopify or Medusa adapters can implement
-the same interface in a future version; the UI and account pages do not need to
-change.
+real service without touching the UI. `@freshcery/shopify`
+(see [shopify.md](shopify.md)) implements the same interface over the Shopify
+Storefront API; select it with `NEXT_PUBLIC_COMMERCE_PROVIDER=shopify`. A Medusa
+adapter can follow the same pattern.
 
 ## Account and orders (Next demo)
 

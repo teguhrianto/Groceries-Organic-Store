@@ -28,7 +28,7 @@ if (npmMajor < 11 || (npmMajor === 11 && npmMinor < 15)) {
   process.exit(1);
 }
 
-const packages = ["tokens", "core", "react", "vue", "astro"].map(
+const packages = ["tokens", "core", "react", "vue", "astro", "shopify"].map(
   (name) => `@freshcery/${name}`,
 );
 const repo = process.env.NPM_TRUST_REPO ?? "teguhrianto/Groceries-Organic-Store";

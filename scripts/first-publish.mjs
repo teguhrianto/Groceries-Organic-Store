@@ -31,7 +31,7 @@ if (npmMajor < 11 || (npmMajor === 11 && npmMinor < 15)) {
 }
 
 const root = process.cwd();
-const packages = ["tokens", "core", "react", "vue", "astro"];
+const packages = ["tokens", "core", "react", "vue", "astro", "shopify"];
 const repo = process.env.NPM_TRUST_REPO ?? "teguhrianto/Groceries-Organic-Store";
 const workflow = process.env.NPM_TRUST_WORKFLOW ?? "release.yml";
 const version = JSON.parse(
