@@ -1,0 +1,45 @@
+{
+  "name": "@freshcery/shopify",
+  "version": "2.0.4",
+  "description": "Shopify Storefront API adapter for the Freshcery commerce UI kit.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Teguh Rianto",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "pnpm build"
+  },
+  "dependencies": {
+    "@freshcery/core": "workspace:^"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vitest": "5.1.2"
+  },
+  "homepage": "https://github.com/teguhrianto/Groceries-Organic-Store",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/teguhrianto/Groceries-Organic-Store.git",
+    "directory": "packages/shopify"
+  },
+  "bugs": {
+    "url": "https://github.com/teguhrianto/Groceries-Organic-Store/issues"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

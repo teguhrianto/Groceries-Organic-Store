@@ -309,6 +309,19 @@ importers:
         specifier: 7.0.2
         version: 7.0.2
 
+  packages/shopify:
+    dependencies:
+      '@freshcery/core':
+        specifier: workspace:^
+        version: link:../core
+    devDependencies:
+      typescript:
+        specifier: 7.0.2
+        version: 7.0.2
+      vitest:
+        specifier: 5.1.2
+        version: 5.1.2(@types/node@26.6.11)(happy-dom@21.0.4)(vite@8.4.1(@types/node@26.6.11)(yaml@2.9.1))
+
   packages/tokens: {}
 
   packages/vue:
