@@ -6,25 +6,26 @@ import {
   discountPercent,
   formatMoney,
   formatRating,
-  getProduct,
-  getRelatedProducts,
   icon,
-  products,
 } from "@freshcery/core";
 import { ProductCard } from "@freshcery/react";
+import { loadProduct, loadProducts, loadRelated } from "../../../lib/catalog";
+import { absoluteUrl } from "../../../lib/urls";
 import { ProductPurchase } from "../../components/ProductPurchase";
 
 type Params = Promise<{ slug: string }>;
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  return (await loadProducts()).map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await loadProduct(slug);
   if (!product) return { title: "Produce not found" };
   return {
     title: product.name,
@@ -39,23 +40,27 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function ProductPage({ params }: { params: Params }) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await loadProduct(slug);
   if (!product) notFound();
 
   const discount = discountPercent(product.priceCents, product.compareAtCents);
-  const related = getRelatedProducts(product, 4);
+  const related = await loadRelated(product, 4);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.name,
     description: product.description,
-    image: `${siteUrl}${product.image}`,
+    ...(product.image ? { image: absoluteUrl(siteUrl, product.image) } : {}),
     brand: { "@type": "Brand", name: "Freshcery" },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: product.rating,
-      reviewCount: product.reviewCount,
-    },
+    ...(product.reviewCount > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: product.rating,
+            reviewCount: product.reviewCount,
+          },
+        }
+      : {}),
     offers: {
       "@type": "Offer",
       price: (product.priceCents / 100).toFixed(2),
@@ -112,12 +117,16 @@ export default async function ProductPage({ params }: { params: Params }) {
               <h1 className="product-info__title">{product.name}</h1>
 
               <div className="product-info__rating">
-                <span className="fc-rating">
-                  <span dangerouslySetInnerHTML={{ __html: icon("star", 15) }} />
-                  <strong>{formatRating(product.rating)}</strong>
-                  <span>({product.reviewCount} reviews)</span>
-                </span>
-                <span className="fc-dot" aria-hidden="true">·</span>
+                {product.reviewCount > 0 ? (
+                  <>
+                    <span className="fc-rating">
+                      <span dangerouslySetInnerHTML={{ __html: icon("star", 15) }} />
+                      <strong>{formatRating(product.rating)}</strong>
+                      <span>({product.reviewCount} reviews)</span>
+                    </span>
+                    <span className="fc-dot" aria-hidden="true">·</span>
+                  </>
+                ) : null}
                 <span>{product.farmer}</span>
               </div>
 

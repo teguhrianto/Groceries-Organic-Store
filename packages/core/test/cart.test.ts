@@ -46,6 +46,15 @@ describe("createCart", () => {
     expect(cart.has(tomato.id)).toBe(false);
   });
 
+  it("reports the currency of the products in the basket, else the configured default", () => {
+    const cart = makeCart();
+    expect(cart.getState().currency).toBe("USD");
+    cart.add({ ...tomato, currency: "JPY" });
+    expect(cart.getState().currency).toBe("JPY");
+    cart.clear();
+    expect(cart.getState().currency).toBe("USD");
+  });
+
   it("adds, merges and totals lines", () => {
     const cart = makeCart();
     cart.add(tomato);

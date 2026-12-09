@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { supports } from "@freshcery/core";
+import { commerce } from "../../../lib/commerce";
 import { AccountShell } from "../../components/AccountShell";
 import { OrdersView } from "../../components/OrdersView";
 
@@ -8,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function OrdersPage() {
+  if (!supports(commerce, "orders")) notFound();
   return (
     <AccountShell
       active="orders"

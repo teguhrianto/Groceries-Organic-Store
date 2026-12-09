@@ -2,14 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import {
   categories,
-  getProductsByCategory,
   icon,
-  searchProducts,
   paginate,
   type CategoryId,
   type Product,
 } from "@freshcery/core";
 import { Button, Input, ProductCard } from "@freshcery/react";
+import { filterProducts, loadProducts } from "../../lib/catalog";
 import { SortSelect } from "../components/SortSelect";
 import { Pagination } from "../components/Pagination";
 
@@ -61,8 +60,7 @@ export default async function ShopPage({ searchParams }: { searchParams: SearchP
   const sort = first(params.sort) || "featured";
   const requestedPage = Number(first(params.page));
 
-  let items = query ? searchProducts(query) : getProductsByCategory(category);
-  if (query && category !== "all") items = items.filter((product) => product.category === category);
+  let items = filterProducts(await loadProducts(), { category, query });
   items = sortProducts(items, sort);
   const results = paginate(items, Number.isFinite(requestedPage) ? requestedPage : 1, 9);
 

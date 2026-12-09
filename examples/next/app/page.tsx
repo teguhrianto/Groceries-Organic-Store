@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { categories, getFeaturedProducts, icon, type IconName } from "@freshcery/core";
+import { categories, icon, type IconName } from "@freshcery/core";
+import { loadFeatured } from "../lib/catalog";
 import { ProductCard } from "@freshcery/react";
 import { NewsletterForm } from "./components/NewsletterForm";
 
@@ -29,8 +30,10 @@ const steps = [
   { number: "03", title: "At your door", body: "Packed in returnable crates and delivered within 24 hours of leaving the field." },
 ];
 
-export default function HomePage() {
-  const featured = getFeaturedProducts().slice(0, 4);
+export const revalidate = 300;
+
+export default async function HomePage() {
+  const featured = await loadFeatured(4);
 
   return (
     <>

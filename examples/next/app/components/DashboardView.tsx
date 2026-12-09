@@ -1,15 +1,20 @@
 "use client";
 
 import Link from "next/link";
-import { formatMoney, getFeaturedProducts, icon } from "@freshcery/core";
+import { formatMoney, getFeaturedProducts, icon, supports } from "@freshcery/core";
 import { ProductCard } from "@freshcery/react";
 import { useAccount } from "./AccountProvider";
 import { OrderStatusBadge } from "./OrderStatus";
 import { formatAddress, formatOrderDate } from "../../lib/account";
+import { commerce } from "../../lib/commerce";
 
 export function DashboardView() {
   const { user, orders } = useAccount();
   if (!user) return null;
+
+  // Hosted-checkout backends (e.g. Shopify) have no orders or tracking here, and the
+  // bundled demo catalog would not match their products, so hide those sections.
+  const ordersEnabled = supports(commerce, "orders");
 
   const activeOrder = orders.find((order) =>
     ["confirmed", "packed", "out-for-delivery"].includes(order.status),
@@ -27,6 +32,8 @@ export function DashboardView() {
       </section>
 
       <div className="dash-stats">
+{ordersEnabled ? (
+<>
         <article className="dash-stat">
           <span className="dash-stat__icon" dangerouslySetInnerHTML={{ __html: icon("basket", 19) }} />
           <div>
@@ -41,6 +48,8 @@ export function DashboardView() {
             <strong>{formatMoney(spent, "GBP")}</strong>
           </div>
         </article>
+</>
+) : null}
         <article className="dash-stat">
           <span className="dash-stat__icon" dangerouslySetInnerHTML={{ __html: icon("sun", 19) }} />
           <div>
@@ -55,6 +64,8 @@ export function DashboardView() {
       </div>
 
       <div className="dash-main">
+{ordersEnabled ? (
+<>
         <article className="dash-card dash-card--tracking">
           <div className="dash-card__head">
             <div>
@@ -111,6 +122,8 @@ export function DashboardView() {
             </>
           )}
         </article>
+</>
+) : null}
 
         <article className="dash-card">
           <div className="dash-card__head">
@@ -147,6 +160,8 @@ export function DashboardView() {
         </article>
       </div>
 
+{ordersEnabled ? (
+<>
       <section className="dash-section">
         <div className="section-head">
           <div>
@@ -188,7 +203,11 @@ export function DashboardView() {
           </div>
         )}
       </section>
+</>
+) : null}
 
+{ordersEnabled ? (
+<>
       <section className="dash-section">
         <div className="section-head">
           <div>
@@ -205,6 +224,8 @@ export function DashboardView() {
           ))}
         </div>
       </section>
+</>
+) : null}
     </div>
   );
 }

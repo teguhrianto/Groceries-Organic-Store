@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { icon, showToast } from "@freshcery/core";
+import { icon, showToast, supports } from "@freshcery/core";
 import { useAccount } from "./AccountProvider";
+import { commerce } from "../../lib/commerce";
 
 export function AccountMenu() {
   const { status, user, logout } = useAccount();
@@ -51,10 +52,12 @@ export function AccountMenu() {
           <span dangerouslySetInnerHTML={{ __html: icon("sprout", 16) }} />
           Dashboard
         </Link>
-        <Link href="/account/orders">
-          <span dangerouslySetInnerHTML={{ __html: icon("truck", 16) }} />
-          Orders & tracking
-        </Link>
+        {supports(commerce, "orders") ? (
+          <Link href="/account/orders">
+            <span dangerouslySetInnerHTML={{ __html: icon("truck", 16) }} />
+            Orders & tracking
+          </Link>
+        ) : null}
         <Link href="/account/settings">
           <span dangerouslySetInnerHTML={{ __html: icon("leaf", 16) }} />
           Settings

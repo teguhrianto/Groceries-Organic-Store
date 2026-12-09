@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { icon } from "@freshcery/core";
+import { icon, supports } from "@freshcery/core";
+import { commerce } from "../../lib/commerce";
 import { ContactForm } from "../components/ContactForm";
 
 export const metadata: Metadata = {
@@ -48,9 +49,11 @@ export default function ContactPage() {
               <Link className="fc-btn" href="/faq">
                 Read the FAQ
               </Link>
-              <Link className="fc-btn fc-btn--outline" href="/account/orders">
-                Track an order
-              </Link>
+              {supports(commerce, "orders") ? (
+                <Link className="fc-btn fc-btn--outline" href="/account/orders">
+                  Track an order
+                </Link>
+              ) : null}
             </div>
           </div>
           <div className="contact-hero__art">
@@ -102,9 +105,11 @@ export default function ContactPage() {
                 <li>
                   <Link href="/faq#packaging">How the crate return works</Link>
                 </li>
-                <li>
-                  <Link href="/account/orders">Track an existing order</Link>
-                </li>
+                {supports(commerce, "orders") ? (
+                  <li>
+                    <Link href="/account/orders">Track an existing order</Link>
+                  </li>
+                ) : null}
               </ul>
             </div>
             <div className="contact-side__note">

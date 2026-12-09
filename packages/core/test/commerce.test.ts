@@ -4,6 +4,9 @@ import {
   createRestCommerceAdapter,
   isOrder,
   orderStatusLabels,
+  supports,
+  type CommerceAdapter,
+  type CommerceAdapterBase,
   type CreateOrderInput,
 } from "../src/commerce.js";
 import { products } from "../src/catalog.js";
@@ -130,5 +133,81 @@ describe("createRestCommerceAdapter", () => {
     expect(orderStatusLabels["out-for-delivery"]).toBe("Out for delivery");
     expect(isOrder("delivered")).toBe(true);
     expect(isOrder("teleported")).toBe(false);
+  });
+});
+
+describe("supports", () => {
+  const rest = () =>
+    createRestCommerceAdapter({
+      baseUrl: "/api",
+      fetchImpl: vi.fn() as unknown as typeof fetch,
+    });
+
+  it("returns true for orders on the REST adapter and false for hostedCheckout", () => {
+    const adapter = rest();
+    expect(supports(adapter, "orders")).toBe(true);
+    expect(supports(adapter, "hostedCheckout")).toBe(false);
+  });
+
+  it("treats an adapter without capabilities but with createOrder as orders-capable", () => {
+    const adapter: CommerceAdapter = {
+      listProducts: async () => [],
+      createOrder: async () => {
+        throw new Error("unused");
+      },
+      getOrder: async () => null,
+      listOrders: async () => [],
+    };
+    expect(supports(adapter, "orders")).toBe(true);
+  });
+
+  it("returns false when the capability flag is true but the method is missing", () => {
+    const adapter: CommerceAdapterBase = {
+      listProducts: async () => [],
+      capabilities: { orders: true, hostedCheckout: true },
+    };
+    expect(supports(adapter, "orders")).toBe(false);
+    expect(supports(adapter, "hostedCheckout")).toBe(false);
+  });
+
+  it("returns true for hostedCheckout when flagged and createCheckout exists", () => {
+    const adapter: CommerceAdapterBase = {
+      listProducts: async () => [],
+      capabilities: { orders: false, hostedCheckout: true },
+      createCheckout: async () => ({ url: "https://example.com/checkout" }),
+    };
+    expect(supports(adapter, "hostedCheckout")).toBe(true);
+    expect(supports(adapter, "orders")).toBe(false);
+  });
+
+  it("createRestCommerceAdapter(...).createOrder is callable without a non-null assertion", async () => {
+    const adapter = createRestCommerceAdapter({
+      baseUrl: "/api",
+      fetchImpl: vi.fn(async () => jsonResponse({ id: "o1" })) as unknown as typeof fetch,
+    });
+    const order = await adapter.createOrder(baseInput);
+    expect(order).toEqual({ id: "o1" });
+  });
+});
+
+describe("CommerceAdapter source compatibility", () => {
+  it("keeps the order methods required on CommerceAdapter", async () => {
+    // Existing code typed against CommerceAdapter must compile unchanged.
+    const adapter: CommerceAdapter = createRestCommerceAdapter({
+      baseUrl: "/api",
+      fetchImpl: vi.fn(async () => jsonResponse([])) as unknown as typeof fetch,
+    });
+    const placeOrder = (a: CommerceAdapter) => a.createOrder(baseInput);
+    expect(typeof placeOrder).toBe("function");
+    await expect(adapter.listOrders()).resolves.toEqual([]);
+  });
+
+  it("lets checkout-only adapters omit the order methods via CommerceAdapterBase", () => {
+    const adapter: CommerceAdapterBase = {
+      listProducts: async () => [],
+      capabilities: { orders: false, hostedCheckout: true },
+      createCheckout: async () => ({ url: "https://example.com/c" }),
+    };
+    expect(supports(adapter, "hostedCheckout")).toBe(true);
   });
 });

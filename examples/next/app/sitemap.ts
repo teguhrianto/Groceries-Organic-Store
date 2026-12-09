@@ -1,11 +1,12 @@
 import type { MetadataRoute } from "next";
-import { products } from "@freshcery/core";
 import { posts } from "../lib/blog";
+import { loadProducts } from "../lib/catalog";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const now = new Date();
+  const products = await loadProducts();
   return [
     { url: siteUrl, lastModified: now, changeFrequency: "weekly", priority: 1 },
     { url: `${siteUrl}/shop`, lastModified: now, changeFrequency: "daily", priority: 0.9 },

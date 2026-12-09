@@ -1,10 +1,11 @@
 import type { Metadata, Viewport } from "next";
 import { Fraunces, Inter } from "next/font/google";
 import { themeInitScript } from "@freshcery/core";
-import { CartProvider, CartDrawer } from "@freshcery/react";
+import { CartDrawer } from "@freshcery/react";
 import { SiteHeader } from "./components/SiteHeader";
 import { SiteFooter } from "./components/SiteFooter";
 import { AccountProvider } from "./components/AccountProvider";
+import { StoreCartProvider } from "./components/StoreCartProvider";
 import "@freshcery/tokens/tokens.css";
 import "@freshcery/core/styles.css";
 import "./globals.css";
@@ -70,12 +71,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           Skip to content
         </a>
         <AccountProvider>
-          <CartProvider>
+          <StoreCartProvider>
             <SiteHeader />
             <main id="main">{children}</main>
             <SiteFooter />
             <CartDrawer checkoutUrl="/checkout" shopUrl="/shop" />
-          </CartProvider>
+          </StoreCartProvider>
         </AccountProvider>
       </body>
     </html>

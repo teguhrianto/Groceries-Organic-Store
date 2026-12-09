@@ -11,7 +11,8 @@ storefronts.
   `<fc-product-card>`, `<fc-quantity-stepper>`, `<fc-cart-badge>`,
   `<fc-cart-drawer>`, `<fc-theme-toggle>`.
 - `createRestCommerceAdapter()` with a typed `CommerceAdapter` contract for
-  products, orders and tracking.
+  products, orders and tracking, plus `createCheckout` / `supports()` for
+  hosted-checkout backends such as [`@freshcery/shopify`](../shopify).
 - SSR fallback markup for React/Vue/Astro adapters.
 - Inline SVG icon set, theme helpers and component CSS.
 
@@ -63,6 +64,10 @@ const commerce = createRestCommerceAdapter({ baseUrl: "https://api.example.com" 
 const products = await commerce.listProducts();
 const order = await commerce.createOrder(input);
 ```
+
+Hosted-checkout backends (no order API) implement `createCheckout(lines)` and
+set `capabilities`; use `supports(adapter, "orders" | "hostedCheckout")` before
+calling the optional methods.
 
 Endpoints: `GET /products`, `GET /orders`, `GET /orders/:id`, `POST /orders`.
 The adapter sends product ids and quantities only, so the backend owns pricing,

@@ -51,7 +51,7 @@ jobs:
           PACK_DIR="${RUNNER_TEMP}/freshcery-packs"
           rm -rf "$PACK_DIR"
           mkdir -p "$PACK_DIR"
-          for pkg in tokens core react vue astro; do
+          for pkg in tokens core react vue astro shopify; do
             pnpm --filter "@freshcery/$pkg" pack --pack-destination "$PACK_DIR"
           done
 
@@ -60,7 +60,7 @@ jobs:
           set -euo pipefail
           PACK_DIR="${RUNNER_TEMP}/freshcery-packs"
           # Dependency order matters: tokens, core, then dependants.
-          for pkg in tokens core react vue astro; do
+          for pkg in tokens core react vue astro shopify; do
             tarball=$(find "$PACK_DIR" -maxdepth 1 -name "freshcery-${pkg}-*.tgz" -print -quit)
             echo "Staging $tarball"
             npm stage publish "$tarball" --access public --provenance

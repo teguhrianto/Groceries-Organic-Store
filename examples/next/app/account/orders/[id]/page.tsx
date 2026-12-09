@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { supports } from "@freshcery/core";
+import { commerce } from "../../../../lib/commerce";
 import { AccountShell } from "../../../components/AccountShell";
 import { OrderDetailView } from "../../../components/OrderDetailView";
 
@@ -11,6 +14,7 @@ type Params = Promise<{ id: string }>;
 
 export default async function OrderDetailPage({ params }: { params: Params }) {
   const { id } = await params;
+  if (!supports(commerce, "orders")) notFound();
   return (
     <AccountShell
       active="orders"

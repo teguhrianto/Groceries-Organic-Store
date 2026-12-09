@@ -59,7 +59,9 @@ function buildState(
     lines,
     count,
     subtotalCents,
-    currency: options.currency,
+    // The products' own currency wins; the configured currency is the default
+    // for an empty basket. Mixed-currency baskets are not supported.
+    currency: lines[0]?.product.currency ?? options.currency,
     locale: options.locale,
     freeShippingThresholdCents: options.freeShippingThresholdCents,
     amountToFreeShippingCents: Math.max(0, options.freeShippingThresholdCents - subtotalCents),

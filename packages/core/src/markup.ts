@@ -96,8 +96,12 @@ export function productCardMarkup(product: Product, options: ProductCardOptions 
           : `<p class="fc-card__notes">${escapeHtml(product.unit)}</p>`
       }
       <div class="fc-card__meta">
-        <span class="fc-rating">${icon("star", 13)} <strong>${formatRating(product.rating)}</strong> <span>(${product.reviewCount})</span></span>
-        <span class="fc-dot" aria-hidden="true">·</span>
+        ${
+          product.reviewCount > 0
+            ? `<span class="fc-rating">${icon("star", 13)} <strong>${formatRating(product.rating)}</strong> <span>(${product.reviewCount})</span></span>
+        <span class="fc-dot" aria-hidden="true">·</span>`
+            : ""
+        }
         <span>${escapeHtml(product.unit)}</span>
       </div>
       <div class="fc-card__footer">
