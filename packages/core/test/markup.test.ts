@@ -32,6 +32,16 @@ describe("product card markup", () => {
     expect(html).toContain("&lt;script&gt;");
   });
 
+  it("omits the rating when reviewCount is 0", () => {
+    const html = productCardMarkup({ ...tomato, rating: 0, reviewCount: 0 });
+    expect(html).not.toContain("fc-rating");
+  });
+
+  it("still shows the rating when reviewCount > 0", () => {
+    const html = productCardMarkup(tomato);
+    expect(html).toContain("fc-rating");
+  });
+
   it("marks sold-out products as disabled", () => {
     const html = productCardMarkup({ ...tomato, stock: 0 });
     expect(html).toContain("disabled");

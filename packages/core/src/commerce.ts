@@ -106,15 +106,80 @@ export interface CreateOrderInput {
   currency?: string;
 }
 
+export interface CheckoutLine {
+  productId: string;
+  quantity: number;
+}
+
+export interface CheckoutOptions {
+  note?: string;
+  attributes?: Record<string, string>;
+}
+
+export interface CheckoutSession {
+  /** Redirect the browser here to complete payment. */
+  url: string;
+  /** Lines dropped because the product is gone or unavailable. */
+  removedProductIds?: string[];
+  /** Authoritative subtotal from the backend, for display before redirect. */
+  subtotalCents?: number;
+  currency?: string;
+}
+
+export interface CommerceCapabilities {
+  /** createOrder / getOrder / listOrders are usable. */
+  orders: boolean;
+  /** createCheckout is usable (redirect to a hosted checkout). */
+  hostedCheckout: boolean;
+}
+
 /**
  * The contract between the storefront and a commerce backend. Implement it with
  * the generic REST adapter, Shopify, Medusa, or your own API.
+ *
+ * Only `listProducts` is required. Backends that cannot create or list orders
+ * (hosted-checkout platforms) omit the order methods and set `capabilities`;
+ * use `supports()` before calling an optional method.
  */
 export interface CommerceAdapter {
+  readonly capabilities?: CommerceCapabilities;
   listProducts(): Promise<Product[]>;
-  createOrder(input: CreateOrderInput): Promise<Order>;
-  getOrder(id: string): Promise<Order | null>;
-  listOrders(): Promise<Order[]>;
+  getProduct?(slug: string): Promise<Product | null>;
+  createCheckout?(lines: CheckoutLine[], options?: CheckoutOptions): Promise<CheckoutSession>;
+  createOrder?(input: CreateOrderInput): Promise<Order>;
+  getOrder?(id: string): Promise<Order | null>;
+  listOrders?(): Promise<Order[]>;
+}
+
+export type OrderCapableAdapter = CommerceAdapter &
+  Required<Pick<CommerceAdapter, "createOrder" | "getOrder" | "listOrders">>;
+
+export type CheckoutCapableAdapter = CommerceAdapter &
+  Required<Pick<CommerceAdapter, "createCheckout">>;
+
+/**
+ * Narrow an adapter to one that can do `feature`. An adapter without
+ * `capabilities` is treated as the legacy full-order contract.
+ */
+export function supports(adapter: CommerceAdapter, feature: "orders"): adapter is OrderCapableAdapter;
+export function supports(
+  adapter: CommerceAdapter,
+  feature: "hostedCheckout",
+): adapter is CheckoutCapableAdapter;
+export function supports(
+  adapter: CommerceAdapter,
+  feature: keyof CommerceCapabilities,
+): boolean {
+  if (feature === "orders") {
+    const flagged = adapter.capabilities?.orders ?? typeof adapter.createOrder === "function";
+    return (
+      flagged &&
+      typeof adapter.createOrder === "function" &&
+      typeof adapter.getOrder === "function" &&
+      typeof adapter.listOrders === "function"
+    );
+  }
+  return (adapter.capabilities?.hostedCheckout ?? false) && typeof adapter.createCheckout === "function";
 }
 
 export interface RestCommerceOptions {
@@ -156,7 +221,11 @@ function unwrap<T>(payload: unknown, key: string): T {
  * The adapter never trusts client-side prices: send product ids and quantities,
  * let the backend calculate totals.
  */
-export function createRestCommerceAdapter(options: RestCommerceOptions): CommerceAdapter {
+export type RestCommerceAdapter = OrderCapableAdapter & {
+  readonly capabilities: { orders: true; hostedCheckout: false };
+};
+
+export function createRestCommerceAdapter(options: RestCommerceOptions): RestCommerceAdapter {
   const base = options.baseUrl.replace(/\/$/, "");
   const fetchImpl = options.fetchImpl ?? fetch;
   const credentials = options.credentials ?? "same-origin";
@@ -218,6 +287,8 @@ export function createRestCommerceAdapter(options: RestCommerceOptions): Commerc
   }
 
   return {
+    capabilities: { orders: true, hostedCheckout: false },
+
     async listProducts() {
       const payload = await request<unknown>("/products");
       return unwrap<Product[]>(payload, "products") ?? [];

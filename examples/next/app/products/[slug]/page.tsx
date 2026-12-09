@@ -51,11 +51,15 @@ export default async function ProductPage({ params }: { params: Params }) {
     description: product.description,
     image: `${siteUrl}${product.image}`,
     brand: { "@type": "Brand", name: "Freshcery" },
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: product.rating,
-      reviewCount: product.reviewCount,
-    },
+    ...(product.reviewCount > 0
+      ? {
+          aggregateRating: {
+            "@type": "AggregateRating",
+            ratingValue: product.rating,
+            reviewCount: product.reviewCount,
+          },
+        }
+      : {}),
     offers: {
       "@type": "Offer",
       price: (product.priceCents / 100).toFixed(2),
@@ -112,12 +116,16 @@ export default async function ProductPage({ params }: { params: Params }) {
               <h1 className="product-info__title">{product.name}</h1>
 
               <div className="product-info__rating">
-                <span className="fc-rating">
-                  <span dangerouslySetInnerHTML={{ __html: icon("star", 15) }} />
-                  <strong>{formatRating(product.rating)}</strong>
-                  <span>({product.reviewCount} reviews)</span>
-                </span>
-                <span className="fc-dot" aria-hidden="true">·</span>
+                {product.reviewCount > 0 ? (
+                  <>
+                    <span className="fc-rating">
+                      <span dangerouslySetInnerHTML={{ __html: icon("star", 15) }} />
+                      <strong>{formatRating(product.rating)}</strong>
+                      <span>({product.reviewCount} reviews)</span>
+                    </span>
+                    <span className="fc-dot" aria-hidden="true">·</span>
+                  </>
+                ) : null}
                 <span>{product.farmer}</span>
               </div>
 
