@@ -6,25 +6,25 @@ import {
   discountPercent,
   formatMoney,
   formatRating,
-  getProduct,
-  getRelatedProducts,
   icon,
-  products,
 } from "@freshcery/core";
 import { ProductCard } from "@freshcery/react";
+import { loadProduct, loadProducts, loadRelated } from "../../../lib/catalog";
 import { ProductPurchase } from "../../components/ProductPurchase";
 
 type Params = Promise<{ slug: string }>;
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
 
-export function generateStaticParams() {
-  return products.map((product) => ({ slug: product.slug }));
+export const revalidate = 300;
+
+export async function generateStaticParams() {
+  return (await loadProducts()).map((product) => ({ slug: product.slug }));
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await loadProduct(slug);
   if (!product) return { title: "Produce not found" };
   return {
     title: product.name,
@@ -39,11 +39,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function ProductPage({ params }: { params: Params }) {
   const { slug } = await params;
-  const product = getProduct(slug);
+  const product = await loadProduct(slug);
   if (!product) notFound();
 
   const discount = discountPercent(product.priceCents, product.compareAtCents);
-  const related = getRelatedProducts(product, 4);
+  const related = await loadRelated(product, 4);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",

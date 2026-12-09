@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { formatMoney, icon, showToast, type Order } from "@freshcery/core";
+import { formatMoney, icon, showToast, supports, type Order } from "@freshcery/core";
 import { Button, Field, Input, Textarea, useCart } from "@freshcery/react";
 import { useAccount } from "./AccountProvider";
 import { commerce } from "../../lib/commerce";
@@ -236,6 +236,9 @@ export function CheckoutView() {
 
         setSubmitting(true);
         try {
+          if (!supports(commerce, "orders")) {
+            throw new Error("This storefront does not create orders.");
+          }
           const order = await commerce.createOrder({
             items: cart.lines.map((line) => ({
               productId: line.product.id,

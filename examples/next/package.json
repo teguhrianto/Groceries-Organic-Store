@@ -12,6 +12,7 @@
   "dependencies": {
     "@freshcery/core": "workspace:^",
     "@freshcery/react": "workspace:^",
+    "@freshcery/shopify": "workspace:^",
     "@freshcery/tokens": "workspace:^",
     "next": "16.5.1",
     "react": "19.3.1",

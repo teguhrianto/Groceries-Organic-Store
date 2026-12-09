@@ -202,6 +202,9 @@ importers:
       '@freshcery/react':
         specifier: workspace:^
         version: link:../../packages/react
+      '@freshcery/shopify':
+        specifier: workspace:^
+        version: link:../../packages/shopify
       '@freshcery/tokens':
         specifier: workspace:^
         version: link:../../packages/tokens
