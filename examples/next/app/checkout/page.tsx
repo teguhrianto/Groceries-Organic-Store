@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
+import { supports } from "@freshcery/core";
+import { commerce } from "../../lib/commerce";
 import { CheckoutView } from "../components/CheckoutView";
+import { ShopifyCheckoutView } from "../components/ShopifyCheckoutView";
 
 export const metadata: Metadata = {
   title: "Checkout",
@@ -7,5 +10,5 @@ export const metadata: Metadata = {
 };
 
 export default function CheckoutPage() {
-  return <CheckoutView />;
+  return supports(commerce, "hostedCheckout") ? <ShopifyCheckoutView /> : <CheckoutView />;
 }

@@ -2,8 +2,9 @@
 
 import Link from "next/link";
 import type { ReactNode } from "react";
-import { icon } from "@freshcery/core";
+import { icon, supports } from "@freshcery/core";
 import { useAccount } from "./AccountProvider";
+import { commerce } from "../../lib/commerce";
 
 const navItems = [
   { href: "/account", label: "Overview", icon: "sprout" as const, key: "overview" },
@@ -94,7 +95,9 @@ export function AccountShell({
         <div className="account-layout">
           <aside className="account-sidebar">
             <nav className="account-nav" aria-label="Account">
-              {navItems.map((item) => (
+              {navItems
+                .filter((item) => item.key !== "orders" || supports(commerce, "orders"))
+                .map((item) => (
                 <Link
                   key={item.key}
                   href={item.href}
