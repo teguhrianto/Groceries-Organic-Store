@@ -65,3 +65,25 @@ export function buildProductByHandleQuery(mapping: ShopifyMapping, readInventory
   }
 }`;
 }
+
+export function buildVariantsQuery(readInventory: boolean): string {
+  return `query Variants($ids: [ID!]!, ${CONTEXT_VARS}) ${IN_CONTEXT} {
+  nodes(ids: $ids) {
+    ... on ProductVariant {
+      id
+      availableForSale
+      ${readInventory ? "quantityAvailable" : ""}
+    }
+  }
+}`;
+}
+
+export const CART_CREATE_MUTATION = `mutation CartCreate($input: CartInput!, ${CONTEXT_VARS}) ${IN_CONTEXT} {
+  cartCreate(input: $input) {
+    cart {
+      checkoutUrl
+      cost { subtotalAmount { amount currencyCode } }
+    }
+    userErrors { field message }
+  }
+}`;

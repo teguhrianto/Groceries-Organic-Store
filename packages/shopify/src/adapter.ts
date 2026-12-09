@@ -1,7 +1,20 @@
-import type { CommerceAdapter, Product } from "@freshcery/core";
+import {
+  CommerceError,
+  type CheckoutLine,
+  type CheckoutOptions,
+  type CheckoutSession,
+  type CommerceAdapter,
+  type Product,
+} from "@freshcery/core";
 import { createStorefrontClient, type StorefrontClientOptions } from "./client.js";
 import { mapProduct, type ShopifyMapping, type ShopifyProductNode } from "./mapping.js";
-import { buildProductByHandleQuery, buildProductsQuery } from "./queries.js";
+import { toMinorUnits } from "./money.js";
+import {
+  buildProductByHandleQuery,
+  buildProductsQuery,
+  buildVariantsQuery,
+  CART_CREATE_MUTATION,
+} from "./queries.js";
 
 const PAGE_SIZE = 100;
 
@@ -19,9 +32,20 @@ export interface ShopifyAdapterOptions extends StorefrontClientOptions {
   maxProducts?: number;
 }
 
-export type ShopifyCommerceAdapter = CommerceAdapter & {
-  readonly capabilities: { orders: false; hostedCheckout: true };
-};
+export type ShopifyCommerceAdapter = CommerceAdapter &
+  Required<Pick<CommerceAdapter, "getProduct" | "createCheckout">> & {
+    readonly capabilities: { orders: false; hostedCheckout: true };
+  };
+
+interface CartCreateResult {
+  cartCreate: {
+    cart: {
+      checkoutUrl: string;
+      cost: { subtotalAmount: { amount: string; currencyCode: string } };
+    } | null;
+    userErrors: { field: string[] | null; message: string }[];
+  };
+}
 
 interface ProductsPage {
   products: {
@@ -39,6 +63,7 @@ export function createShopifyAdapter(options: ShopifyAdapterOptions): ShopifyCom
 
   const productsQuery = buildProductsQuery(mapping, readInventory);
   const productByHandleQuery = buildProductByHandleQuery(mapping, readInventory);
+  const variantsQuery = buildVariantsQuery(readInventory);
 
   return {
     capabilities: { orders: false, hostedCheckout: true },
@@ -70,6 +95,74 @@ export function createShopifyAdapter(options: ShopifyAdapterOptions): ShopifyCom
         { handle: slug },
       );
       return data.productByHandle ? mapProduct(data.productByHandle, context) : null;
+    },
+
+    async createCheckout(
+      lines: CheckoutLine[],
+      checkoutOptions: CheckoutOptions = {},
+    ): Promise<CheckoutSession> {
+      if (lines.length === 0) throw new CommerceError("Your basket is empty.", 400);
+
+      const data = await client.query<{
+        nodes: ({ id?: string; availableForSale?: boolean; quantityAvailable?: number | null } | null)[];
+      }>(variantsQuery, { ids: lines.map((line) => line.productId) });
+
+      const removedProductIds: string[] = [];
+      const cartLines: { merchandiseId: string; quantity: number }[] = [];
+      lines.forEach((line, index) => {
+        const variant = data.nodes[index];
+        if (!variant?.id || variant.availableForSale === false) {
+          removedProductIds.push(line.productId);
+          return;
+        }
+        const quantity =
+          readInventory && typeof variant.quantityAvailable === "number"
+            ? Math.min(line.quantity, variant.quantityAvailable)
+            : line.quantity;
+        if (quantity < 1) {
+          removedProductIds.push(line.productId);
+          return;
+        }
+        cartLines.push({ merchandiseId: line.productId, quantity });
+      });
+
+      if (cartLines.length === 0) {
+        throw new CommerceError("None of the items in your basket are available.", 409, {
+          removedProductIds,
+        });
+      }
+
+      const { cartCreate } = await client.query<CartCreateResult>(CART_CREATE_MUTATION, {
+        input: {
+          lines: cartLines,
+          ...(checkoutOptions.note ? { note: checkoutOptions.note } : {}),
+          ...(checkoutOptions.attributes
+            ? {
+                attributes: Object.entries(checkoutOptions.attributes).map(([key, value]) => ({
+                  key,
+                  value,
+                })),
+              }
+            : {}),
+        },
+      });
+
+      if (cartCreate.userErrors.length > 0 || !cartCreate.cart) {
+        throw new CommerceError(
+          cartCreate.userErrors.map((error) => error.message).join("; ") ||
+            "Shopify could not create the cart.",
+          422,
+          cartCreate.userErrors,
+        );
+      }
+
+      const subtotal = cartCreate.cart.cost.subtotalAmount;
+      return {
+        url: cartCreate.cart.checkoutUrl,
+        subtotalCents: toMinorUnits(subtotal.amount, subtotal.currencyCode),
+        currency: subtotal.currencyCode,
+        ...(removedProductIds.length > 0 ? { removedProductIds } : {}),
+      };
     },
   };
 }
